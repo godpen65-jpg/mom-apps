@@ -94,6 +94,15 @@ button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
 .bubble.b-bl::after{left:22px;top:-19px;
   border-top-color:transparent;border-bottom-color:#fff}
 .bubble.b-tl{left:20px;top:16px}
+.bubble.b-br{right:20px;bottom:16px}
+.bubble.b-br::before{right:22px;top:-24px;
+  border-top-color:transparent;border-bottom-color:var(--ink)}
+.bubble.b-br::after{right:22px;top:-19px;
+  border-top-color:transparent;border-bottom-color:#fff}
+@media (max-width:480px){
+  .art.scene .bubble{font-size:13px;padding:6px 10px;border-width:2px;border-radius:13px}
+  .art.scene .bubble b{font-size:11px}
+}
 .bubble.b-tr{right:20px;top:16px}
 .bubble.b-tl::before{left:22px;bottom:-24px}
 .bubble.b-tl::after{left:22px;bottom:-19px}
@@ -176,7 +185,7 @@ button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
 
 <script>
 /* =========================================================
-   만화 2편 + 문제 32개
+   만화 4편 + 편마다 문제 20개
    동사는 워드업400(unit 9~16) 수준에서 고름. carry, study 같은 단어까지 포함.
    ========================================================= */
 const CH = [
@@ -318,9 +327,56 @@ const CH = [
     {ko:"그는 공을 던질 거예요.", s:["He "," the ball."], o:["will throw","throw will"], a:0, w:"will은 언제나 동사 앞이에요."},
     {ko:"그들은 집을 지을 거예요.", s:["They "," a house."], o:["build will","will build"], a:1, w:"will을 동사 앞에 써요."}
   ]
+},
+{
+  id:4, title:"누가 누가 더 클까", sub:"비교급·최상급 · -er과 -est",
+  scene:true, nosound:true,
+  cuts:[
+    {ph:"🍂", at:"tl", who:"로미", say:"어? 낙엽 속에서 누가 나왔어!",
+     ko:"공원 낙엽 더미에서 초록 용수철 <b>er</b>과 보라 왕관 <b>est</b>가 튀어나왔어요. 둘 다 <b>비교</b>할 때 나타나는 친구예요.",
+     en:"This leaf is big."},
+    {ph:"🍁", at:"tl", who:"er", say:"둘이면 내 차례!",
+     ko:"잎 <b>두 장</b>을 비교할 땐 <b>er</b>을 붙이고 뒤에 <b>than</b>(~보다)을 써요. big은 끝 글자 g를 하나 더 써서 <b>bigger</b>예요.",
+     morph:{a:"big", b:"ger", r:"bigger", tag:"둘을 비교하면 er"},
+     en:"This leaf is bigger than that one."},
+    {ph:"👑", at:"br", who:"est", say:"1등은 내 차지!",
+     ko:"<b>셋 이상</b> 중에서 제일일 때는 <b>est</b>를 붙이고 앞에 <b>the</b>를 써요.",
+     morph:{a:"big", b:"gest", r:"the biggest", tag:"여럿 중 최고는 the ___est"},
+     en:"This leaf is the biggest."},
+    {ph:"🐻", at:"tr", who:"er", say:"e가 있으면 r만!",
+     ko:"동사 때 ed처럼, 끝에 이미 <b>e</b>가 있으면 <b>r</b>이나 <b>st</b>만 붙여요. large → <b>larger</b> → <b>the largest</b>.",
+     morph:{a:"large", b:"r", r:"larger", tag:"e가 있으니 r 하나만"},
+     en:"A bear is larger than a rabbit."},
+    {ph:"🐆", at:"tl", who:"est", say:"금메달은 치타 거야!",
+     ko:"치타는 모든 동물 중에서 제일 빨라요. 그래서 <b>the fastest</b>예요.",
+     morph:{a:"fast", b:"est", r:"the fastest", tag:"여럿 중 최고는 the ___est"},
+     en:"The cheetah is the fastest animal."}
+  ],
+  quiz:[
+    {ko:"사이먼은 폴보다 나이가 많아요.", s:["Simon is "," than Paul."], o:["older","oldest"], a:0, w:"두 사람을 비교하니까 er을 붙여 older예요."},
+    {ko:"돌은 고무보다 단단해요.", s:["Stone is "," than rubber."], o:["hardest","harder"], a:1, w:"둘을 비교할 땐 er. than이 있으면 er이에요."},
+    {ko:"태평양은 한강보다 깊어요.", s:["The Pacific Ocean is "," than the Han River."], o:["deeper","deep"], a:0, w:"than(~보다)이 있으니까 deeper예요."},
+    {ko:"다이애나는 켈리보다 빨라요.", s:["Diana is "," than Kelly."], o:["fastest","faster"], a:1, w:"두 사람 비교라서 faster예요."},
+    {ko:"그는 나보다 키가 커요.", s:["He is "," than me."], o:["taller","tallest"], a:0, w:"둘을 비교하면 er, taller예요."},
+    {ko:"내 연필은 네 연필보다 짧아요.", s:["My pencil is "," than yours."], o:["short","shorter"], a:1, w:"than이 있으면 er을 붙여요."},
+    {ko:"오늘은 어제보다 추워요.", s:["Today is "," than yesterday."], o:["colder","coldest"], a:0, w:"오늘과 어제, 둘을 비교하니까 colder예요."},
+    {ko:"곰은 토끼보다 커요.", s:["A bear is "," than a rabbit."], o:["largeer","larger"], a:1, w:"large는 이미 e가 있어서 r만 붙여 larger예요."},
+    {ko:"에베레스트는 세상에서 가장 높은 산이에요.", s:["Mt. Everest is the "," mountain in the world."], o:["highest","higher"], a:0, w:"세상 모든 산 중에서 최고니까 highest예요."},
+    {ko:"앨리스는 반에서 가장 키가 커요.", s:["Alice is the "," in her class."], o:["taller","tallest"], a:1, w:"반 친구들 여럿 중 최고라서 tallest예요."},
+    {ko:"치타는 가장 빠른 동물이에요.", s:["The cheetah is the "," animal."], o:["fastest","faster"], a:0, w:"모든 동물 중 최고는 est, fastest예요."},
+    {ko:"겨울은 가장 추운 계절이에요.", s:["Winter is the "," season."], o:["colder","coldest"], a:1, w:"네 계절 중 최고라서 coldest예요."},
+    {ko:"우리 아빠는 가족 중에서 가장 힘이 세요.", s:["My dad is the "," in my family."], o:["strongest","stronger"], a:0, w:"가족 여럿 중 최고는 strongest예요."},
+    {ko:"이 잎이 가장 커요.", s:["This leaf is the ","."], o:["bigest","biggest"], a:1, w:"big은 g를 하나 더 써서 biggest예요."},
+    {ko:"그는 셋 중에서 가장 키가 작아요.", s:["He is the "," of the three."], o:["shortest","shorter"], a:0, w:"셋 이상 중 최고는 est, shortest예요."},
+    {ko:"이게 가장 큰 상자예요.", s:["This is the "," box."], o:["largeest","largest"], a:1, w:"large는 e가 있어서 st만 붙여 largest예요."},
+    {ko:"이 잎이 저 잎보다 커요.", s:["This leaf is "," than that one."], o:["bigger","biger"], a:0, w:"big은 g를 하나 더 써서 bigger예요."},
+    {ko:"이 잎이 셋 중에서 가장 커요.", s:["This leaf is "," of the three."], o:["bigger","the biggest"], a:1, w:"셋 중 최고라서 the biggest. est 앞엔 the가 와요."},
+    {ko:"할머니는 엄마보다 나이가 많아요.", s:["Grandma is "," than Mom."], o:["older","the oldest"], a:0, w:"두 사람 비교, than이 있으니 older예요."},
+    {ko:"이 강이 세상에서 가장 길어요.", s:["This river is the "," in the world."], o:["longer","longest"], a:1, w:"세상에서 최고는 est, longest예요."}
+  ]
 }];
 
-const TINT = {1:"#F8E9D5", 2:"#E2E9EF", 3:"#F6EFD8"};
+const TINT = {1:"#F8E9D5", 2:"#E2E9EF", 3:"#F6EFD8", 4:"#EAF2DC"};
 
 /* ===================== 저장 ===================== */
 const KEY = "romi-grammar-v1";
@@ -341,7 +397,7 @@ function home(){
   app.innerHTML = `
   <div class="top">
     <h1>영문법 만화</h1>
-    <p>만화 보고 문제 풀면서 영어 동사 익히기</p>
+    <p>만화 보고 문제 풀면서 영어 문법 익히기</p>
   </div>
   <div class="chapters">
     ${CH.map(c=>{
@@ -503,7 +559,7 @@ function comic(id, i){
   ${cut.morph ? 변신기(cut.morph) : ""}
   <p class="say">${cut.ko}</p>
   ${cut.en ? `<p class="eng">${esc(cut.en)}</p>` : ""}
-  <button class="read">🔊 읽어주기</button>
+  ${c.nosound ? "" : `<button class="read">🔊 읽어주기</button>`}
   <button class="next">${i+1 < c.cuts.length ? "다음 컷 →" : "문제 풀러 가기 →"}</button>`;
 
   const img = app.querySelector(".art img");
@@ -511,7 +567,7 @@ function comic(id, i){
 
   const 키 = id + "-" + (i+1);
   const rb = app.querySelector(".read");
-  rb.onclick = ()=> 읽기(["ko:"+키, "en:"+키], rb);
+  if(rb) rb.onclick = ()=> 읽기(["ko:"+키, "en:"+키], rb);
 
   app.querySelector(".back").onclick = ()=>{ 멈춤(); home(); };
   const vb = app.querySelector(".tovid");
