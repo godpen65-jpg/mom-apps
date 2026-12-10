@@ -13,17 +13,17 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="install.js" defer></script>
-<meta name="theme-color" content="#fff0f6">
+<meta name="theme-color" content="#fff5f9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
   :root {
-    --pink: #ff6f9f; --dark: #e0527f; --shadow: #f7b6cd; --card: #ffffff; --chipon: #fff;
+    --pink: #ffb8cf; --dark: #d9668f; --shadow: #ffd6e4; --card: #ffffff; --chipon: #8a3c5c;
     --ink: #5a4660;
     --sub: #8a7f95;
-    --edge: #ffd3e3;
-    --bg1: #fff0f6; --bg2: #fff7ec;
+    --edge: #ffe0eb;
+    --bg1: #fff5f9; --bg2: #fffaf3;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { background: var(--bg1); }
@@ -39,7 +39,7 @@
   .app-top { max-width: 620px; margin: 0 auto; padding: 16px 14px 0; }
   .top { display: flex; align-items: center; gap: 10px; }
   .home { text-decoration: none; font-size: 26px; }
-  .apptitle { font-size: 22px; color: var(--pink); }
+  .apptitle { font-size: 22px; color: var(--dark); }
   .grow { flex: 1; }
   .stars { font-size: 18px; background: var(--card); border: 2px solid var(--edge); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
   .iconbtn { width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--edge); background: var(--card); font-size: 20px; flex: none; }
@@ -99,7 +99,7 @@
   }
   @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .win .big { font-size: 56px; }
-  .win h2 { font-size: 28px; color: var(--pink); margin: 4px 0; font-weight: normal; }
+  .win h2 { font-size: 28px; color: var(--dark); margin: 4px 0; font-weight: normal; }
   .win .got { font-size: 34px; letter-spacing: 4px; margin: 6px 0; }
   .win p { font-size: 17px; color: var(--sub); margin-bottom: 14px; }
   .win .btns { display: flex; flex-direction: column; gap: 8px; }
@@ -197,16 +197,16 @@
   var DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], BIT = [1, 2, 4, 8], OPP = [2, 3, 0, 1];
   // 색 묶음: 바탕·단추·벽·그리는 선 색을 한꺼번에
   var THEMES = [
-    { name: '딸기우유', css: { pink: '#ff6f9f', dark: '#e0527f', shadow: '#f7c0d4', edge: '#ffd3e3', bg1: '#fff0f6', bg2: '#fff7ec', ink: '#5a4660', sub: '#9a8396', card: '#ffffff', chipon: '#ffffff' },
-      wall: '#ff8db4', floor: '#ffffff', boardBg: '#ffe6f0', pen: '#7cc8f5', meta: '#fff0f6' },
-    { name: '바다', css: { pink: '#3d9df2', dark: '#2a7fcc', shadow: '#bcdcf7', edge: '#cfe6fb', bg1: '#e9f6ff', bg2: '#effff9', ink: '#34506b', sub: '#7b93a8', card: '#ffffff', chipon: '#ffffff' },
-      wall: '#5cb3ee', floor: '#ffffff', boardBg: '#dcefff', pen: '#ffa94d', meta: '#e9f6ff' },
-    { name: '레몬', css: { pink: '#f5b400', dark: '#d19800', shadow: '#f3dc8f', edge: '#ffe9a6', bg1: '#fffbe3', bg2: '#f1fde6', ink: '#5b5232', sub: '#998f6c', card: '#ffffff', chipon: '#ffffff' },
-      wall: '#8fcf63', floor: '#ffffff', boardBg: '#fff2bf', pen: '#ff7fa8', meta: '#fffbe3' },
-    { name: '포도', css: { pink: '#9b72ec', dark: '#7d55d1', shadow: '#d8c8fa', edge: '#e4d8ff', bg1: '#f4eeff', bg2: '#fff0f8', ink: '#4f4266', sub: '#8f84a6', card: '#ffffff', chipon: '#ffffff' },
-      wall: '#b293f4', floor: '#ffffff', boardBg: '#ebe2ff', pen: '#ffc94a', meta: '#f4eeff' },
-    { name: '밤하늘', css: { pink: '#ffd166', dark: '#d9a93a', shadow: '#1c1b38', edge: '#4c4884', bg1: '#2a2950', bg2: '#3b3165', ink: '#f6f1ff', sub: '#b9b2d8', card: '#38366a', chipon: '#2a2950' },
-      wall: '#ffd166', floor: '#24234a', boardBg: '#1c1b3a', pen: '#7ee0c3', meta: '#2a2950' }
+    { name: '딸기우유', css: { pink: '#ffb8cf', dark: '#d9668f', shadow: '#ffd6e4', edge: '#ffe0eb', bg1: '#fff5f9', bg2: '#fffaf3', ink: '#6a5570', sub: '#a8949f', card: '#ffffff', chipon: '#8a3c5c' },
+      wall: '#f7a8c4', floor: '#ffffff', boardBg: '#ffeef4', pen: '#9fd6f5', meta: '#fff5f9' },
+    { name: '바다', css: { pink: '#a9d5fb', dark: '#4f93cf', shadow: '#d3e8fb', edge: '#dcedfc', bg1: '#f2f9ff', bg2: '#f3fffb', ink: '#4a6177', sub: '#8ea2b4', card: '#ffffff', chipon: '#2c5f8f' },
+      wall: '#9ccdf2', floor: '#ffffff', boardBg: '#e6f3ff', pen: '#ffc898', meta: '#f2f9ff' },
+    { name: '레몬', css: { pink: '#ffe08a', dark: '#c99a1a', shadow: '#f5e6b0', edge: '#fff0bf', bg1: '#fffdf0', bg2: '#f6fdee', ink: '#605a3e', sub: '#a39d80', card: '#ffffff', chipon: '#7a5c00' },
+      wall: '#b9e29a', floor: '#ffffff', boardBg: '#fff7d6', pen: '#ffb3cb', meta: '#fffdf0' },
+    { name: '포도', css: { pink: '#d2bdf7', dark: '#8c6ad6', shadow: '#e6dbfb', edge: '#ece3ff', bg1: '#f8f4ff', bg2: '#fff5fa', ink: '#5a4f70', sub: '#9b92ad', card: '#ffffff', chipon: '#5b3ea8' },
+      wall: '#c8b2f6', floor: '#ffffff', boardBg: '#f1ebff', pen: '#ffdf8a', meta: '#f8f4ff' },
+    { name: '밤하늘', css: { pink: '#ffe3a3', dark: '#e0bf6a', shadow: '#35335e', edge: '#5d5a92', bg1: '#45437a', bg2: '#574b86', ink: '#fbf7ff', sub: '#cbc5e6', card: '#504d86', chipon: '#45437a' },
+      wall: '#ffe3a3', floor: '#3d3b6c', boardBg: '#33315c', pen: '#a8f0dc', meta: '#45437a' }
   ];
   var theme;
 
