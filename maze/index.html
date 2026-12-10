@@ -119,6 +119,7 @@
   .day .d { font-size: 17px; }
   .day .s { font-size: 14px; color: var(--sub); margin-top: 3px; }
   .day.today { border-color: var(--pink); }
+  .sect { grid-column: 1 / -1; font-size: 17px; color: var(--dark); margin: 8px 2px 0; }
   .day.practice { background: var(--edge); }
   .glabel { text-align: center; font-size: 15px; color: var(--sub); margin-bottom: 6px; }
   .glabel b { color: var(--dark); font-weight: normal; }
@@ -179,7 +180,7 @@
   <div id="pickView">
     <div class="ask">오늘은 어떤 미로를 할까요?</div>
     <div class="lvcards" id="lvcards"></div>
-    <p class="tip">난이도마다 하루에 하나씩 새 미로가 생겨요.<br>지난 미로도 언제든 다시 할 수 있어요.</p>
+    <p class="tip">난이도마다 기본 미로 20개가 있고, 하루에 하나씩 새 미로가 생겨요.<br>지난 미로도 언제든 다시 할 수 있어요.</p>
   </div>
   <div id="listView" hidden>
     <div class="lhead"><button type="button" class="chip" id="listBack">◀ 난이도</button><h3 id="listTitle"></h3></div>
@@ -268,7 +269,13 @@
   var START = Date.UTC(2026, 11, 10);
   function todayIdx() { var d = new Date(); return Math.max(0, Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - START) / 86400000)); }
   function dayLabel(i) { var d = new Date(START + i * 86400000); return (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일'; }
-  function mazeFor(l, i) { return makeMaze(LEVELS[l].n, seeded((i + 1) * 7919 + l * 104729 + 12345)); }
+  // 기본 미로 20개: 번호 1000~1019 (날마다 미로는 0, 1, 2 … 날 번호)
+  var BASE = 1000, BASE_N = 20;
+  function mazeFor(l, i) {
+    return makeMaze(LEVELS[l].n, seeded(i >= BASE ? i * 7919 + l * 104729 + 777 : (i + 1) * 7919 + l * 104729 + 12345));
+  }
+  function mazeLabel(i) { return i >= BASE ? (i - BASE + 1) + '번 미로' : dayLabel(i) + ' 미로'; }
+  function allIds() { var a = [], t = todayIdx(); for (var i = t; i >= 0; i--) a.push(i); for (var j = 0; j < BASE_N; j++) a.push(BASE + j); return a; }
   var palIdx = Math.min(store.get('pal', 0), PALS.length - 1);
   var themeIdx = Math.min(store.get('theme', 0), THEMES.length - 1);
   var stars = store.get('stars', 0);
@@ -550,7 +557,7 @@
     cells = i < 0 ? makeMaze(N) : mazeFor(l, i);
     var t = todayIdx();
     document.getElementById('gameLabel').innerHTML = '<b>' + LEVELS[l].name + '</b> · ' +
-      (i < 0 ? '🎲 연습 미로' : dayLabel(i) + ' 미로' + (i === t ? ' ✨오늘' : ''));
+      (i < 0 ? '🎲 연습 미로' : mazeLabel(i) + (i === t ? ' ✨오늘' : ''));
     show('gameView');
     newGame(true);
   }
@@ -566,7 +573,7 @@
       '<b>' + pal.me + ' ' + pal.who + '</b>' + pal.ga + ' <b>' + pal.goal + ' ' + pal.what + '</b>' + pal.josa + ' 찾아가요!';
     renderPickers(); resize();
   }
-  function solvedCount(l) { var t = todayIdx(), c = 0; for (var i = 0; i <= t; i++) if (solved[l + '-' + i]) c++; return c; }
+  function solvedCount(l) { return allIds().filter(function (i) { return solved[l + '-' + i]; }).length; }
   function miniIcon(n) {   // 난이도 크기를 보여 주는 작은 격자
     var c = document.createElement('canvas'), sz = 36, r = window.devicePixelRatio || 1;
     c.width = c.height = sz * r; c.style.width = c.style.height = sz + 'px';
@@ -579,15 +586,15 @@
     var box = document.getElementById('lvcards'); box.innerHTML = '';
     var t = todayIdx();
     LEVELS.forEach(function (L, l) {
-      var got = solved[l + '-' + t] || 0, total = t + 1, sc = solvedCount(l);
+      var got = solved[l + '-' + t] || 0, total = allIds().length, sc = solvedCount(l), nx = nextUnsolved(l);
       var wrap = document.createElement('div'); wrap.className = 'lvwrap';
       var b = document.createElement('button'); b.type = 'button'; b.className = 'lvcard';
       b.innerHTML = '<div class="mini"></div><div class="tx"><div class="nm">' + L.name + '<small>' + L.n + '×' + L.n + '칸</small></div>' +
         '<div class="st">' + (got ? '오늘 미로 ' + '⭐'.repeat(got) : '오늘의 새 미로가 있어요') +
         '<br>푼 미로 <b>' + sc + '</b> / ' + total + '개</div></div>' +
-        '<div class="go' + (got ? ' done' : '') + '">' + (got ? '✅ 풀었어요' : '✨ 하기') + '</div>';
+        '<div class="go' + (got && nx < 0 ? ' done' : '') + '">' + (!got ? '✨ 하기' : nx < 0 ? '✅ 다 풀었어요' : '➡️ 계속') + '</div>';
       b.querySelector('.mini').appendChild(miniIcon(L.n));
-      b.onclick = function () { tone(700, 0, 0.08, 'triangle', 0.05); if (got) openList(l); else play(l, t); };
+      b.onclick = function () { tone(700, 0, 0.08, 'triangle', 0.05); if (!got) play(l, t); else if (nx >= 0) play(l, nx); else openList(l); };
       wrap.appendChild(b);
       var a = document.createElement('button'); a.type = 'button'; a.className = 'listlink';
       a.textContent = '📅 모든 미로 보기 (' + total + '개)';
@@ -600,14 +607,20 @@
   function openList(l) {
     var t = todayIdx(), box = document.getElementById('days'); box.innerHTML = '';
     document.getElementById('listTitle').textContent = LEVELS[l].name + ' 미로 모음';
-    for (var i = t; i >= 0; i--) (function (i) {
+    function sect(txt) { var h = document.createElement('div'); h.className = 'sect'; h.textContent = txt; box.appendChild(h); }
+    function tile(i) {
       var got = solved[l + '-' + i] || 0, b = document.createElement('button');
       b.type = 'button'; b.className = 'day' + (i === t ? ' today' : '');
-      b.innerHTML = '<div class="d">' + dayLabel(i) + '</div><div class="s">' + (i === t ? '✨오늘 ' : '') +
-        (got ? '⭐'.repeat(got) : '아직 안 풀었어요') + '</div>';
+      b.innerHTML = '<div class="d">' + (i >= BASE ? (i - BASE + 1) + '번' : dayLabel(i)) + '</div><div class="s">' + (i === t ? '✨오늘 ' : '') +
+        (got ? '⭐'.repeat(got) : '아직이에요') + '</div>';
       b.onclick = function () { play(l, i); };
       box.appendChild(b);
-    })(i);
+    }
+    sect('📅 날마다 새 미로');
+    for (var i = t; i >= 0; i--) tile(i);
+    sect('🧩 기본 미로 ' + BASE_N + '개');
+    for (var j = 0; j < BASE_N; j++) tile(BASE + j);
+    sect('🎲 연습');
     var p = document.createElement('button'); p.type = 'button'; p.className = 'day practice';
     p.innerHTML = '<div class="d">🎲 연습 미로</div><div class="s">할 때마다 달라요</div>';
     p.onclick = function () { play(l, -1); };
@@ -644,11 +657,11 @@
     document.getElementById('winText').textContent =
       (path.length - 1) + '걸음, ' + fmt(took) + ' 걸렸어요' + (hints ? ' (힌트 ' + hints + '번)' : '') + note;
     var nx = nextUnsolved();
-    document.getElementById('nextBtn').textContent = nx < 0 ? '🎲 연습 미로 하나 더' : '➡️ 안 푼 ' + dayLabel(nx) + ' 미로';
+    document.getElementById('nextBtn').textContent = nx < 0 ? '🎲 연습 미로 하나 더' : '➡️ 안 푼 ' + mazeLabel(nx);
     winSound();
     setTimeout(function () { document.getElementById('winBox').hidden = false; party(pal); }, 250);
   }
-  function nextUnsolved() { for (var i = todayIdx(); i >= 0; i--) if (!solved[level + '-' + i]) return i; return -1; }
+  function nextUnsolved(l) { if (l === undefined) l = level; var a = allIds(); for (var k = 0; k < a.length; k++) if (!solved[l + '-' + a[k]]) return a[k]; return -1; }
   document.getElementById('againBtn').onclick = function () { document.getElementById('winBox').hidden = true; renderPick(); };
   document.getElementById('nextBtn').onclick = function () {
     document.getElementById('winBox').hidden = true; play(level, nextUnsolved());
@@ -704,7 +717,7 @@
     var ans = solve(0, N * N - 1);
     document.getElementById('printArea').innerHTML =
       '<div class="ppage"><div class="ptitle">' + title + '</div>' +
-      '<div class="pname">이름: ______________ &nbsp; 날짜: ____월 ____일 &nbsp; (' + LEVELS[level].name + (day >= 0 ? ' · ' + dayLabel(day) + ' 미로' : '') + ')</div>' +
+      '<div class="pname">이름: ______________ &nbsp; 날짜: ____월 ____일 &nbsp; (' + LEVELS[level].name + (day >= 0 ? ' · ' + mazeLabel(day) : '') + ')</div>' +
       '<img src="' + img({ print: true }) + '" alt="미로"></div>' +
       '<div class="ppage ans"><div class="ptitle">정답</div>' +
       '<img src="' + img({ print: true, trail: ans, trailColor: '#e53935', alpha: 0.6 }) + '" alt="정답"></div>';
