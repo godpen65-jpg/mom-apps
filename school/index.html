@@ -57,7 +57,6 @@
   .c-방학 { background: #e6fcf5; color: #087f5b; }
   .c-신청 { background: #f3f0ff; color: #5f3dc4; }
   .c-숙제 { background: #f1f3f5; color: #495057; }
-  .gcal { font-size: 13px; color: var(--sub); text-decoration: underline; margin-top: 4px; display: inline-block; }
   .empty { color: var(--sub); font-size: 15px; padding: 10px 2px; }
 
   .filters { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -96,8 +95,7 @@
 
   <div class="cal">
     <b>📲 내 폰 캘린더에 한 번에 넣기</b><br>
-    아래 버튼을 누르면 앞으로 남은 일정이 캘린더 파일로 열려요. 아이폰은 '모두 추가', 갤럭시는 파일을 캘린더 앱으로 열면 돼요.
-    일정 하나만 넣고 싶으면 각 일정 아래 '구글 캘린더에 추가'를 누르세요.<br>
+    아래 버튼을 누르면 앞으로 남은 일정이 캘린더 파일로 열려요. 아이폰은 '모두 추가', 갤럭시는 파일을 캘린더 앱으로 열면 돼요.<br>
     <a class="btn" href="school.ics" download>캘린더 파일 받기</a>
   </div>
 
@@ -142,11 +140,6 @@
     if (e.s > T) { var n = Math.round((parse(e.s) - today) / 864e5); return { txt: n === 1 ? '내일' : 'D-' + n }; }
     return null;
   }
-  function gcal(e) {
-    var s = e.s.replace(/-/g, ''), en = ymd(addDays(parse(e.end), 1)).replace(/-/g, '');
-    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.title) +
-      '&dates=' + s + '/' + en + '&details=' + encodeURIComponent([e.t, e.n].filter(Boolean).join(' / '));
-  }
   function card(e) {
     var d = dday(e), past = e.end < T;
     var h = '<div class="ev' + (past ? ' past' : '') + '"><div class="date"><div class="md">' + md(e.s) + '</div><div class="dw">' +
@@ -156,7 +149,6 @@
     if (e.t) h += '<div class="meta time">🕘 ' + esc(e.t) + '</div>';
     if (e.n) h += '<div class="meta">' + esc(e.n) + '</div>';
     if (e.w && e.w !== '전체' && e.w !== '1학년') h += '<div class="meta">대상: ' + esc(e.w) + '</div>';
-    if (!past) h += '<a class="gcal" href="' + gcal(e) + '" target="_blank" rel="noopener">구글 캘린더에 추가</a>';
     return h + '</div></div>';
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
