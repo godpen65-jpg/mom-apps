@@ -72,7 +72,6 @@
     <a href="#march">3월 첫 달</a>
     <a href="#year">1학년 1년</a>
     <a href="#kid">아이와 해 둘 것</a>
-    <a href="#mom">엄마 준비</a>
   </nav>
 
   <h2 id="timeline">🗓️ 당첨부터 입학까지 할 일</h2>
@@ -203,24 +202,11 @@
     <li><label><input type="checkbox"><span>40분 자리에 앉아 한 가지 활동에 집중하기</span></label></li>
   </ul>
 
-  <h2 id="mom">👩 엄마가 미리 준비할 것</h2>
-  <ul class="check">
-    <li><label><input type="checkbox"><span>e알리미 앱 설치·학교 등록 (학사일정 변경, 신청은 다 여기로 와요)</span></label></li>
-    <li><label><input type="checkbox"><span>통학버스 노선도 보고 호차·정류소 미리 정하기</span></label></li>
-    <li><label><input type="checkbox"><span>교복 사이즈 재 두기 (집에 있는 옷과 줄자로 비교)</span></label></li>
-    <li><label><input type="checkbox"><span>아이 영문 이름(여권명) 정하기</span></label></li>
-    <li><label><input type="checkbox"><span>입학 후 하이클래스(학급 앱) 가입 — 알림장이 매일 올라와요</span></label></li>
-    <li><label><input type="checkbox"><span>매일 알림장 읽고 서명하는 시간 정하기</span></label></li>
-    <li><label><input type="checkbox"><span>하교 후 동선 정하기 (돌봄교실이 없을 수 있어요)</span></label></li>
-    <li><label><input type="checkbox"><span>외투 안쪽, 가방, 물병 등 모든 물건에 이름 쓰기</span></label></li>
-    <li><label><input type="checkbox"><span>하루 30분, 연산 채점과 오답 같이 보는 시간 비워 두기</span></label></li>
-  </ul>
-
   <p class="foot">1학년 엄마가 직접 받은 공지를 바탕으로 정리했어요. 학교와 해마다 운영이 다를 수 있으니 참고용으로 봐 주세요. 학교 공지가 항상 우선이에요.</p>
 </div>
 <script>
 (function () {
-  var KEY = 'ready-checks-v1', saved = {};
+  var KEY = 'ready-checks-v2', saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
   var boxes = document.querySelectorAll('.check input');
   function upd() {
