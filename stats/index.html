@@ -69,6 +69,9 @@
   <div class="sec">🌸 공유용 앱</div>
   <div id="grp-share"></div>
 
+  <div class="sec">🔒 비밀 앱 모음</div>
+  <div id="grp-private"></div>
+
   <div class="sec">🏠 모아보기 허브</div>
   <div id="grp-hub"></div>
 
@@ -96,6 +99,8 @@ var SITES=[
   {g:"share",  e:"📔", nm:"일기 5문장",     key:"diary",       url:"https://godpen65-jpg.github.io/mom-apps/diary/"},
   {g:"share",  e:"🍕", nm:"영문법 만화",    key:"grammar",     url:"https://godpen65-jpg.github.io/mom-apps/grammar/"},
   {g:"share",  e:"🌱", nm:"교육청 자료",    key:"edulinks",    url:"https://godpen65-jpg.github.io/mom-apps/edu-links/"},
+  {g:"share",  e:"📅", nm:"1학년 학교 일정", key:"school",   url:"https://godpen65-jpg.github.io/mom-apps/school/"},
+  {g:"private",e:"🎒", nm:"7세 입학 준비 가이드", key:"ready", url:"https://godpen-private.pages.dev/ready/"},
   {g:"share",  e:"✂️", nm:"PDF 나누기",     key:"pdfsplit",    url:"https://godpen65-jpg.github.io/pdf-page-splitter/"},
   {g:"hub",    e:"🏠", nm:"엄마표앱 모음",  key:"momapps",     url:"https://godpen65-jpg.github.io/mom-apps/home/"}
 ];
@@ -108,7 +113,7 @@ function cardHTML(s){
 }
 
 function render(){
-  ["share","hub"].forEach(function(g){
+  ["share","private","hub"].forEach(function(g){
     var box=document.getElementById("grp-"+(g==="share"?"share":g==="private"?"private":"hub"));
     box.innerHTML=SITES.filter(function(s){return s.g===g;}).map(cardHTML).join("");
   });
