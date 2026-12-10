@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<!-- 홈 화면 앱 설치용 (📅 아이콘) -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="install.js" defer></script>
+<meta name="theme-color" content="#fff4e6">
+<title>1학년 학교 일정 도우미</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #fffaf3; --card: #ffffff; --ink: #3b3530; --sub: #8a7f76; --line: #f0e6da;
+    --main: #ff8a4c; --main-soft: #fff0e4;
+  }
+  body { font-family: 'Gowun Dodum', sans-serif; background: var(--bg); color: var(--ink);
+    padding: 20px 16px 60px; word-break: keep-all; overflow-wrap: break-word; }
+  .wrap { max-width: 520px; margin: 0 auto; }
+  h1 { font-family: 'Jua', sans-serif; font-size: 26px; font-weight: 400; }
+  .lead { color: var(--sub); font-size: 14px; margin-top: 4px; }
+  h2 { font-family: 'Jua', sans-serif; font-weight: 400; font-size: 19px; margin: 26px 0 10px; }
+
+  /* 질문창 */
+  .ask { margin-top: 18px; background: var(--card); border: 2px solid var(--main); border-radius: 18px; padding: 6px 6px 6px 14px; display: flex; gap: 6px; }
+  .ask input { flex: 1; border: 0; outline: 0; font: inherit; font-size: 16px; background: transparent; min-width: 0; }
+  .ask button { border: 0; background: var(--main); color: #fff; font-family: 'Jua', sans-serif; font-size: 16px; border-radius: 13px; padding: 10px 16px; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; }
+  .answer { margin-top: 14px; display: none; }
+  .answer.on { display: block; }
+  .say { background: var(--main-soft); border-radius: 16px; padding: 14px 16px; font-size: 16px; line-height: 1.6; }
+  .say b { color: #d9622b; }
+
+  /* 일정 카드 */
+  .ev { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 8px; display: flex; gap: 12px; }
+  .ev.past { opacity: .5; }
+  .date { flex: 0 0 62px; text-align: center; }
+  .date .md { font-family: 'Jua', sans-serif; font-size: 18px; }
+  .date .dw { font-size: 13px; color: var(--sub); }
+  .date .dd { display: inline-block; margin-top: 4px; font-size: 12px; background: var(--main); color: #fff; border-radius: 8px; padding: 1px 7px; }
+  .date .dd.today { background: #e5484d; }
+  .body { flex: 1; min-width: 0; }
+  .ttl { font-size: 16px; font-weight: 700; line-height: 1.4; }
+  .meta { font-size: 14px; color: var(--sub); margin-top: 3px; line-height: 1.5; }
+  .time { color: #d9622b; }
+  .tag { display: inline-block; font-size: 12px; border-radius: 6px; padding: 1px 6px; margin-right: 4px; vertical-align: 1px; }
+  .c-시험 { background: #ffe3e3; color: #c92a2a; }
+  .c-행사 { background: #e7f5ff; color: #1864ab; }
+  .c-하교 { background: #fff3bf; color: #8a6100; }
+  .c-방학 { background: #e6fcf5; color: #087f5b; }
+  .c-신청 { background: #f3f0ff; color: #5f3dc4; }
+  .c-숙제 { background: #f1f3f5; color: #495057; }
+  .gcal { font-size: 13px; color: var(--sub); text-decoration: underline; margin-top: 4px; display: inline-block; }
+  .empty { color: var(--sub); font-size: 15px; padding: 10px 2px; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filters .chip.on { background: var(--main); color: #fff; border-color: var(--main); }
+  .month { font-family: 'Jua', sans-serif; font-size: 17px; margin: 18px 0 2px; color: #b8754a; }
+  .toggle { margin-top: 12px; }
+
+  .cal { margin-top: 26px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; font-size: 15px; line-height: 1.6; }
+  .cal a.btn { display: inline-block; margin-top: 8px; background: var(--ink); color: #fff; text-decoration: none; border-radius: 12px; padding: 10px 16px; font-family: 'Jua', sans-serif; }
+  .foot { margin-top: 26px; font-size: 13px; color: var(--sub); line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📅 1학년 학교 일정 도우미</h1>
+  <p class="lead" id="lead"></p>
+
+  <div class="ask">
+    <input id="q" type="search" placeholder="예) 2월 4일 몇 시 하교야?" enterkeyhint="search" autocomplete="off">
+    <button id="go">물어보기</button>
+  </div>
+  <div class="chips" id="examples"></div>
+  <div class="answer" id="answer"></div>
+
+  <h2>🔥 이번 주</h2>
+  <div id="thisWeek"></div>
+  <h2>👀 다음 주</h2>
+  <div id="nextWeek"></div>
+  <h2>⏰ 놓치면 안 되는 신청·마감 (30일 안)</h2>
+  <div id="deadlines"></div>
+
+  <h2>🗓️ 전체 일정</h2>
+  <div class="filters" id="filters"></div>
+  <button class="chip toggle" id="pastBtn">지난 일정도 보기</button>
+  <div id="all"></div>
+
+  <div class="cal">
+    <b>📲 내 폰 캘린더에 한 번에 넣기</b><br>
+    아래 버튼을 누르면 앞으로 남은 일정이 캘린더 파일로 열려요. 아이폰은 '모두 추가', 갤럭시는 파일을 캘린더 앱으로 열면 돼요.
+    일정 하나만 넣고 싶으면 각 일정 아래 '구글 캘린더에 추가'를 누르세요.<br>
+    <a class="btn" href="school.ics" download>캘린더 파일 받기</a>
+  </div>
+
+  <p class="foot">
+    학교 공지(알림장·주간생활계획표·e알리미)를 모아 정리한 거예요. 날짜가 바뀔 수 있으니 <b>학교 공지가 항상 우선</b>이에요.<br>
+    반마다 다른 일정(공개수업 등)은 2반 기준이에요. 틀린 곳이나 새 소식은 만든 엄마에게 알려 주세요.
+  </p>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  var EV = (window.EVENTS || []).map(function (e, i) {
+    e.id = i; e.end = e.e || e.s;
+    e.hay = [e.title, e.n || '', e.k || '', e.t || '', e.c, e.w || ''].join(' ').toLowerCase();
+    e.key = [e.title, e.k || '', e.t || ''].join(' ').toLowerCase();   // 분류 낱말은 제목·검색어·시간에서만 찾기
+    return e;
+  });
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  var CAT = { '시험': '시험·인증', '행사': '행사·공개수업', '하교': '하교·휴업', '방학': '방학·방과후', '신청': '신청·납부', '숙제': '숙제·제출' };
+
+  // 오늘 (한국 시간)
+  function ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  var now = new Date(Date.now() + (now0() + 540) * 60000);
+  function now0() { return new Date().getTimezoneOffset(); }
+  var today = new Date(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  var T = ymd(today);
+  function monday(d) { var k = (d.getDay() + 6) % 7; return addDays(d, -k); }
+
+  document.getElementById('lead').textContent =
+    '오늘 ' + (today.getMonth() + 1) + '월 ' + today.getDate() + '일 (' + DOW[today.getDay()] + ') · 일정 정리 ' + window.UPDATED.slice(5).replace('-', '/') + ' 기준';
+
+  function md(s) { var d = parse(s); return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function range(e) {
+    if (e.end === e.s) return md(e.s) + '(' + DOW[parse(e.s).getDay()] + ')';
+    return md(e.s) + '(' + DOW[parse(e.s).getDay()] + ') ~ ' + md(e.end) + '(' + DOW[parse(e.end).getDay()] + ')';
+  }
+  function dday(e) {
+    if (e.s <= T && e.end >= T) return { txt: e.s === e.end ? '오늘' : '진행 중', today: true };
+    if (e.s > T) { var n = Math.round((parse(e.s) - today) / 864e5); return { txt: n === 1 ? '내일' : 'D-' + n }; }
+    return null;
+  }
+  function gcal(e) {
+    var s = e.s.replace(/-/g, ''), en = ymd(addDays(parse(e.end), 1)).replace(/-/g, '');
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.title) +
+      '&dates=' + s + '/' + en + '&details=' + encodeURIComponent([e.t, e.n].filter(Boolean).join(' / '));
+  }
+  function card(e) {
+    var d = dday(e), past = e.end < T;
+    var h = '<div class="ev' + (past ? ' past' : '') + '"><div class="date"><div class="md">' + md(e.s) + '</div><div class="dw">' +
+      DOW[parse(e.s).getDay()] + (e.end !== e.s ? ' ~ ' + md(e.end) : '') + '</div>' +
+      (d ? '<span class="dd' + (d.today ? ' today' : '') + '">' + d.txt + '</span>' : '') + '</div><div class="body">' +
+      '<div class="ttl"><span class="tag c-' + e.c + '">' + CAT[e.c].split('·')[0] + '</span>' + esc(e.title) + '</div>';
+    if (e.t) h += '<div class="meta time">🕘 ' + esc(e.t) + '</div>';
+    if (e.n) h += '<div class="meta">' + esc(e.n) + '</div>';
+    if (e.w && e.w !== '전체' && e.w !== '1학년') h += '<div class="meta">대상: ' + esc(e.w) + '</div>';
+    if (!past) h += '<a class="gcal" href="' + gcal(e) + '" target="_blank" rel="noopener">구글 캘린더에 추가</a>';
+    return h + '</div></div>';
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function overlap(e, a, b) { return e.s <= b && e.end >= a; }
+  function list(el, arr, emptyMsg) {
+    document.getElementById(el).innerHTML = arr.length ? arr.map(card).join('') : '<p class="empty">' + emptyMsg + '</p>';
+  }
+  function sortEv(a, b) { return a.s < b.s ? -1 : a.s > b.s ? 1 : a.id - b.id; }
+
+  // 이번 주 / 다음 주 / 마감
+  var m = monday(today);
+  var w1a = ymd(m), w1b = ymd(addDays(m, 6)), w2a = ymd(addDays(m, 7)), w2b = ymd(addDays(m, 13));
+  list('thisWeek', EV.filter(function (e) { return overlap(e, w1a, w1b); }).sort(sortEv), '이번 주엔 정리된 일정이 없어요.');
+  list('nextWeek', EV.filter(function (e) { return overlap(e, w2a, w2b); }).sort(sortEv), '다음 주엔 정리된 일정이 없어요.');
+  var d30 = ymd(addDays(today, 30));
+  list('deadlines', EV.filter(function (e) { return e.c === '신청' && e.end >= T && e.s <= d30; }).sort(sortEv), '30일 안에 마감되는 신청은 없어요.');
+
+  // 전체 일정 (월별, 분류 필터)
+  var cur = '전체', showPast = false;
+  var f = document.getElementById('filters');
+  ['전체'].concat(Object.keys(CAT)).forEach(function (k) {
+    var b = document.createElement('button'); b.className = 'chip' + (k === '전체' ? ' on' : '');
+    b.textContent = k === '전체' ? '전체' : CAT[k]; b.onclick = function () {
+      cur = k; [].forEach.call(f.children, function (x) { x.classList.remove('on'); }); b.classList.add('on'); drawAll();
+    }; f.appendChild(b);
+  });
+  document.getElementById('pastBtn').onclick = function () {
+    showPast = !showPast; this.textContent = showPast ? '지난 일정 숨기기' : '지난 일정도 보기'; drawAll();
+  };
+  function drawAll() {
+    var arr = EV.filter(function (e) { return (cur === '전체' || e.c === cur) && (showPast || e.end >= T); }).sort(sortEv);
+    var h = '', last = '';
+    arr.forEach(function (e) {
+      var d = parse(e.s), key = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월';
+      if (key !== last) { h += '<div class="month">' + key + '</div>'; last = key; }
+      h += card(e);
+    });
+    document.getElementById('all').innerHTML = h || '<p class="empty">해당하는 일정이 없어요.</p>';
+  }
+  drawAll();
+
+  // ── 질문 답하기 ──
+  // 학년도 기준: 3~12월은 2026년, 1~2월은 2027년
+  function yearOf(mo) { return mo >= 3 ? 2026 : 2027; }
+  var SYN = {
+    '하교': ['하교', '끝나', '마치', '집에 오', '몇시에 와', '몇 시에 와'],
+    '휴업': ['쉬는', '쉬어', '휴업', '휴일', '노는', '안 가', '안가', '등교 안'],
+    '시험': ['시험', '평가', '테스트', 'test', '인증', '대회', '콘테스트', 'contest', '단원평가'],
+    '방학': ['방학', '방학식', '개학'],
+    '신청': ['신청', '마감', '납부', '출금', '돈', '내야', '비용', '수업료', '환불', '회신'],
+    '공개수업': ['참관', '공개수업', '공개 수업', '총회', '상담'],
+    '숙제': ['숙제', 'hw', '제출']
+  };
+  var STOP = ['우리', '아이', '애', '학교', '일정', '이야', '인가', '하나', '하는', '보는', '봐', '해', '해요', '야', '요', '날', '좀', '다시', '돼', '되', '시', '거', '것', '전체', '혹시'];
+
+  function dateRange(q) {
+    var t = today;
+    if (/오늘/.test(q)) return [T, T, '오늘'];
+    if (/내일/.test(q)) { var a = ymd(addDays(t, 1)); return [a, a, '내일']; }
+    if (/모레/.test(q)) { var b = ymd(addDays(t, 2)); return [b, b, '모레']; }
+    if (/다음\s*주/.test(q)) return [w2a, w2b, '다음 주'];
+    if (/이번\s*주|금주/.test(q)) return [w1a, w1b, '이번 주'];
+    if (/다음\s*달/.test(q)) { var nm = new Date(t.getFullYear(), t.getMonth() + 1, 1); return [ymd(nm), ymd(new Date(nm.getFullYear(), nm.getMonth() + 1, 0)), '다음 달']; }
+    if (/이번\s*달/.test(q)) return [ymd(new Date(t.getFullYear(), t.getMonth(), 1)), ymd(new Date(t.getFullYear(), t.getMonth() + 1, 0)), '이번 달'];
+    var mdm = q.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일?/) || q.match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
+    if (mdm) { var mo = +mdm[1], da = +mdm[2]; var s = ymd(new Date(yearOf(mo), mo - 1, da)); return [s, s, mo + '월 ' + da + '일']; }
+    var mm = q.match(/(\d{1,2})\s*월/);
+    if (mm) { var mo2 = +mm[1], y = yearOf(mo2); return [ymd(new Date(y, mo2 - 1, 1)), ymd(new Date(y, mo2, 0)), mo2 + '월']; }
+    return null;
+  }
+  function stripDate(q) {
+    return q.replace(/(\d{1,2})\s*월\s*(\d{1,2})\s*일?|(\d{1,2})\s*\/\s*(\d{1,2})|(\d{1,2})\s*월|오늘|내일|모레|다음\s*주|이번\s*주|금주|다음\s*달|이번\s*달/g, ' ');
+  }
+  function answer(raw) {
+    var q = raw.trim().toLowerCase();
+    var box = document.getElementById('answer');
+    if (!q) { box.classList.remove('on'); return; }
+    var r = dateRange(q), rest = stripDate(q);
+    var groups = [];   // 같은 뜻 낱말 묶음
+    Object.keys(SYN).forEach(function (k) {
+      if (SYN[k].some(function (w) { return rest.indexOf(w) >= 0; })) {
+        SYN[k].forEach(function (w) { rest = rest.split(w).join(' '); });
+        groups.push(k);
+      }
+    });
+    var words = rest.split(/[\s,.!~?]+/)
+      .filter(function (w) { return w && STOP.indexOf(w) < 0 && !/^(언제|몇|알려|있|뭐|어떻|무슨|어디)/.test(w); })
+      .map(function (w) { return w.replace(/(이랑|에서|부터|까지|은|는|이|가|을|를|도|랑|에|의|야|요|지|니)$/, ''); })
+      .filter(function (w) { return STOP.indexOf(w) < 0 && (w.length >= 2 || /[a-z]/.test(w)); });
+
+    function hit(e) {
+      var ok = true;
+      groups.forEach(function (g) {
+        var m = SYN[g].some(function (w) { return e.key.indexOf(w) >= 0; }) ||
+          (g === '시험' && e.c === '시험') || (g === '신청' && e.c === '신청') || (g === '방학' && e.c === '방학') ||
+          (g === '휴업' && /휴업|쉼/.test(e.hay)) || (g === '숙제' && e.c === '숙제');
+        if (!m) ok = false;
+      });
+      words.forEach(function (w) { if (e.hay.indexOf(w) < 0) ok = false; });
+      return ok;
+    }
+    var found = EV.filter(function (e) { return (!r || overlap(e, r[0], r[1])) && (groups.length || words.length ? hit(e) : true); }).sort(sortEv);
+    // 다 맞는 게 없으면, 이름 낱말만으로 다시 찾기 (예: '썸머스쿨 하교' → 썸머스쿨)
+    if (!found.length && groups.length && words.length) {
+      var g0 = groups; groups = [];
+      found = EV.filter(function (e) { return (!r || overlap(e, r[0], r[1])) && hit(e); }).sort(sortEv);
+      groups = g0;
+    }
+    if (!found.length && groups.length > 1 && !words.length) {
+      found = EV.filter(function (e) {
+        return (!r || overlap(e, r[0], r[1])) && groups.some(function (g) { return SYN[g].some(function (w) { return e.key.indexOf(w) >= 0; }); });
+      }).sort(sortEv);
+    }
+    // 낱말이 여러 개라 아무것도 안 걸리면, 하나라도 맞는 걸로 다시 찾기
+    if (!found.length && words.length > 1) {
+      found = EV.filter(function (e) {
+        return (!r || overlap(e, r[0], r[1])) && words.some(function (w) { return e.hay.indexOf(w) >= 0; });
+      }).sort(sortEv);
+    }
+
+    var say;
+    if (!found.length) {
+      say = r ? '<b>' + r[2] + '</b>에는 ' + (groups.length || words.length ? '그런 ' : '') + '정리된 일정이 없어요.' :
+        '찾는 일정이 없어요. "줄넘기", "하교", "방학", "12월"처럼 짧게 물어봐 주세요.';
+      if (r && groups.indexOf('하교') >= 0) say += '<br>평소 하교는 월·수·금 14:30, 화·목 16:10이에요 (방과후 신청에 따라 달라요).';
+    } else {
+      var up = found.filter(function (e) { return e.end >= T; });
+      var top = up[0] || found[found.length - 1];  // 정렬 전이라 마지막 = 가장 최근
+      if (groups.indexOf('방학') >= 0 && !words.length) {   // "방학 언제" → 방학식을 먼저
+        var bs = up.filter(function (e) { return /방학식/.test(e.title); })[0]; if (bs) top = bs;
+      }
+      say = (r ? '<b>' + r[2] + '</b> 일정이 ' + found.length + '개 있어요. ' : (up.length ? '가장 가까운 건 ' : '앞으로 남은 건 없고, 가장 최근엔 ')) +
+        '<b>' + range(top) + ' ' + esc(top.title) + '</b>' + (top.t ? ' — ' + esc(top.t) : '') + (top.n ? '<br>' + esc(top.n) : '');
+    }
+    // 날짜를 안 물었으면 앞으로 남은 일정 먼저, 지난 일정은 최근 것부터 뒤에
+    if (!r) found = found.filter(function (e) { return e.end >= T; }).concat(found.filter(function (e) { return e.end < T; }).reverse());
+    box.innerHTML = '<div class="say">' + say + '</div>' + found.slice(0, 20).map(card).join('');
+    box.classList.add('on');
+  }
+  var input = document.getElementById('q');
+  document.getElementById('go').onclick = function () { answer(input.value); input.blur(); };
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { answer(input.value); input.blur(); } });
+  ['이번 주 시험', '다음 주 일정', '종업식 하교', '중국어 인증', '방학 언제', '2월 일정', '신청 마감'].forEach(function (x) {
+    var b = document.createElement('button'); b.className = 'chip'; b.textContent = x;
+    b.onclick = function () { input.value = x; answer(x); }; document.getElementById('examples').appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
