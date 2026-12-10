@@ -1,6 +1,6 @@
 {
   "id": "/mom-apps/school/",
-  "name": "1학년 학교 일정 도우미",
+  "name": "학교 일정 도우미",
   "short_name": "학교일정",
   "lang": "ko",
   "start_url": "./",
