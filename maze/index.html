@@ -162,11 +162,12 @@
     <div class="acts">
       <button type="button" class="act main" id="newBtn">🔄 새 미로</button>
       <button type="button" class="act" id="hintBtn">💡 힌트</button>
+      <button type="button" class="act" id="undoBtn">✏️ 한 획 지우기</button>
       <button type="button" class="act" id="restartBtn">↩️ 처음부터</button>
       <button type="button" class="act" id="printBtn">🖨 인쇄하기</button>
     </div>
   </div></div>
-  <p class="tip">손가락으로 친구를 끌고 가거나, 화살표를 눌러요.<br>힌트 없이 풀면 ⭐⭐⭐ 별 세 개!</p>
+  <p class="tip">친구가 있는 곳에서부터 손가락으로 길을 그려요. 벽은 못 지나가요.<br>잘못 그렸으면 ✏️ 한 획 지우기, 화살표로도 갈 수 있어요.<br>힌트 없이 풀면 ⭐⭐⭐ 별 세 개!</p>
 </div>
 
 <div class="overlay" id="winBox" hidden>
@@ -284,6 +285,16 @@
       });
       g.stroke(); g.globalAlpha = 1;
     }
+    // 손으로 그린 길
+    if (opt.strokes) {
+      g.strokeStyle = opt.trailColor; g.lineWidth = cell * 0.2; g.lineCap = 'round'; g.lineJoin = 'round';
+      opt.strokes.forEach(function (s) {
+        g.beginPath();
+        s.pts.forEach(function (q, i) { var x = p + q[0] * cell, y = p + q[1] * cell; if (i) g.lineTo(x, y); else g.moveTo(x, y); });
+        if (s.pts.length === 1) g.lineTo(p + s.pts[0][0] * cell + 0.1, p + s.pts[0][1] * cell);
+        g.stroke();
+      });
+    }
     // 벽
     g.strokeStyle = opt.print ? '#000' : WALL;
     g.lineWidth = Math.max(2, cell * (opt.print ? 0.12 : 0.16)); g.lineCap = 'round';
@@ -302,8 +313,9 @@
     g.textAlign = 'center'; g.textBaseline = 'middle';
     var goal = N * N - 1;
     g.fillText(pal.goal, p + (goal % N + 0.5) * cell, p + (((goal / N) | 0) + 0.55) * cell);
-    var me = opt.me === undefined ? 0 : opt.me;
-    g.fillText(pal.me, p + (me % N + 0.5) * cell, p + (((me / N) | 0) + 0.55) * cell);
+    var at = opt.at || { x: 0.5, y: 0.5 };
+    if (opt.at) g.font = (cell * 0.62) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    g.fillText(pal.me, p + at.x * cell, p + (at.y + 0.04) * cell);
   }
   function draw() {
     if (!cells) return;
@@ -311,8 +323,13 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var showHint = Date.now() < hintUntil;
     drawMaze(ctx, size, cs, pad, {
-      trail: path, trailColor: PALS[palIdx].color, me: path[path.length - 1]
+      strokes: strokes, trailColor: PALS[palIdx].color, at: tip
     });
+    if (Date.now() < pulseUntil) {
+      ctx.save(); ctx.strokeStyle = '#ff8a3d'; ctx.lineWidth = 4; ctx.setLineDash([6, 5]);
+      ctx.beginPath(); ctx.arc(pad + tip.x * cs, pad + tip.y * cs, Math.max(cs * 0.55, 22), 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
     if (showHint) {
       var from = path[path.length - 1];
       var h = solve(from, N * N - 1);
@@ -347,50 +364,101 @@
   function winSound() { [523, 659, 784, 1047, 784, 1047].forEach(function (f, i) { tone(f, i * 0.11, 0.22, 'triangle', 0.09); }); }
 
   // ---------- 움직이기 ----------
+  // 길은 손가락으로 그린 그대로 남는다 (칸 단위 좌표). 벽을 만나면 넘지 않고 벽을 따라 미끄러진다.
+  var MARGIN = 0.24;      // 벽에서 이만큼 떨어져서 그림 (칸 크기 기준)
+  var tip, strokes, pulseUntil = 0, lastBump = 0;
   function cur() { return path[path.length - 1]; }
+  function cellMove(d) {
+    var c = cur(), nb = (((c / N) | 0) + DY[d]) * N + (c % N + DX[d]);
+    if (path.length > 1 && path[path.length - 2] === nb) path.pop(); else path.push(nb);
+    if (!startTime) { startTime = Date.now(); timerId = setInterval(tick, 500); }
+    document.getElementById('steps').textContent = path.length - 1;
+    stepSound();
+  }
+  function bumpOnce() { var t = Date.now(); if (t - lastBump > 350) { lastBump = t; bumpSound(); } }
+  // 지금 연필 끝(tip)에서 (tx, ty) 쪽으로 조금씩 따라가기
+  function moveTip(tx, ty) {
+    var stroke = strokes[strokes.length - 1];
+    for (var guard = 0; guard < 600 && !done; guard++) {
+      var dx = tx - tip.x, dy = ty - tip.y, dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 0.01) break;
+      var st = Math.min(0.08, dist), qx = tip.x + dx / dist * st, qy = tip.y + dy / dist * st;
+      var c = cur(), cx = c % N, cy = (c / N) | 0, blocked = false;
+      var fx = Math.floor(qx);
+      if (fx !== cx) {
+        var dh = fx > cx ? 1 : 3;
+        if (fx >= 0 && fx < N && (cells[c] & BIT[dh])) { cellMove(dh); c = cur(); cx = c % N; }
+        else blocked = true;
+      }
+      var fy = Math.floor(qy);
+      if (fy !== cy) {
+        var dv = fy > cy ? 2 : 0;
+        if (fy >= 0 && fy < N && (cells[c] & BIT[dv])) { cellMove(dv); c = cur(); cy = (c / N) | 0; }
+        else blocked = true;
+      }
+      // 지금 칸 안으로, 막힌 벽에서는 조금 떨어지게
+      var w = cells[c];
+      var lox = cx + (w & 8 ? 0.001 : MARGIN), hix = cx + 1 - (w & 2 ? 0.001 : MARGIN);
+      var loy = cy + (w & 1 ? 0.001 : MARGIN), hiy = cy + 1 - (w & 4 ? 0.001 : MARGIN);
+      qx = Math.max(lox, Math.min(hix, qx)); qy = Math.max(loy, Math.min(hiy, qy));
+      // 모서리 기둥 피하기: 열린 쪽 모서리에 너무 붙으면 칸 안쪽으로
+      var ex = qx - cx, ey = qy - cy;
+      if ((ex < MARGIN || ex > 1 - MARGIN) && (ey < MARGIN || ey > 1 - MARGIN)) {
+        var ox = ex < 0.5 ? MARGIN : 1 - MARGIN, oy = ey < 0.5 ? MARGIN : 1 - MARGIN;
+        if (Math.abs(ex - ox) < Math.abs(ey - oy)) qx = cx + ox; else qy = cy + oy;
+      }
+      var moved = Math.abs(qx - tip.x) + Math.abs(qy - tip.y);
+      tip = { x: qx, y: qy };
+      var last = stroke.pts[stroke.pts.length - 1];
+      if (Math.abs(last[0] - qx) + Math.abs(last[1] - qy) > 0.04) stroke.pts.push([qx, qy]);
+      if (cur() === N * N - 1) { stroke.pts.push([qx, qy]); draw(); win(); return; }
+      if (moved < 0.002) { if (blocked) bumpOnce(); break; }
+    }
+    draw();
+  }
+  function startStroke() { strokes.push({ pts: [[tip.x, tip.y]], stack: path.slice() }); }
+  function endStroke() { var s = strokes[strokes.length - 1]; if (s && s.pts.length < 2) strokes.pop(); }
+  // 화살표: 칸 가운데를 지나 옆 칸 가운데까지 줄 긋기
   function tryMove(d, quiet) {
     if (done) return false;
     var c = cur();
     if (!(cells[c] & BIT[d])) { if (!quiet) bumpSound(); return false; }
-    var nb = (((c / N) | 0) + DY[d]) * N + (c % N + DX[d]);
-    if (path.length > 1 && path[path.length - 2] === nb) path.pop(); else path.push(nb);
-    if (!startTime) { startTime = Date.now(); timerId = setInterval(tick, 500); }
-    document.getElementById('steps').textContent = path.length - 1;
-    stepSound(); draw();
-    if (nb === N * N - 1) win();
+    var nx = c % N + DX[d] + 0.5, ny = ((c / N) | 0) + DY[d] + 0.5;
+    startStroke();
+    moveTip(c % N + 0.5, ((c / N) | 0) + 0.5);
+    moveTip(nx, ny);
+    endStroke();
     return true;
   }
-  // 손가락이 있는 칸까지 한 칸씩 따라가기 (벽을 넘지는 않음)
-  function followTo(target) {
-    for (var guard = 0; guard < 60 && !done; guard++) {
-      var c = cur(); if (c === target) return;
-      var cx = c % N, cy = (c / N) | 0, tx = target % N, ty = (target / N) | 0;
-      var ddx = tx - cx, ddy = ty - cy, order = [];
-      var hx = ddx > 0 ? 1 : 3, vy = ddy > 0 ? 2 : 0;
-      if (Math.abs(ddx) >= Math.abs(ddy)) { if (ddx) order.push(hx); if (ddy) order.push(vy); }
-      else { if (ddy) order.push(vy); if (ddx) order.push(hx); }
-      var moved = false;
-      for (var k = 0; k < order.length && !moved; k++) moved = !!(cells[c] & BIT[order[k]]) && tryMove(order[k], true);
-      if (!moved) return;
-    }
+  function undoStroke() {
+    if (done || !strokes.length) return;
+    var s = strokes.pop();
+    path = s.stack; tip = { x: s.pts[0][0], y: s.pts[0][1] };
+    document.getElementById('steps').textContent = path.length - 1;
+    tone(420, 0, 0.1, 'sine', 0.05); draw();
   }
-  var dragging = false;
-  function cellAt(e) {
+  var drawing = false;
+  function ptAt(e) {
     var r = board.getBoundingClientRect();
-    var x = Math.floor((e.clientX - r.left - pad) / cs), y = Math.floor((e.clientY - r.top - pad) / cs);
-    if (x < 0 || y < 0 || x >= N || y >= N) return -1;
-    return y * N + x;
+    return { x: (e.clientX - r.left - pad) / cs, y: (e.clientY - r.top - pad) / cs };
   }
   board.addEventListener('pointerdown', function (e) {
-    e.preventDefault(); dragging = true;
+    e.preventDefault(); if (done) return;
+    var q = ptAt(e), d = Math.sqrt(Math.pow(q.x - tip.x, 2) + Math.pow(q.y - tip.y, 2));
+    // 연필 끝(친구가 있는 곳) 가까이에서 시작해야 그려짐
+    if (d * cs > Math.max(cs * 0.9, 34)) { pulseUntil = Date.now() + 900; bumpSound(); draw(); setTimeout(draw, 920); return; }
+    drawing = true;
     try { board.setPointerCapture(e.pointerId); } catch (er) {}
-    var t = cellAt(e); if (t >= 0) followTo(t);
+    startStroke(); moveTip(q.x, q.y);
   });
   board.addEventListener('pointermove', function (e) {
-    if (!dragging) return; var t = cellAt(e); if (t >= 0) followTo(t);
+    if (!drawing) return;
+    var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    if (!evs.length) evs = [e];
+    for (var i = 0; i < evs.length && !done; i++) { var q = ptAt(evs[i]); moveTip(q.x, q.y); }
   });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) {
-    board.addEventListener(ev, function () { dragging = false; });
+    board.addEventListener(ev, function () { if (drawing) { drawing = false; endStroke(); } });
   });
 
   // 화살표 단추: 꾹 누르면 계속 가기
@@ -407,7 +475,8 @@
   });
   document.addEventListener('keydown', function (e) {
     var map = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3, w: 0, d: 1, s: 2, a: 3 };
-    if (e.key in map) { e.preventDefault(); if (!document.getElementById('winBox').hidden) return; tryMove(map[e.key]); }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); undoStroke(); return; }
+    if (e.key in map) { e.preventDefault(); if (drawing) return; if (!document.getElementById('winBox').hidden) return; tryMove(map[e.key]); }
     else if (e.key === 'Enter' && !document.getElementById('winBox').hidden) document.getElementById('againBtn').click();
   });
 
@@ -419,7 +488,7 @@
   function newGame(keepMaze) {
     N = LEVELS[level].n;
     if (!keepMaze) cells = makeMaze(N);
-    path = [0]; hints = 0; done = false; hintUntil = 0;
+    path = [0]; strokes = []; tip = { x: 0.5, y: 0.5 }; hints = 0; done = false; hintUntil = 0;
     clearInterval(timerId); startTime = 0;
     document.getElementById('steps').textContent = '0';
     document.getElementById('time').textContent = '0:00';
@@ -493,6 +562,7 @@
 
   // ---------- 단추들 ----------
   document.getElementById('newBtn').onclick = function () { newGame(); };
+  document.getElementById('undoBtn').onclick = undoStroke;
   document.getElementById('restartBtn').onclick = function () { newGame(true); };
   document.getElementById('hintBtn').onclick = function () {
     if (done) return;
