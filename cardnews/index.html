@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="install.js" defer></script>
+<meta name="theme-color" content="#f4f4f5">
+<title>카드뉴스 공방 — 무료 인스타 카드뉴스·캐러셀 만들기</title>
+<meta name="description" content="핸드폰으로 1분 만에 인스타 카드뉴스·캐러셀 만들기. 템플릿 71종, 글씨체 34종, 움직이는 영상 저장까지 무료, 회원가입 없음.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎴 카드뉴스 공방 — 무료 카드뉴스 만들기">
+<meta property="og:description" content="템플릿 71종 · 글씨체 34종 · 움직이는 영상 · 회원가입 없이 무료">
+<meta property="og:image" content="https://godpen65-jpg.github.io/mom-apps/cardnews/og.jpg">
+<meta property="og:url" content="https://godpen65-jpg.github.io/mom-apps/cardnews/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;700;900&family=Nanum+Myeongjo:wght@400;800&family=Black+Han+Sans&family=Do+Hyeon&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Sunflower:wght@300;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Hi+Melody&family=Poor+Story&family=Single+Day&family=Yeon+Sung&family=Dongle:wght@400;700&family=Cute+Font&family=East+Sea+Dokdo&family=Song+Myung&family=Stylish&family=Hahmlet:wght@400;800&family=Gothic+A1:wght@400;800&family=Orbit&family=Diphylleia&family=Black+And+White+Picture&family=Kirang+Haerang&family=Gugi&family=Dokdo&family=Bagel+Fat+One&family=Gasoek+One&family=Grandiflora+One&family=Nanum+Brush+Script&family=Noto+Serif+KR:wght@400;900&family=IBM+Plex+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f4f5; --panel:#ffffff; --ink:#1c1c1e; --soft:#8e8e93; --line:#e5e5e7;
+    --pink:#1c1c1e; --pink2:#8e8e93; --pinkbg:#ececee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{background:var(--bg);}
+  body{font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;font-weight:500;letter-spacing:-.01em;color:var(--ink);min-height:100vh;}
+  button,select,input,textarea{font-family:inherit;color:inherit;}
+  button{cursor:pointer;}
+
+  .top{display:flex;align-items:center;gap:8px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));position:sticky;top:0;z-index:20;background:var(--bg);}
+  .top a.home{text-decoration:none;font-size:22px;color:var(--soft);padding:0 4px;}
+  .top h1{font-size:19px;color:var(--pink);flex:1;}
+  .top .tbtn{border:none;background:#fff;border-radius:12px;padding:7px 10px;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.06);}
+  .top .tbtn:disabled{opacity:.35;}
+  .top .save{background:var(--pink);color:#fff;padding:8px 14px;}
+
+  .layout{display:grid;gap:14px;grid-template-columns:1fr;padding:0 14px 14px;}
+
+  .stage{display:flex;flex-direction:column;align-items:center;gap:10px;}
+  .canvasWrap{position:relative;width:100%;max-width:560px;}
+  #cv{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 8px 26px rgba(0,0,0,.09);touch-action:none;background:#fff;}
+  .hint{font-family:'Noto Sans KR',sans-serif;font-weight:400;font-size:13px;color:var(--soft);text-align:center;}
+
+  .strip{display:flex;gap:8px;overflow-x:auto;width:100%;max-width:640px;padding:6px 2px 10px;scrollbar-width:thin;}
+  .thumb{flex:0 0 auto;position:relative;border:3px solid transparent;border-radius:8px;background:none;padding:0;}
+  .thumb canvas{display:block;width:62px;height:auto;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.09);}
+  .thumb.on{border-color:var(--pink);}
+  .thumb span{position:absolute;left:3px;top:2px;font-size:11px;background:rgba(0,0,0,.45);color:#fff;border-radius:6px;padding:0 5px;}
+  .thumb.add{width:62px;border:2px dashed #c7c7cc;color:var(--pink);font-size:26px;border-radius:8px;align-self:stretch;min-height:62px;background:#fff;}
+  .pagebar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+  .pagebar button{border:none;background:#fff;border-radius:10px;padding:6px 10px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.05);}
+
+  .side{background:var(--panel);border-radius:20px;box-shadow:0 4px 16px rgba(0,0,0,.07);}
+  .tabs{display:flex;position:sticky;top:0;background:var(--panel);border-radius:20px 20px 0 0;z-index:2;border-bottom:1px solid var(--line);}
+  .tabs button{flex:1;border:none;background:none;padding:13px 4px;font-size:15px;color:var(--soft);border-bottom:3px solid transparent;}
+  .tabs button.on{color:var(--pink);border-bottom-color:var(--pink);}
+  .pane{padding:14px 16px 20px;display:none;}
+  .pane.on{display:block;}
+
+  .lbl{font-size:14px;color:#6e6e73;margin:14px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .lbl:first-child{margin-top:0;}
+  .lbl small{font-family:'Noto Sans KR',sans-serif;font-weight:400;font-size:12px;color:#8e8e93;}
+  .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+  .chip{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 11px;font-size:14px;}
+  .chip.on{border-color:var(--pink);background:var(--pinkbg);color:#1c1c1e;}
+  .btn{border:none;background:var(--pinkbg);color:#1c1c1e;border-radius:12px;padding:9px 13px;font-size:14px;}
+  .btn.main{background:var(--pink);color:#fff;}
+  .btn.ghost{background:#f2f2f4;color:#6e6e73;}
+  .btn.full{width:100%;}
+  textarea{width:100%;min-height:96px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-family:'Noto Sans KR',sans-serif;font-size:16px;line-height:1.5;resize:vertical;outline:none;}
+  textarea:focus,input[type=text]:focus,select:focus{border-color:var(--pink2);}
+  input[type=text],select{border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-size:15px;background:#fff;outline:none;width:100%;}
+  input[type=range]{flex:1;accent-color:var(--pink);min-width:0;}
+  .rng{display:flex;align-items:center;gap:10px;}
+  .rng b{font-weight:normal;font-size:13px;color:var(--soft);width:42px;text-align:right;}
+  .sw{width:30px;height:30px;border-radius:50%;border:2px solid #eee;padding:0;flex:0 0 auto;}
+  .sw.on{outline:3px solid var(--pink);outline-offset:1px;}
+  .pick{position:relative;width:30px;height:30px;border-radius:50%;overflow:hidden;border:2px dashed #c7c7cc;flex:0 0 auto;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);}
+  .pick input{position:absolute;inset:-6px;opacity:0;width:44px;height:44px;cursor:pointer;}
+  .fontlist{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .fontlist button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 6px;font-size:17px;text-align:center;}
+  .fontlist button.on{border-color:var(--pink);background:var(--pinkbg);}
+  .fontlist{grid-template-columns:repeat(3,1fr);}
+  .fontlist .fgrp{grid-column:1/-1;font-size:12.5px;color:var(--soft);margin:8px 2px 0;}
+  .fontlist .fgrp:first-child{margin-top:0;}
+  .tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .tpl{border:3px solid transparent;border-radius:10px;padding:0;background:none;text-align:center;}
+  .tpl.on{border-color:var(--pink);}
+  .tpl canvas{width:100%;display:block;border-radius:7px;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+  .tpl div{font-size:12px;color:#6e6e73;padding:3px 0 1px;}
+  .boxes{display:flex;gap:6px;flex-wrap:wrap;}
+  .note{font-family:'Noto Sans KR',sans-serif;font-weight:400;font-size:13px;color:#8e8e93;line-height:1.45;margin-top:6px;}
+  .toggle{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px;}
+  .toggle input{width:20px;height:20px;accent-color:var(--pink);}
+  .empty{font-family:'Noto Sans KR',sans-serif;font-weight:400;color:var(--soft);font-size:16px;text-align:center;padding:16px 0;}
+  hr{border:none;border-top:1px dashed var(--line);margin:16px 0;}
+
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center;z-index:50;}
+  .modal.on{display:flex;}
+  .sheet{background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:520px;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;}
+  @media (min-width:600px){ .modal{align-items:center;} .sheet{border-radius:22px;} }
+  .sheet h2{font-size:20px;color:var(--pink);margin-bottom:6px;}
+  .sheet .btn{margin-top:8px;}
+  .preview{display:flex;gap:6px;overflow-x:auto;margin:10px 0;}
+  .preview img{height:140px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.12);}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:rgba(28,28,30,.92);color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;}
+  .toast.on{opacity:1;}
+  .emojis{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;}
+  .emojis button{border:none;background:#f4f4f5;border-radius:10px;font-size:24px;padding:6px 0;}
+  .drawing #cv{cursor:crosshair;outline:3px dashed var(--pink);outline-offset:4px;}
+  .drawbar{display:none;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;background:#fff;border-radius:14px;padding:6px 10px;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+  .drawing .drawbar{display:flex;}
+  .ig{background:#fff;border:1px solid #eee;border-radius:10px;overflow:hidden;margin:10px 0;font-family:'Noto Sans KR',sans-serif;color:#111;}
+  .ig .hd{display:flex;align-items:center;gap:8px;padding:9px 10px;font-size:13px;font-weight:700;}
+  .ig .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(45deg,#feda75,#d62976,#4f5bd5);padding:2px;}
+  .ig .av i{display:block;width:100%;height:100%;border-radius:50%;background:#fff;border:2px solid #fff;}
+  .ig .sc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;}
+  .ig .sc::-webkit-scrollbar{display:none;}
+  .ig .sc img{flex:0 0 100%;width:100%;scroll-snap-align:start;display:block;}
+  .ig .cnt{position:absolute;right:16px;margin-top:-100%;}
+  .ig .ft{padding:8px 10px;font-size:13px;}
+  .ig .dots{text-align:center;color:#bbb;font-size:10px;letter-spacing:3px;padding-top:6px;}
+  .ig .dots b{color:#3897f0;font-weight:normal;}
+  .ig .cap{white-space:pre-wrap;margin-top:4px;line-height:1.45;max-height:4.4em;overflow:hidden;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:8px;}
+  .grid3 div{aspect-ratio:3/4;background:#eee center/cover no-repeat;}
+  .help h3{font-size:16px;color:#1c1c1e;margin:16px 0 6px;}
+  .help ol,.help ul{padding-left:20px;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;font-size:14.5px;line-height:1.65;color:#3a3a3c;}
+  .help li{margin-bottom:3px;}
+  .help b{color:#000;font-weight:700;}
+  .help code{background:#ececee;border-radius:6px;padding:0 5px;}
+  .tabs i{display:none;font-style:normal;}
+  .tabs i,.top h1 .em{filter:grayscale(1);}
+  .tabs button:not(.on) i{opacity:.55;}
+  .top h1{font-weight:700;letter-spacing:-.02em;}
+  .grab{display:none;}
+  .pagebar .ic{display:none;}
+
+  /* ===== 화면 모드 공통: 앱처럼 한 화면에 (JS가 body에 m-phone / m-tab / m-pc 를 붙임) ===== */
+  body.app{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;}
+  body.app .top{position:relative;flex:0 0 auto;}
+  body.app .layout{flex:1 1 auto;min-height:0;width:100%;}
+  body.app .stage{min-height:0;overflow:hidden;justify-content:center;}
+  body.app .canvasWrap{max-width:none;}
+  body.app .stage > *{flex:0 0 auto;}
+  body.app .side{min-height:0;overflow:auto;}
+
+  /* 컴퓨터: 왼쪽 카드 크게, 오른쪽 넓은 편집판 */
+  body.m-pc .layout{grid-template-columns:minmax(0,1fr) 420px;max-width:1500px;margin:0 auto;gap:22px;padding:0 22px 18px;}
+  body.m-pc .tabs i{display:inline;margin-right:4px;}
+
+  /* 태블릿: 큰 손가락 버튼. 가로는 옆에, 세로는 아래에 편집판 */
+  body.m-tab .layout{gap:16px;}
+  body.m-tab.land .layout{grid-template-columns:minmax(0,1fr) 380px;}
+  body.m-tab.port .layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 42%;}
+  body.m-tab .tabs button{padding:10px 4px;font-size:15px;}
+  body.m-tab .tabs i{display:block;font-size:22px;margin-bottom:2px;}
+  body.m-tab .chip{padding:9px 14px;font-size:15px;}
+  body.m-tab .btn{padding:12px 16px;font-size:15px;}
+  body.m-tab .sw,body.m-tab .pick{width:38px;height:38px;}
+  body.m-tab .fontlist button{padding:11px 6px;font-size:19px;}
+  body.m-tab .emojis button{font-size:30px;}
+  body.m-tab .thumb canvas{width:72px;}
+  body.m-tab .pagebar button{padding:9px 14px;font-size:15px;}
+  body.m-tab .top .tbtn{padding:9px 13px;font-size:17px;}
+  body.m-tab .hint{display:none;}
+  body.m-tab.port .tpls{grid-template-columns:repeat(6,1fr);}
+  body.m-tab.port .fontlist{grid-template-columns:repeat(5,1fr);}
+  body.m-tab.port .emojis{grid-template-columns:repeat(12,1fr);}
+
+  /* 핸드폰: 카드는 위에 크게, 아래 탭바 + 위로 올라오는 편집판 */
+  body.m-phone .top{padding:6px 10px;padding-top:max(6px,env(safe-area-inset-top));gap:6px;}
+  body.m-phone .top h1{font-size:16px;}
+  body.m-phone .top .tbtn{padding:6px 9px;font-size:14px;}
+  body.m-phone .layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:0;gap:0;}
+  body.m-phone .stage{padding:4px 10px 6px;gap:6px;}
+  body.m-phone .hint{display:none;}
+  body.m-phone .strip{padding:2px 2px 4px;gap:6px;}
+  body.m-phone .thumb canvas{width:44px;}
+  body.m-phone .thumb.add{width:44px;min-height:44px;font-size:20px;}
+  body.m-phone .pagebar{flex-wrap:nowrap;gap:5px;}
+  body.m-phone .pagebar button{padding:6px 11px;font-size:16px;}
+  body.m-phone .pagebar .tx{display:none;}
+  body.m-phone .pagebar .ic{display:inline;}
+  body.m-phone.sheet-open .strip, body.m-phone.sheet-open .pagebar{display:none;}
+  body.m-phone .side{display:flex;flex-direction:column-reverse;border-radius:18px 18px 0 0;overflow:visible;box-shadow:0 -4px 18px rgba(0,0,0,.09);padding-bottom:env(safe-area-inset-bottom);}
+  body.m-phone .tabs{position:relative;border-radius:0;border-bottom:none;border-top:1px solid var(--line);}
+  body.m-phone .tabs button{padding:7px 2px 8px;font-size:12px;border-bottom:none;border-top:3px solid transparent;}
+  body.m-phone .tabs button.on{border-top-color:var(--pink);}
+  body.m-phone:not(.sheet-open) .tabs button.on{border-top-color:transparent;color:var(--soft);}
+  body.m-phone .tabs i{display:block;font-size:21px;}
+  body.m-phone .pane{padding:10px 14px 14px;}
+  body.m-phone .pane.on{height:42vh;height:42dvh;overflow:auto;-webkit-overflow-scrolling:touch;}
+  body.m-phone:not(.sheet-open) .pane.on{display:none;}
+  body.m-phone.sheet-open .grab{display:block;width:100%;border:none;background:none;padding:6px 0 0;color:var(--soft);font-size:13px;}
+  body.m-phone.sheet-open .grab::before{content:'';display:block;width:40px;height:5px;border-radius:3px;background:#d1d1d6;margin:0 auto 2px;}
+  body.m-phone .tpls{grid-template-columns:repeat(3,1fr);}
+  body.m-phone .emojis{grid-template-columns:repeat(8,1fr);}
+  body.m-phone .chip{padding:7px 11px;}
+  body.m-phone .sw,body.m-phone .pick{width:34px;height:34px;}
+  body.m-phone textarea{min-height:80px;}
+
+  .tplm-prev{display:flex;gap:8px;margin:10px 0 6px;}
+  .tplm-prev figure{flex:1;margin:0;text-align:center;}
+  .tplm-prev canvas{width:100%;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.12);display:block;}
+  .tplm-prev figcaption{font-size:12px;color:var(--soft);margin-top:4px;}
+  #tplModal small{font-weight:400;opacity:.75;margin-left:4px;}
+  .nudge .btn{min-width:44px;font-size:17px;padding:8px 12px;}
+  .nudge .btn[id]{font-size:13px;}
+  .hide{display:none !important;}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="home" href="../home/" title="엄마표 놀이터">‹</a>
+  <h1><span class="em">🎴</span> 카드뉴스 공방</h1>
+  <button class="tbtn" id="helpBtn" title="사용법" style="font-weight:700">?</button>
+  <button class="tbtn" id="undoBtn" title="되돌리기">↶</button>
+  <button class="tbtn" id="redoBtn" title="다시하기">↷</button>
+  <button class="tbtn save" id="saveBtn">저장</button>
+</div>
+
+<div class="layout">
+  <div class="stage">
+    <div class="canvasWrap" id="cwrap"><canvas id="cv"></canvas></div>
+    <div class="drawbar" id="drawbar"><span>✏️ 그리는 중</span><button class="btn" id="drawUndo">한 획 지우기</button><button class="btn main" id="drawDone">그리기 끝</button></div>
+    <div class="hint" id="hint">글자를 눌러 고르고, 끌어서 옮겨요 · 빈 곳을 끌면 사진이 움직여요</div>
+    <div class="strip" id="strip"></div>
+    <div class="pagebar">
+      <button id="pPrev" title="앞으로"><span class="tx">◀ 앞으로</span><span class="ic">◀</span></button>
+      <button id="pNext" title="뒤로"><span class="tx">뒤로 ▶</span><span class="ic">▶</span></button>
+      <button id="pDup" title="복제"><span class="tx">⧉ 복제</span><span class="ic">⧉</span></button>
+      <button id="pBlank" title="빈 장 더하기"><span class="tx">＋ 빈 장</span><span class="ic">＋</span></button>
+      <button id="pDel" title="삭제"><span class="tx">🗑 삭제</span><span class="ic">🗑</span></button>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="tabs" id="tabs">
+      <button data-t="tpl" class="on"><i>🎨</i>템플릿</button>
+      <button data-t="txt"><i>✍️</i>글자</button>
+      <button data-t="deco"><i>✨</i>꾸미기</button>
+      <button data-t="bg"><i>🖼️</i>배경</button>
+      <button data-t="set"><i>⚙️</i>설정</button>
+    </div>
+
+    <!-- 템플릿 -->
+    <div class="pane on" id="pane-tpl">
+      <div class="lbl">스타일 고르기 <small>표지 · 본문 · 마무리가 한 세트</small></div>
+      <div class="row" id="tplFilter" style="margin-bottom:10px">
+        <button class="chip" data-v="all">전체</button><button class="chip" data-v="xmas">🎄 크리스마스</button><button class="chip" data-v="motion">🎬 움직이는</button><button class="chip" data-v="photo">📷 사진 배경</button><button class="chip" data-v="mono">⚫ 모노</button><button class="chip" data-v="color">🎨 컬러</button>
+      </div>
+      <div class="tpls" id="tpls"></div>
+      <div class="note">카드를 누르면 전체에 적용할지, 이 페이지만 바꿀지 골라요.</div>
+      <hr>
+      <div class="lbl">사진 여러 장으로 한 번에</div>
+      <button class="btn full" id="multiPhoto">📷 사진 여러 장 고르기 → 장마다 페이지 만들기</button>
+      <input type="file" id="multiFile" accept="image/*" multiple class="hide">
+    </div>
+
+    <!-- 글자 -->
+    <div class="pane" id="pane-txt">
+      <div class="lbl">이 페이지의 글·스티커 <small>카드에서 눌러도 골라져요</small></div>
+      <div class="boxes" id="boxes"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="tAdd">＋ 글 상자</button>
+        <button class="btn ghost" id="tDup">복제</button>
+        <button class="btn ghost" id="tUp">앞으로</button>
+        <button class="btn ghost" id="tDel">삭제</button>
+      </div>
+      <div id="txtEdit">
+        <div class="lbl">내용 <small>**두 별표** 사이 글자는 강조돼요</small></div>
+        <textarea id="tText" placeholder="여기에 글을 써요"></textarea>
+        <div class="row" style="margin-top:6px"><button class="btn" id="tEm">✨ 고른 글자 강조하기</button></div>
+
+        <div class="lbl">글꼴</div>
+        <div class="fontlist" id="fonts"></div>
+
+        <div class="lbl">크기</div>
+        <div class="rng"><input type="range" id="tSize" min="20" max="220" step="1"><b id="tSizeV"></b></div>
+        <div class="lbl">상자 너비</div>
+        <div class="rng"><input type="range" id="tW" min="20" max="100" step="1"><b id="tWV"></b></div>
+        <div class="lbl">줄 간격</div>
+        <div class="rng"><input type="range" id="tLh" min="90" max="220" step="5"><b id="tLhV"></b></div>
+        <div class="lbl">정렬 · 굵기</div>
+        <div class="row" id="tAlign">
+          <button class="chip" data-v="left">왼쪽</button><button class="chip" data-v="center">가운데</button><button class="chip" data-v="right">오른쪽</button>
+          <button class="chip" id="tBold">굵게</button>
+          <button class="chip" id="tVert">세로쓰기</button>
+        </div>
+
+        <div class="lbl">글자 색</div>
+        <div class="row" id="tColor"></div>
+        <div class="lbl">강조 색 · 방식</div>
+        <div class="row" id="tEmColor"></div>
+        <div class="row" id="tEmStyle" style="margin-top:8px">
+          <button class="chip" data-v="color">글자색</button><button class="chip" data-v="highlight">형광펜</button><button class="chip" data-v="underline">밑줄</button><button class="chip" data-v="box">띠</button>
+        </div>
+
+        <div class="lbl">테두리 <small>사진 위 글씨를 또렷하게</small></div>
+        <div class="rng"><input type="range" id="tOutline" min="0" max="16" step="1"><b id="tOutlineV"></b></div>
+        <div class="row" id="tOutColor" style="margin-top:6px"></div>
+        <div class="toggle">그림자 <input type="checkbox" id="tShadow"></div>
+        <div class="toggle">글 뒤에 바탕 상자 <input type="checkbox" id="tBox"></div>
+        <div id="tBoxOpts">
+          <div class="row" id="tBoxShape" style="margin-top:8px">
+            <button class="chip" data-v="round">둥근 네모</button><button class="chip" data-v="pill">알약</button><button class="chip" data-v="square">네모</button><button class="chip" data-v="bubble">말풍선</button><button class="chip" data-v="bubbleR">말풍선 ↘</button>
+          </div>
+          <div class="row" id="tBoxColor" style="margin-top:8px"></div>
+          <div class="lbl">바탕 투명도</div>
+          <div class="rng"><input type="range" id="tBoxA" min="10" max="100" step="5"><b id="tBoxAV"></b></div>
+        </div>
+      </div>
+      <div id="photoEdit">
+        <div class="lbl">사진 크기</div>
+        <div class="rng"><input type="range" id="pW" min="10" max="100" step="1"><b id="pWV"></b></div>
+        <div class="lbl">모양</div>
+        <div class="row" id="pShape">
+          <button class="chip" data-v="rect">네모</button><button class="chip" data-v="round">둥근 네모</button><button class="chip" data-v="circle">동그라미</button><button class="chip" data-v="polaroid">폴라로이드</button><button class="chip" data-v="free">원래 모양</button>
+        </div>
+        <div class="lbl">테두리</div>
+        <div class="rng"><input type="range" id="pBorder" min="0" max="40" step="1"><b id="pBorderV"></b></div>
+        <div class="row" id="pBorderColor" style="margin-top:6px"></div>
+        <div class="toggle">그림자 <input type="checkbox" id="pShadow"></div>
+        <div class="lbl">기울기</div>
+        <div class="rng"><input type="range" id="pRot" min="-30" max="30" step="1"><b id="pRotV"></b></div>
+        <button class="btn ghost" id="pChange" style="margin-top:10px">사진 바꾸기</button>
+      </div>
+      <div id="motionEdit">
+        <hr>
+        <div class="lbl">위치 옮기기 <small>카드에서 끌어도 되고, 여기서 옮겨도 돼요</small></div>
+        <div class="row nudge">
+          <button class="btn ghost" data-dx="-1" data-dy="0" title="왼쪽">←</button>
+          <button class="btn ghost" data-dx="0" data-dy="-1" title="위">↑</button>
+          <button class="btn ghost" data-dx="0" data-dy="1" title="아래">↓</button>
+          <button class="btn ghost" data-dx="1" data-dy="0" title="오른쪽">→</button>
+          <button class="btn ghost" id="pCenterX">가로 가운데</button>
+          <button class="btn ghost" id="pCenterY">세로 가운데</button>
+        </div>
+        <div class="lbl">가로 위치</div>
+        <div class="rng"><input type="range" id="posX" min="0" max="100" step="1"><b id="posXV"></b></div>
+        <div class="lbl">세로 위치</div>
+        <div class="rng"><input type="range" id="posY" min="0" max="100" step="1"><b id="posYV"></b></div>
+        <hr>
+        <div class="lbl">움직임 <small>영상으로 저장할 때 나와요</small></div>
+        <div class="row" id="tMotion">
+          <button class="chip" data-v="none">없음</button><button class="chip" data-v="fade">스르륵</button><button class="chip" data-v="up">위로 쏙</button><button class="chip" data-v="left">옆에서 쓱</button>
+          <button class="chip" data-v="pop">톡 튀기</button><button class="chip" data-v="zoom">작아지며</button><button class="chip" data-v="type">타자 치기</button><button class="chip" data-v="word">한 단어씩</button>
+          <button class="chip" data-v="bounce">통통</button><button class="chip" data-v="shake">흔들흔들</button><button class="chip" data-v="blink">반짝반짝</button>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn" id="mPlay">▶ 움직임 보기</button>
+          <button class="btn ghost" id="mAll">이 페이지 전부 같은 움직임</button>
+        </div>
+      </div>
+      <div class="empty hide" id="txtEmpty">글 상자가 없어요. ＋ 글 상자를 눌러요.</div>
+    </div>
+
+    <!-- 꾸미기 -->
+    <div class="pane" id="pane-deco">
+      <div class="lbl">✏️ 손글씨 · 그리기</div>
+      <button class="btn main full" id="drawToggle">✏️ 그리기 시작</button>
+      <div class="lbl">도구</div>
+      <div class="row" id="dTool">
+        <button class="chip" data-v="pen">펜</button><button class="chip" data-v="marker">마커</button><button class="chip" data-v="crayon">크레용</button><button class="chip" data-v="highlight">형광펜</button><button class="chip" data-v="neon">네온</button><button class="chip" data-v="eraser">지우개</button>
+      </div>
+      <div class="lbl">굵기</div>
+      <div class="rng"><input type="range" id="dW" min="2" max="60" step="1"><b id="dWV"></b></div>
+      <div class="lbl">색</div>
+      <div class="row" id="dColor"></div>
+      <div class="row" style="margin-top:10px"><button class="btn ghost" id="dClear">이 페이지 그림 모두 지우기</button></div>
+      <div class="note">그리는 동안에는 글자가 안 움직여요. 다 그리면 '그리기 끝'을 눌러요.</div>
+      <hr>
+      <div class="lbl">😊 이모지 스티커 <small>누르면 카드에 붙어요</small></div>
+      <div class="emojis" id="emojis"></div>
+      <hr>
+      <div class="lbl">🖼️ 사진 스티커 · 말풍선</div>
+      <div class="row">
+        <button class="btn" id="addPhoto">📷 사진 붙이기</button>
+        <button class="btn" id="addBubble">💬 말풍선 글</button>
+        <button class="btn" id="addLabel">🏷️ 라벨 글</button>
+      </div>
+      <input type="file" id="photoFile" accept="image/*" class="hide">
+      <div class="note">사진은 동그라미·둥근 네모·폴라로이드 액자로 바꿀 수 있어요. 고른 뒤 '글자' 탭에서 모양을 바꿔요.</div>
+    </div>
+
+    <!-- 배경 -->
+    <div class="pane" id="pane-bg">
+      <div class="lbl">배경 종류</div>
+      <div class="row" id="bgType">
+        <button class="chip" data-v="color">단색</button><button class="chip" data-v="gradient">그라데이션</button><button class="chip" data-v="image">사진</button>
+      </div>
+      <div id="bgColorBox">
+        <div class="lbl">색</div>
+        <div class="row" id="bgColor"></div>
+      </div>
+      <div id="bgGradBox">
+        <div class="lbl">두 번째 색</div>
+        <div class="row" id="bgColor2"></div>
+        <div class="lbl">방향</div>
+        <div class="row" id="bgAngle">
+          <button class="chip" data-v="0">↓</button><button class="chip" data-v="45">↘</button><button class="chip" data-v="90">→</button><button class="chip" data-v="135">↗</button>
+        </div>
+      </div>
+      <div id="bgImgBox">
+        <div class="row"><button class="btn main" id="bgPick">📷 사진 고르기</button><button class="btn ghost" id="bgReset">위치 처음대로</button></div>
+        <input type="file" id="bgFile" accept="image/*" class="hide">
+        <div class="lbl">확대</div>
+        <div class="rng"><input type="range" id="bgZoom" min="100" max="300" step="1"><b id="bgZoomV"></b></div>
+        <div class="lbl">어둡게 <small>글씨가 잘 보이게</small></div>
+        <div class="rng"><input type="range" id="bgDim" min="0" max="80" step="1"><b id="bgDimV"></b></div>
+        <div class="toggle">아래쪽 그늘 <input type="checkbox" id="bgFade"></div>
+        <div class="toggle">흑백 <input type="checkbox" id="bgGray"></div>
+      </div>
+      <div class="lbl">배경 움직임 <small>영상으로 저장할 때</small></div>
+      <div class="row" id="bgMove">
+        <button class="chip" data-v="none">없음</button><button class="chip" data-v="zoom">천천히 확대</button><button class="chip" data-v="pan">옆으로 흐르기</button>
+      </div>
+      <div class="lbl">움직이는 효과</div>
+      <div class="row" id="bgFx">
+        <button class="chip" data-v="none">없음</button><button class="chip" data-v="snow">❄️ 눈</button><button class="chip" data-v="rain">🌧️ 비</button><button class="chip" data-v="sparkle">✨ 반짝이</button><button class="chip" data-v="stars">⭐ 별빛</button>
+        <button class="chip" data-v="bubbles">🫧 비눗방울</button><button class="chip" data-v="petals">🌸 꽃잎</button><button class="chip" data-v="confetti">🎉 색종이</button><button class="chip" data-v="hearts">♥ 하트</button>
+      </div>
+      <div class="lbl">배경 무늬</div>
+      <div class="row" id="bgPattern">
+        <button class="chip" data-v="none">없음</button><button class="chip" data-v="lines">줄노트</button><button class="chip" data-v="grid">모눈</button><button class="chip" data-v="dots">점</button><button class="chip" data-v="frame">액자</button>
+      </div>
+      <hr>
+      <button class="btn ghost full" id="bgAll">이 배경을 모든 페이지에 똑같이</button>
+    </div>
+
+    <!-- 설정 -->
+    <div class="pane" id="pane-set">
+      <div class="lbl">화면 모드 <small>이 기기에 맞게 자동으로 바뀌어요</small></div>
+      <div class="row" id="viewMode">
+        <button class="chip" data-v="auto">자동</button><button class="chip" data-v="phone">📱 핸드폰</button><button class="chip" data-v="tab">📟 태블릿</button><button class="chip" data-v="pc">💻 컴퓨터</button>
+      </div>
+      <div class="lbl">카드 비율</div>
+      <div class="row" id="ratio">
+        <button class="chip" data-v="4:5">4:5 (세로, 추천)</button><button class="chip" data-v="1:1">1:1 정사각</button><button class="chip" data-v="3:4">3:4</button>
+      </div>
+      <div class="lbl">계정 이름</div>
+      <input type="text" id="acc" placeholder="@my_account">
+      <div class="toggle">계정 이름 넣기 <input type="checkbox" id="showAcc"></div>
+      <div class="toggle">쪽 번호 넣기 (1/5) <input type="checkbox" id="showNum"></div>
+      <div class="toggle">넘겨 보기 표시 (밀어서 보기 →) <input type="checkbox" id="showNext"></div>
+      <div class="lbl">계정·쪽 번호 색</div>
+      <div class="row" id="chrome">
+        <button class="chip" data-v="auto">자동</button><button class="chip" data-v="#ffffff">흰색</button><button class="chip" data-v="#222222">검정</button>
+      </div>
+      <hr>
+      <div class="toggle">인스타 가림 영역 보기 <input type="checkbox" id="safe"></div>
+      <div class="note">켜면 1/N 표시, 태그 버튼, 프로필 격자에서 잘리는 곳을 점선으로 보여줘요. 저장한 그림에는 안 들어가요.</div>
+      <hr>
+      <button class="btn ghost full" id="resetAll">처음부터 새로 만들기</button>
+      <div class="note">만든 카드는 이 기기에만 저장돼요 (자동 저장). 사진은 밖으로 나가지 않아요.</div>
+    </div>
+    <button class="grab" id="grab">접기</button>
+  </div>
+</div>
+
+<!-- 저장 창 -->
+<div class="modal" id="saveModal">
+  <div class="sheet">
+    <h2>저장하기</h2>
+    <div class="note" id="saveNote"></div>
+    <div class="preview" id="savePrev"></div>
+    <button class="btn main full" id="shareAll">📤 전체 공유하기 (사진 앱·인스타로)</button>
+    <button class="btn full" id="dlAll">⬇️ 전체 내려받기 (장마다 그림 파일)</button>
+    <button class="btn full" id="dlZip">🗂️ 전체를 압축 파일 하나로 (ZIP)</button>
+    <button class="btn full" id="dlOne">⬇️ 이 페이지만 내려받기</button>
+    <div class="note" id="dlMsg"></div>
+    <hr>
+    <div class="lbl">🎬 움직이는 영상으로 <small id="vidNote"></small></div>
+    <button class="btn full" id="vidOne">🎬 이 페이지 영상 저장</button>
+    <button class="btn full" id="vidAll">🎬 전체 페이지 영상 (장마다 따로)</button>
+    <div class="note" id="vidMsg"></div>
+    <hr>
+    <div class="lbl">👀 인스타에서 이렇게 보여요</div>
+    <div class="ig" id="igPrev"></div>
+    <div class="lbl">프로필 격자 <small>표지가 3:4로 잘려 보여요</small></div>
+    <div class="grid3" id="igGrid"></div>
+    <hr>
+    <div class="lbl">✍️ 캡션 <small>카드 글을 모아 만들었어요. 고쳐 써도 돼요</small></div>
+    <textarea id="caption"></textarea>
+    <input type="text" id="tags" placeholder="#해시태그 #여러개" style="margin-top:6px">
+    <button class="btn full" id="capCopy">📋 캡션 복사하기</button>
+    <button class="btn ghost full" id="saveClose">닫기</button>
+  </div>
+</div>
+
+<!-- 템플릿 적용 고르기 -->
+<div class="modal" id="tplModal">
+  <div class="sheet">
+    <h2 id="tplmName">템플릿</h2>
+    <div class="note" id="tplmInfo"></div>
+    <div class="tplm-prev" id="tplmPrev"></div>
+    <button class="btn main full" id="tplAll">✅ 전체 페이지에 적용 <small id="tplAllN"></small></button>
+    <button class="btn full" id="tplOne">📄 지금 보는 페이지만 <small id="tplOneN"></small></button>
+    <button class="btn ghost full" id="tplNew">✨ 새 세트로 시작 (표지·본문 2장·마무리)</button>
+    <div class="note">글 내용과 내가 넣은 사진·스티커는 그대로 두고 모양만 바뀌어요. 잘못 눌러도 위의 ↶ 로 되돌릴 수 있어요.</div>
+    <button class="btn ghost full" id="tplCancel">취소</button>
+  </div>
+</div>
+
+<!-- 사용법 -->
+<div class="modal" id="helpModal">
+  <div class="sheet help">
+    <h2>사용법</h2>
+    <div class="note">카드 한 세트 만드는 데 5분이면 돼요.</div>
+
+    <h3>① 빠르게 한 세트 만들기</h3>
+    <ol>
+      <li><b>템플릿</b> 탭에서 마음에 드는 카드를 누르면 창이 떠요. <b>전체 페이지에 적용</b> / <b>지금 보는 페이지만</b> / <b>새 세트로 시작</b> 중에 골라요</li>
+      <li>카드 위 글자를 <b>눌러서</b> 고르면 글자 탭이 열려요. 내용 칸에 글을 고쳐 써요</li>
+      <li>아래 작은 그림(페이지)을 눌러 다음 장으로 가서 똑같이 고쳐요</li>
+      <li>오른쪽 위 <b>저장</b> → <b>전체 공유하기</b> → 사진에 저장하거나 인스타 선택</li>
+    </ol>
+
+    <h3>② 글자 꾸미기 (글자 탭)</h3>
+    <ul>
+      <li>글자는 <b>손가락으로 끌어서</b> 옮겨요. 가운데에 오면 줄이 떠요. 끌기가 어려우면 글자 탭 아래 <b>위치 옮기기</b>의 ← ↑ ↓ → 버튼(꾹 누르면 계속 움직여요)이나 가로·세로 위치 막대를 써요</li>
+      <li>강조하고 싶은 말은 <code>**이렇게**</code> 별표 두 개로 감싸요. 또는 글자를 드래그로 고르고 <b>✨ 고른 글자 강조하기</b></li>
+      <li>강조 방식: 글자색 · 형광펜 · 밑줄 · 띠</li>
+      <li>사진 위 글씨가 잘 안 보이면 <b>테두리</b>나 <b>그림자</b>를 켜요</li>
+      <li><b>글 뒤에 바탕 상자</b>를 켜면 네모·알약·말풍선 모양 바탕이 생겨요</li>
+      <li>글 상자 더하기 <b>＋ 글 상자</b>, 지우기 <b>삭제</b></li>
+    </ul>
+
+    <h3>③ 배경 바꾸기 (배경 탭)</h3>
+    <ul>
+      <li>단색 · 그라데이션 · <b>사진</b> 중에 골라요</li>
+      <li>사진 배경은 카드의 <b>빈 곳을 끌면</b> 위치가 움직여요. 확대 · 어둡게 · 아래 그늘 · 흑백</li>
+      <li>줄노트 · 모눈 · 점 · 액자 무늬도 깔 수 있어요</li>
+      <li><b>이 배경을 모든 페이지에 똑같이</b>로 한 번에 맞춰요</li>
+      <li>사진 여러 장으로 한 번에: 템플릿 탭 아래 <b>📷 사진 여러 장 고르기</b> → 장마다 페이지가 생겨요</li>
+    </ul>
+
+    <h3>④ 꾸미기 (꾸미기 탭)</h3>
+    <ul>
+      <li><b>✏️ 그리기 시작</b> → 손가락으로 그려요. 펜·마커·크레용·형광펜·네온·지우개. 다 그리면 <b>그리기 끝</b></li>
+      <li><b>이모지</b>를 누르면 카드에 붙어요. 끌어서 옮기고 글자 탭의 크기로 키워요</li>
+      <li><b>📷 사진 붙이기</b> → 동그라미·둥근 네모·폴라로이드 액자로 바꿀 수 있어요</li>
+      <li><b>💬 말풍선 글</b>, <b>🏷️ 라벨 글</b>은 버튼 한 번으로 들어가요</li>
+    </ul>
+
+    <h3>⑤ 움직이는 영상 만들기</h3>
+    <ol>
+      <li>글자를 고르고 글자 탭 맨 아래 <b>움직임</b>에서 고르기 (타자 치기, 위로 쏙, 톡 튀기…)</li>
+      <li><b>이 페이지 전부 같은 움직임</b>을 누르면 차례로 하나씩 나타나요</li>
+      <li><b>▶ 움직임 보기</b>로 미리 보고</li>
+      <li>더 쉬운 방법: 템플릿 탭에서 <b>🎬 움직이는</b>을 눌러 고르면 글자 움직임·배경 효과(눈, 반짝이, 꽃잎…)가 이미 들어 있어요</li>
+      <li>배경 탭의 <b>배경 움직임</b>(천천히 확대·옆으로 흐르기)과 <b>움직이는 효과</b>로 아무 카드나 움직이게 할 수 있어요</li>
+      <li>저장 → <b>🎬 이 페이지 영상 저장</b> (만드는 동안 화면을 켜 두세요). 다 되면 <b>📤 영상 공유하기</b></li>
+    </ol>
+
+    <h3>⑥ 올리기 전에</h3>
+    <ul>
+      <li>설정 탭: 계정 이름, 쪽 번호(1/5), '밀어서 보기' 표시, 카드 비율(4:5 추천)</li>
+      <li><b>인스타 가림 영역 보기</b>를 켜면 인스타가 가리는 곳이 점선으로 나와요 (저장 그림엔 안 들어가요)</li>
+      <li>저장 창에서 <b>인스타 미리보기</b>를 옆으로 넘겨 보고, <b>캡션</b>을 고쳐서 <b>📋 복사</b> → 인스타 글 칸에 붙여넣기</li>
+    </ul>
+
+    <h3>⑦ 알아두기</h3>
+    <ul>
+      <li>잘못 눌렀으면 위의 <b>↶</b> (되돌리기)</li>
+      <li><b>핸드폰</b>: 아래 탭(🎨✍️✨🖼️⚙️)을 누르면 편집판이 올라오고, 같은 탭을 한 번 더 누르거나 <b>접기</b>를 누르면 내려가요. 카드 글자를 톡 누르면 글자 편집판이 열려요</li>
+      <li>핸드폰·태블릿·컴퓨터 화면은 자동으로 바뀌어요. 바꾸고 싶으면 설정 탭 <b>화면 모드</b></li>
+      <li>페이지 순서는 아래 <b>◀ 앞으로 / 뒤로 ▶</b>, 같은 장 하나 더는 <b>⧉ 복제</b></li>
+      <li>템플릿을 바꿔도 직접 쓴 글·사진·스티커·그림은 그대로 남아요</li>
+      <li>자동 저장돼요. 단, <b>이 기기 이 브라우저에만</b> 저장돼서 다른 기기에선 안 보여요</li>
+    </ul>
+    <button class="btn main full" id="helpClose" style="margin-top:16px">알겠어요</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- 기본 값 ---------- */
+var SIZES = { '1:1':[1080,1080], '4:5':[1080,1350], '3:4':[1080,1440] };
+var FONTS = [
+  // [글꼴 이름, 보이는 이름, 무리]
+  ['Noto Sans KR','본고딕','고딕'], ['Gothic A1','고딕 A1','고딕'], ['IBM Plex Sans KR','플렉스','고딕'], ['Gowun Dodum','고운돋움','고딕'], ['Sunflower','해바라기','고딕'], ['Do Hyeon','도현','고딕'],
+  ['Nanum Myeongjo','나눔명조','명조'], ['Noto Serif KR','본명조','명조'], ['Gowun Batang','고운바탕','명조'], ['Hahmlet','함렛','명조'], ['Song Myung','송명','명조'], ['Diphylleia','산하엽','명조'], ['Grandiflora One','그랜디플로라','명조'],
+  ['Black Han Sans','검은고딕','제목'], ['Gasoek One','가석','제목'], ['Bagel Fat One','베이글','제목'], ['Gugi','구기','제목'], ['Orbit','오르빗','제목'], ['Black And White Picture','흑백사진','제목'],
+  ['Jua','주아','귀여운'], ['Dongle','동글','귀여운'], ['Cute Font','큐트','귀여운'], ['Gamja Flower','감자꽃','귀여운'], ['Hi Melody','하이멜로디','귀여운'], ['Poor Story','푸어스토리','귀여운'], ['Single Day','싱글데이','귀여운'], ['Kirang Haerang','기랑해랑','귀여운'],
+  ['Nanum Pen Script','나눔손글씨','손글씨'], ['Gaegu','개구','손글씨'], ['Nanum Brush Script','나눔붓','손글씨'], ['East Sea Dokdo','동해독도','손글씨'], ['Dokdo','독도','손글씨'], ['Yeon Sung','연성','손글씨'], ['Stylish','스타일리시','손글씨']
+];
+var FONT_GROUPS = [['고딕','깔끔한 고딕'], ['명조','우아한 명조'], ['제목','눈에 띄는 제목용'], ['귀여운','귀엽고 동글동글'], ['손글씨','손글씨 · 붓글씨']];
+var COLORS = ['#ffffff','#222222','#5b4b66','#7a7a7a','#ff5c8a','#ff8a3d','#ffd23f','#3ddc97','#2fb3ff','#6a4cff','#a0522d','#f7f1e3'];
+var BG_COLORS = ['#ffffff','#f7f5f0','#fffbe8','#ffe3ee','#e8f4ff','#e9f7ef','#efe9ff','#ffd6a5','#111111','#1f2a44','#2e4a3a','#8c1c3c'];
+var EM_COLORS = ['#ff5c8a','#ffe14d','#fff3a0','#ff8a3d','#2fb3ff','#3ddc97','#6a4cff','#ffd6e0','#ffffff','#222222'];
+
+function uid(){ return Math.random().toString(36).slice(2,9); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function $(id){ return document.getElementById(id); }
+
+function T(o){
+  return Object.assign({
+    id:uid(), text:'', cx:.5, cy:.5, w:.84, font:'Noto Sans KR', bold:true, size:72,
+    color:'#222222', em:'#ff5c8a', emStyle:'color', align:'center', lh:1.35, vert:false,
+    outline:0, outlineColor:'#000000', shadow:false, box:false, boxColor:'#ffffff', boxA:.85
+  }, o || {});
+}
+function BG(o){
+  return Object.assign({ type:'color', color:'#ffffff', color2:'#ffe3ee', angle:0, img:null,
+    zoom:1, ox:0, oy:0, dim:0, fade:false, gray:false, pattern:'none', move:'none', fx:'none' }, o || {});
+}
+
+/* ---------- 템플릿 (표지 / 본문 / 마무리) ---------- */
+var TEMPLATES = [
+  { id:'mono', cat:'mono', name:'모노 그레이',
+    bg:{type:'color', color:'#f4f4f5', pattern:'none'},
+    cover:[ T({text:'NOTE', cy:.27, size:34, font:'Noto Sans KR', color:'#ffffff', box:true, boxShape:'pill', boxColor:'#1c1c1e', boxA:1, w:.3}),
+            T({text:'알아두면 **쓸모 있는**\n생활 꿀팁 5가지', cy:.47, size:90, font:'Noto Sans KR', color:'#1c1c1e', em:'#d1d1d6', emStyle:'highlight', lh:1.3}),
+            T({text:'저장해 두고 필요할 때 꺼내 보세요', cy:.67, size:36, bold:false, color:'#8e8e93'}) ],
+    body: [ T({text:'01', cy:.2, size:60, font:'Noto Sans KR', color:'#c7c7cc'}),
+            T({text:'**제목**을 적어요', cy:.33, size:66, color:'#1c1c1e', em:'#d1d1d6', emStyle:'highlight', w:.86}),
+            T({text:'여기에 설명을 적어요.\n짧게 두세 줄이면 읽기 좋아요.', cy:.57, size:40, bold:false, color:'#48484a', lh:1.65, w:.8}) ],
+    end:  [ T({text:'도움이 됐다면\n**저장**하고 다시 보기', cy:.43, size:76, color:'#1c1c1e', em:'#d1d1d6', emStyle:'highlight', lh:1.35}),
+            T({text:'팔로우하면 매주 새 소식을 받아요', cy:.62, size:36, bold:false, color:'#8e8e93'}) ] },
+
+  /* ---- 🎄 크리스마스 모음 ---- */
+  { id:'xGift', name:'선물 추천', cat:'color', season:'xmas',
+    bg:{type:'image', img:'a:tpl/x-plaid.jpg', tone:'dark', fx:'sparkle'},
+    cover:[ T({text:'GIFT GUIDE', cy:.4, size:40, font:'Song Myung', bold:false, color:'#fffaf0', shadow:true, motion:'fade'}),
+            T({text:'받으면 기분 좋은\n**3만원 이하** 선물', cy:.53, size:76, font:'Song Myung', bold:false, color:'#1f3d2b', em:'#9b1c2c', lh:1.35, box:true, boxShape:'round', boxColor:'#fffaf0', boxA:.95, w:.82, motion:'pop'}) ],
+    body: [ T({text:'🎁 선물 이름', cy:.44, size:70, font:'Song Myung', bold:false, color:'#1f3d2b', box:true, boxShape:'round', boxColor:'#fffaf0', boxA:.95, w:.74, motion:'pop'}),
+            T({text:'가격 · 누구에게 · 좋은 점', cy:.58, size:40, font:'Gowun Dodum', bold:true, color:'#fffaf0', shadow:true, motion:'fade'}) ],
+    end:  [ T({text:'고르는 마음이\n제일 큰 선물 💝', cy:.52, size:74, font:'Song Myung', bold:false, color:'#1f3d2b', box:true, boxShape:'round', boxColor:'#fffaf0', boxA:.95, lh:1.35, w:.78, motion:'pop'}) ] },
+
+  { id:'xCard', name:'크리스마스 카드', cat:'color', season:'xmas',
+    bg:{type:'image', img:'a:tpl/x-ribbon.jpg', tone:'light'},
+    cover:[ T({text:'Merry\nChristmas', cy:.48, size:130, font:'Grandiflora One', bold:false, color:'#9b1c2c', lh:1.05, motion:'fade'}),
+            T({text:'소중한 당신에게', cy:.68, size:44, font:'Gowun Batang', bold:true, color:'#3a3a3c', motion:'fade'}) ],
+    body: [ T({text:'올해 고마웠던 마음을\n편지처럼 적어요.\n짧아도 따뜻하게.', cy:.52, size:56, font:'Gowun Batang', bold:true, color:'#3a3a3c', lh:1.8, motion:'type'}) ],
+    end:  [ T({text:'행복한 크리스마스\n보내세요', cy:.5, size:72, font:'Gowun Batang', bold:true, color:'#9b1c2c', lh:1.4, motion:'fade'}),
+            T({text:'— 마음을 담아', cy:.64, size:38, font:'Grandiflora One', bold:false, color:'#636366', motion:'fade'}) ] },
+
+  { id:'xParty', name:'파티 초대장', cat:'color', season:'xmas',
+    bg:{type:'image', img:'a:tpl/x-village.jpg', tone:'dark', fx:'snow'},
+    cover:[ T({text:'YOU ARE INVITED', cy:.14, size:36, font:'Gowun Batang', bold:true, color:'#e8c77a', motion:'fade'}),
+            T({text:'크리스마스\n홈파티에 초대해요', cy:.27, size:88, font:'Gowun Batang', bold:true, color:'#ffffff', lh:1.3, motion:'pop'}) ],
+    body: [ T({text:'📅 12월 24일 저녁 6시\n📍 우리 집\n🎁 작은 선물 하나씩', cy:.25, size:54, font:'Gowun Batang', bold:true, color:'#ffffff', align:'left', lh:1.7, w:.76, motion:'word'}) ],
+    end:  [ T({text:'꼭 와 주세요 ⛄', cy:.25, size:84, font:'Gowun Batang', bold:true, color:'#ffffff', motion:'bounce'}) ] },
+
+  { id:'xKids', name:'아이와 크리스마스', cat:'color', season:'xmas',
+    bg:{type:'image', img:'a:tpl/x-kids.jpg', tone:'light'},
+    cover:[ T({text:'아이와 함께\n크리스마스 놀이', cy:.45, size:92, font:'Bagel Fat One', bold:false, color:'#c0392b', lh:1.2, motion:'bounce'}),
+            T({text:'집에서 쉽게 하는 5가지', cy:.6, size:46, font:'Jua', bold:false, color:'#1f5c3a', motion:'fade'}) ],
+    body: [ T({text:'놀이 1. 이름', cy:.4, size:76, font:'Bagel Fat One', bold:false, color:'#c0392b', motion:'pop'}),
+            T({text:'준비물과 하는 법을\n쉽게 적어요', cy:.55, size:52, font:'Jua', bold:false, color:'#1f5c3a', lh:1.4, motion:'fade'}) ],
+    end:  [ T({text:'메리 크리스마스! 🦌', cy:.48, size:84, font:'Bagel Fat One', bold:false, color:'#c0392b', motion:'shake'}) ] },
+
+  { id:'xRecipe', name:'홈파티 레시피', cat:'color', season:'xmas',
+    bg:{type:'image', img:'a:tpl/x-cookie.jpg', tone:'dark'},
+    cover:[ T({text:'CHRISTMAS RECIPE', cx:.38, cy:.2, size:34, font:'Jua', bold:false, color:'#ffd9a0', align:'left', w:.62, motion:'fade'}),
+            T({text:'쉽게 굽는\n진저브레드\n쿠키', cx:.38, cy:.36, size:96, font:'Jua', bold:false, color:'#ffffff', align:'left', lh:1.15, w:.62, motion:'up'}) ],
+    body: [ T({text:'STEP 1', cx:.38, cy:.16, size:44, font:'Jua', bold:false, color:'#ffd9a0', align:'left', w:.62, motion:'fade'}),
+            T({text:'만드는 순서를\n적어요', cx:.38, cy:.3, size:70, font:'Jua', bold:false, color:'#ffffff', align:'left', lh:1.3, w:.62, motion:'up'}) ],
+    end:  [ T({text:'달콤한\n크리스마스 🍪', cx:.38, cy:.3, size:90, font:'Jua', bold:false, color:'#ffffff', align:'left', lh:1.2, w:.62, motion:'bounce'}) ] },
+
+  { id:'xDate', name:'데이트 코스', cat:'color', season:'xmas',
+    bg:{type:'image', img:'a:tpl/x-tree.jpg', tone:'dark', move:'zoom'},
+    cover:[ T({text:'12.24 – 12.25', cx:.36, cy:.38, size:38, font:'Yeon Sung', bold:false, color:'#e8c77a', align:'left', w:.6, motion:'fade'}),
+            T({text:'크리스마스\n데이트 코스', cx:.36, cy:.5, size:100, font:'Yeon Sung', bold:false, color:'#ffffff', align:'left', lh:1.2, w:.6, motion:'up'}) ],
+    body: [ T({text:'COURSE 1', cx:.36, cy:.36, size:42, font:'Yeon Sung', bold:false, color:'#e8c77a', align:'left', w:.6, motion:'fade'}),
+            T({text:'장소 이름', cx:.36, cy:.46, size:84, font:'Yeon Sung', bold:false, color:'#ffffff', align:'left', w:.6, motion:'up'}),
+            T({text:'분위기 · 팁을 적어요', cx:.36, cy:.57, size:40, font:'Gowun Dodum', bold:true, color:'#e5e5ea', align:'left', w:.6, motion:'fade'}) ],
+    end:  [ T({text:'함께라서\n더 따뜻한 밤', cx:.36, cy:.5, size:96, font:'Yeon Sung', bold:false, color:'#ffffff', align:'left', lh:1.25, w:.6, motion:'fade'}) ] },
+
+  { id:'xBest', name:'연말 결산', cat:'color', season:'xmas',
+    bg:{type:'image', img:'a:tpl/x-nordic.jpg', tone:'light'},
+    cover:[ T({text:'2026 YEAR END', cy:.18, size:36, font:'IBM Plex Sans KR', bold:true, color:'#8a7b6a', motion:'fade'}),
+            T({text:'올해의\n베스트 5', cy:.33, size:120, font:'Hahmlet', bold:true, color:'#3d342b', lh:1.15, motion:'up'}) ],
+    body: [ T({text:'BEST 1', cy:.15, size:40, font:'IBM Plex Sans KR', bold:true, color:'#8a7b6a', motion:'fade'}),
+            T({text:'올해 가장 좋았던 것', cy:.27, size:66, font:'Hahmlet', bold:true, color:'#3d342b', motion:'up'}),
+            T({text:'왜 좋았는지 적어요', cy:.38, size:40, font:'IBM Plex Sans KR', bold:false, color:'#5b4f44', motion:'fade'}) ],
+    end:  [ T({text:'내년에도\n잘 부탁해 ✨', cy:.3, size:96, font:'Hahmlet', bold:true, color:'#3d342b', lh:1.25, motion:'up'}) ] },
+
+  { id:'xMood', name:'연말 감성', cat:'color', season:'xmas',
+    bg:{type:'image', img:'a:tpl/x-forest.jpg', tone:'light', fx:'snow', move:'zoom'},
+    cover:[ T({text:'한 해의 끝에서\n나에게 하는 말', cy:.26, size:84, font:'Gowun Batang', bold:true, color:'#4a3a6b', lh:1.4, motion:'fade'}) ],
+    body: [ T({text:'올해도 수고했어,\n정말 잘 버텼어.', cy:.25, size:70, font:'Gowun Batang', bold:true, color:'#4a3a6b', lh:1.5, motion:'type'}) ],
+    end:  [ T({text:'따뜻한 연말 보내요 ❄️', cy:.26, size:70, font:'Gowun Batang', bold:true, color:'#4a3a6b', motion:'fade'}) ] },
+
+  { id:'xSanta', name:'산타 편지', cat:'color', season:'xmas',
+    bg:{type:'gradient', color:'#c0392b', color2:'#7b1e1e', angle:0, fx:'snow'},
+    cover:[ T({text:'산타 할아버지께', cy:.4, size:110, font:'Cute Font', bold:false, color:'#ffffff', motion:'type'}),
+            T({text:'🎅', cy:.56, size:150, bold:false, w:.3, kind:'sticker', motion:'bounce'}) ],
+    body: [ T({text:'올해 착하게 지냈어요!\n갖고 싶은 선물은\n**이거예요** 🎁', cy:.45, size:92, font:'Cute Font', bold:false, color:'#ffffff', em:'#ffe14d', lh:1.35, motion:'word'}) ],
+    end:  [ T({text:'꼭 와 주세요! 🦌', cy:.46, size:110, font:'Cute Font', bold:false, color:'#ffffff', motion:'bounce'}) ] },
+
+  { id:'xNewYear', name:'새해 카운트다운', cat:'mono', season:'xmas',
+    bg:{type:'gradient', color:'#1c1c1e', color2:'#000000', angle:0, fx:'confetti'},
+    cover:[ T({text:'HELLO', cy:.3, size:60, font:'Gasoek One', bold:false, color:'#e8c77a', motion:'fade'}),
+            T({text:'2027', cy:.45, size:260, font:'Gasoek One', bold:false, color:'#ffffff', motion:'zoom'}) ],
+    body: [ T({text:'새해 다짐 1', cy:.32, size:84, font:'Gasoek One', bold:false, color:'#e8c77a', motion:'pop'}),
+            T({text:'올해 꼭 하고 싶은 일을 적어요', cy:.48, size:44, font:'Gothic A1', bold:true, color:'#e5e5ea', motion:'fade'}) ],
+    end:  [ T({text:'새해 복\n많이 받으세요', cy:.46, size:110, font:'Gasoek One', bold:false, color:'#ffffff', lh:1.15, motion:'zoom'}) ] },
+
+  /* ---- 힉스필드로 만든 배경 그림 템플릿 ---- */
+  { id:'paper', name:'종이 질감', cat:'mono',
+    bg:{type:'image', img:'a:tpl/paper.jpg', tone:'light'},
+    cover:[ T({text:'Daily Note', cy:.3, size:40, font:'Gowun Batang', bold:false, color:'#8e8e93', motion:'fade'}),
+            T({text:'오늘 하루를\n**정리하는 법**', cy:.46, size:96, font:'Gowun Batang', bold:true, color:'#2c2c2e', em:'#e3ddd2', emStyle:'highlight', lh:1.35, motion:'up'}),
+            T({text:'천천히 넘겨 보세요', cy:.65, size:34, font:'Gowun Batang', bold:false, color:'#8e8e93', motion:'fade'}) ],
+    body: [ T({text:'01', cy:.2, size:56, font:'Gowun Batang', color:'#aeaeb2', motion:'fade'}),
+            T({text:'소제목을 적어요', cy:.32, size:64, font:'Gowun Batang', bold:true, color:'#2c2c2e', motion:'up'}),
+            T({text:'설명을 적어요.\n종이에 쓴 것처럼 차분하게요.', cy:.55, size:42, font:'Gowun Dodum', bold:false, color:'#48484a', lh:1.7, motion:'fade'}) ],
+    end:  [ T({text:'오늘도\n잘 해냈어요', cy:.45, size:96, font:'Gowun Batang', bold:true, color:'#2c2c2e', lh:1.3, motion:'up'}) ] },
+
+  { id:'leaf', name:'햇살 그림자', cat:'color',
+    bg:{type:'image', img:'a:tpl/leaf.jpg', tone:'light', move:'zoom'},
+    cover:[ T({text:'slow morning', cx:.42, cy:.52, size:36, font:'Nanum Myeongjo', bold:false, color:'#8a7b6a', align:'left', w:.68, motion:'fade'}),
+            T({text:'햇살 좋은 날\n집에서 하는 일', cx:.42, cy:.64, size:84, font:'Nanum Myeongjo', bold:true, color:'#3d342b', align:'left', lh:1.3, w:.68, motion:'up'}) ],
+    body: [ T({text:'하나. 제목', cx:.42, cy:.5, size:58, font:'Nanum Myeongjo', bold:true, color:'#3d342b', align:'left', w:.68, motion:'up'}),
+            T({text:'짧은 설명을 적어요.\n두 줄이면 충분해요.', cx:.42, cy:.65, size:40, font:'Gowun Dodum', bold:false, color:'#5b4f44', align:'left', lh:1.7, w:.68, motion:'fade'}) ],
+    end:  [ T({text:'좋은 하루\n보내세요', cx:.42, cy:.62, size:88, font:'Nanum Myeongjo', bold:true, color:'#3d342b', align:'left', lh:1.3, w:.68, motion:'up'}) ] },
+
+  { id:'sky', name:'하늘 구름', cat:'color',
+    bg:{type:'image', img:'a:tpl/sky.jpg', tone:'light', move:'pan'},
+    cover:[ T({text:'오늘의 마음 날씨', cy:.4, size:40, font:'Gowun Dodum', bold:false, color:'#3a4a6b', motion:'fade'}),
+            T({text:'괜찮아,\n**천천히 가도 돼**', cy:.52, size:92, font:'Jua', bold:false, color:'#1f2a44', em:'#ffffff', emStyle:'highlight', lh:1.3, motion:'pop'}) ],
+    body: [ T({text:'마음을 가볍게 하는\n작은 문장을 적어요', cy:.5, size:62, font:'Jua', bold:false, color:'#1f2a44', lh:1.45, box:true, boxShape:'round', boxColor:'#ffffff', boxA:.7, w:.8, motion:'up'}) ],
+    end:  [ T({text:'내일은 더 맑을 거예요 ☁️', cy:.5, size:70, font:'Jua', bold:false, color:'#1f2a44', motion:'bounce'}) ] },
+
+  { id:'mesh', name:'실버 그라데', cat:'mono',
+    bg:{type:'image', img:'a:tpl/mesh.jpg', tone:'dark', move:'zoom'},
+    cover:[ T({text:'INSIGHT', cy:.32, size:34, color:'#e5e5ea', motion:'fade'}),
+            T({text:'성장하는 사람들의\n**5가지 습관**', cy:.47, size:90, color:'#ffffff', em:'#c7c7cc', emStyle:'underline', lh:1.3, motion:'zoom'}) ],
+    body: [ T({text:'01', cy:.22, size:60, color:'#c7c7cc', motion:'fade'}),
+            T({text:'습관 이름', cy:.34, size:74, color:'#ffffff', motion:'up'}),
+            T({text:'왜 좋은지 짧게 적어요.', cy:.52, size:42, bold:false, color:'#e5e5ea', motion:'fade'}) ],
+    end:  [ T({text:'오늘부터\n하나씩', cy:.46, size:110, color:'#ffffff', lh:1.2, motion:'zoom'}) ] },
+
+  { id:'marble', name:'마블', cat:'mono',
+    bg:{type:'image', img:'a:tpl/marble.jpg', tone:'light'},
+    cover:[ T({text:'— PREMIUM GUIDE —', cy:.33, size:30, font:'Nanum Myeongjo', bold:false, color:'#8a7b6a', motion:'fade'}),
+            T({text:'품격 있는\n**선물 고르기**', cy:.47, size:96, font:'Nanum Myeongjo', bold:true, color:'#1c1c1e', em:'#b08d57', emStyle:'color', lh:1.3, motion:'fade'}) ],
+    body: [ T({text:'No. 1', cy:.24, size:44, font:'Nanum Myeongjo', bold:false, color:'#b08d57', motion:'fade'}),
+            T({text:'추천 이름', cy:.35, size:72, font:'Nanum Myeongjo', bold:true, color:'#1c1c1e', motion:'up'}),
+            T({text:'어떤 점이 좋은지 적어요.', cy:.52, size:40, font:'Gowun Batang', bold:false, color:'#48484a', motion:'fade'}) ],
+    end:  [ T({text:'Thank you', cy:.45, size:100, font:'Nanum Myeongjo', bold:true, color:'#1c1c1e', motion:'fade'}),
+            T({text:'저장해 두고 참고하세요', cy:.56, size:34, font:'Gowun Batang', bold:false, color:'#8a7b6a', motion:'fade'}) ] },
+
+  { id:'concrete', name:'콘크리트', cat:'mono',
+    bg:{type:'image', img:'a:tpl/concrete.jpg', tone:'light'},
+    cover:[ T({text:'이건\n**진짜다**', cy:.44, size:150, font:'Black Han Sans', bold:false, color:'#1c1c1e', em:'#ffffff', emStyle:'box', lh:1.2, motion:'pop'}),
+            T({text:'직접 해 보고 고른 것들', cy:.68, size:38, bold:false, color:'#3a3a3c', motion:'fade'}) ],
+    body: [ T({text:'01', cy:.2, size:80, font:'Black Han Sans', bold:false, color:'#ffffff', motion:'pop'}),
+            T({text:'한 줄 제목', cy:.34, size:84, font:'Black Han Sans', bold:false, color:'#1c1c1e', motion:'left'}),
+            T({text:'이유를 짧게 적어요.', cy:.5, size:42, bold:false, color:'#3a3a3c', motion:'fade'}) ],
+    end:  [ T({text:'**저장** 필수', cy:.46, size:130, font:'Black Han Sans', bold:false, color:'#1c1c1e', em:'#ffffff', emStyle:'box', motion:'pop'}) ] },
+
+  { id:'ocean', name:'여름 바다', cat:'color',
+    bg:{type:'image', img:'a:tpl/ocean.jpg', tone:'dark', move:'zoom'},
+    cover:[ T({text:'SUMMER', cy:.24, size:44, font:'Do Hyeon', bold:false, color:'#ffffff', shadow:true, motion:'fade'}),
+            T({text:'올여름\n꼭 가야 할 바다', cy:.38, size:110, font:'Do Hyeon', bold:false, color:'#ffffff', shadow:true, lh:1.15, motion:'up'}) ],
+    body: [ T({text:'바다 이름', cy:.26, size:84, font:'Do Hyeon', bold:false, color:'#ffffff', shadow:true, motion:'up'}),
+            T({text:'가는 법 · 좋은 점을 적어요', cy:.38, size:42, bold:false, color:'#ffffff', shadow:true, motion:'fade'}) ],
+    end:  [ T({text:'같이 갈 사람\n태그하기 🌊', cy:.34, size:90, font:'Do Hyeon', bold:false, color:'#ffffff', shadow:true, lh:1.2, motion:'bounce'}) ] },
+
+  { id:'arch', name:'베이지 아치', cat:'color',
+    bg:{type:'image', img:'a:tpl/arch.jpg', tone:'light'},
+    cover:[ T({text:'new arrival', cy:.12, size:34, font:'Nanum Myeongjo', bold:false, color:'#8a7b6a', motion:'fade'}),
+            T({text:'요즘 제일 아끼는 것', cy:.22, size:76, font:'Nanum Myeongjo', bold:true, color:'#4a3c2f', motion:'up'}) ],
+    body: [ T({text:'이름을 적어요', cy:.14, size:64, font:'Nanum Myeongjo', bold:true, color:'#4a3c2f', motion:'up'}),
+            T({text:'왜 좋은지 한 줄로', cy:.24, size:38, font:'Gowun Batang', bold:false, color:'#6b5a49', motion:'fade'}) ],
+    end:  [ T({text:'다음에 또 소개할게요', cy:.2, size:66, font:'Nanum Myeongjo', bold:true, color:'#4a3c2f', motion:'fade'}) ] },
+
+  { id:'night', name:'밤 감성', cat:'color',
+    bg:{type:'image', img:'a:tpl/night.jpg', tone:'dark', fx:'stars'},
+    cover:[ T({text:'잠들기 전에\n읽는 글', cy:.42, size:96, font:'Gowun Batang', bold:true, color:'#ffffff', lh:1.35, motion:'fade'}),
+            T({text:'— 오늘 밤의 문장 —', cy:.58, size:34, font:'Gowun Batang', bold:false, color:'#e8c77a', motion:'fade'}) ],
+    body: [ T({text:'마음에 남는 문장을\n여기에 적어요', cy:.45, size:64, font:'Gowun Batang', bold:true, color:'#ffffff', lh:1.6, motion:'type'}) ],
+    end:  [ T({text:'좋은 꿈 꿔요 🌙', cy:.45, size:84, font:'Gowun Batang', bold:true, color:'#ffffff', motion:'blink'}) ] },
+
+  { id:'flower', name:'드라이플라워', cat:'color',
+    bg:{type:'image', img:'a:tpl/flower.jpg', tone:'light'},
+    cover:[ T({text:'from my desk', cx:.42, cy:.2, size:34, font:'Gowun Batang', bold:false, color:'#8a7b6a', align:'left', w:.7, motion:'fade'}),
+            T({text:'마음을 쉬게 하는\n작은 기록', cx:.42, cy:.32, size:82, font:'Gowun Batang', bold:true, color:'#4a3c2f', align:'left', lh:1.35, w:.7, motion:'up'}) ],
+    body: [ T({text:'제목을 적어요', cx:.42, cy:.2, size:60, font:'Gowun Batang', bold:true, color:'#4a3c2f', align:'left', w:.7, motion:'up'}),
+            T({text:'내용을 적어요.\n편안한 말투로요.', cx:.42, cy:.36, size:42, font:'Gowun Dodum', bold:false, color:'#5b4f44', align:'left', lh:1.7, w:.7, motion:'fade'}) ],
+    end:  [ T({text:'고마워요,\n읽어 줘서', cx:.42, cy:.3, size:84, font:'Gowun Batang', bold:true, color:'#4a3c2f', align:'left', lh:1.35, w:.7, motion:'up'}) ] },
+
+  { id:'torn', name:'찢은 종이', cat:'mono',
+    bg:{type:'image', img:'a:tpl/torn.jpg', tone:'dark'},
+    cover:[ T({text:'오늘의\n**솔직한** 이야기', cy:.47, size:120, font:'Nanum Pen Script', bold:false, color:'#1c1c1e', em:'#d1d1d6', emStyle:'highlight', lh:1.25, w:.66, motion:'type'}) ],
+    body: [ T({text:'하고 싶은 말을\n손으로 쓴 것처럼\n**편하게** 적어요', cy:.5, size:88, font:'Nanum Pen Script', bold:false, color:'#1c1c1e', em:'#d1d1d6', emStyle:'highlight', lh:1.4, w:.66, motion:'type'}) ],
+    end:  [ T({text:'끝까지 읽어 줘서\n고마워요 :)', cy:.5, size:100, font:'Nanum Pen Script', bold:false, color:'#1c1c1e', lh:1.3, w:.66, motion:'type'}) ] },
+
+  { id:'water', name:'수채화 그린', cat:'color',
+    bg:{type:'image', img:'a:tpl/water.jpg', tone:'light'},
+    cover:[ T({text:'green day', cy:.36, size:38, font:'Gowun Dodum', bold:false, color:'#4d6b4a', motion:'fade'}),
+            T({text:'초록이 주는\n**작은 위로**', cy:.48, size:94, font:'Gowun Dodum', bold:true, color:'#2e4a2e', em:'#ffffff', emStyle:'highlight', lh:1.35, motion:'up'}) ],
+    body: [ T({text:'식물 이름', cy:.3, size:70, font:'Gowun Dodum', bold:true, color:'#2e4a2e', motion:'up'}),
+            T({text:'키우는 법을 적어요.\n물 주기 · 햇빛 · 자리', cy:.5, size:42, font:'Gowun Dodum', bold:false, color:'#3d5a3a', lh:1.7, box:true, boxShape:'round', boxColor:'#ffffff', boxA:.6, w:.78, motion:'fade'}) ],
+    end:  [ T({text:'오늘도 초록초록 🌿', cy:.48, size:80, font:'Gowun Dodum', bold:true, color:'#2e4a2e', motion:'bounce'}) ] },
+
+  /* ---- 움직이는 템플릿 ---- */
+  { id:'snow', name:'첫눈 겨울', cat:'color', season:'xmas',
+    bg:{type:'gradient', color:'#1f2a44', color2:'#4a5f86', angle:0, fx:'snow'},
+    cover:[ T({text:'WINTER', cy:.33, size:40, font:'Gowun Batang', bold:false, color:'#c7d3ea', motion:'fade'}),
+            T({text:'첫눈 오는 날\n하고 싶은 일', cy:.47, size:96, font:'Gowun Batang', bold:true, color:'#ffffff', lh:1.3, motion:'pop'}) ],
+    body: [ T({text:'❄️ 하고 싶은 일', cy:.35, size:72, font:'Gowun Batang', bold:true, color:'#ffffff', motion:'up'}),
+            T({text:'따뜻한 이야기를 적어요', cy:.5, size:42, font:'Gowun Dodum', bold:false, color:'#dfe6f3', motion:'fade'}) ],
+    end:  [ T({text:'따뜻한 겨울 보내요 ☃️', cy:.46, size:76, font:'Gowun Batang', bold:true, color:'#ffffff', motion:'bounce'}) ] },
+
+  { id:'party', name:'축하 파티', cat:'color',
+    bg:{type:'color', color:'#1c1c1e', fx:'confetti'},
+    cover:[ T({text:'CONGRATS!', cy:.34, size:56, font:'Black Han Sans', bold:false, color:'#ffd23f', motion:'pop'}),
+            T({text:'**축하**할 소식이\n있어요 🎉', cy:.5, size:104, font:'Black Han Sans', bold:false, color:'#ffffff', em:'#ffd23f', lh:1.2, motion:'zoom'}) ],
+    body: [ T({text:'무슨 일인지\n크게 적어요', cy:.42, size:92, font:'Black Han Sans', bold:false, color:'#ffffff', lh:1.2, motion:'pop'}),
+            T({text:'자세한 내용을 적어요', cy:.6, size:40, bold:false, color:'#c7c7cc', motion:'fade'}) ],
+    end:  [ T({text:'함께 축하해 주세요!', cy:.46, size:88, font:'Black Han Sans', bold:false, color:'#ffd23f', motion:'shake'}) ] },
+
+  { id:'gold', name:'반짝 골드', cat:'mono',
+    bg:{type:'gradient', color:'#2c2c2e', color2:'#000000', angle:0, fx:'sparkle'},
+    cover:[ T({text:'SPECIAL', cy:.33, size:36, font:'Nanum Myeongjo', bold:false, color:'#e8c77a', motion:'fade'}),
+            T({text:'단 하루,\n특별한 소식', cy:.47, size:100, font:'Nanum Myeongjo', bold:true, color:'#f5e6c4', lh:1.3, motion:'zoom'}) ],
+    body: [ T({text:'소식 제목', cy:.34, size:78, font:'Nanum Myeongjo', bold:true, color:'#f5e6c4', motion:'zoom'}),
+            T({text:'날짜 · 장소 · 내용을 적어요', cy:.5, size:40, font:'Gowun Batang', bold:false, color:'#e8c77a', motion:'fade'}) ],
+    end:  [ T({text:'놓치지 마세요 ✨', cy:.46, size:88, font:'Nanum Myeongjo', bold:true, color:'#f5e6c4', motion:'blink'}) ] },
+
+  { id:'bubble', name:'비눗방울', cat:'color',
+    bg:{type:'gradient', color:'#a8edea', color2:'#e3f2fd', angle:0, fx:'bubbles'},
+    cover:[ T({text:'아이와 함께하는\n**신나는 놀이**', cy:.45, size:96, font:'Jua', bold:false, color:'#2d3a4a', em:'#ffffff', emStyle:'highlight', lh:1.3, motion:'bounce'}) ],
+    body: [ T({text:'놀이 이름', cy:.3, size:80, font:'Jua', bold:false, color:'#2d3a4a', motion:'bounce'}),
+            T({text:'어떻게 하는지 적어요', cy:.48, size:46, font:'Gowun Dodum', bold:true, color:'#2d3a4a', box:true, boxShape:'pill', boxColor:'#ffffff', boxA:.8, w:.7, motion:'pop'}) ],
+    end:  [ T({text:'오늘도 즐거웠어! 🫧', cy:.46, size:84, font:'Jua', bold:false, color:'#2d3a4a', motion:'bounce'}) ] },
+
+  { id:'petal', name:'꽃잎 엔딩', cat:'color',
+    bg:{type:'color', color:'#fff8f3', fx:'petals'},
+    cover:[ T({text:'spring letter', cy:.35, size:38, font:'Gowun Batang', bold:false, color:'#b08d8d', motion:'fade'}),
+            T({text:'봄에게 보내는\n편지', cy:.48, size:100, font:'Gowun Batang', bold:true, color:'#5b4a4a', lh:1.3, motion:'up'}) ],
+    body: [ T({text:'하고 싶은 말을\n편지처럼 적어요', cy:.45, size:62, font:'Gowun Batang', bold:true, color:'#5b4a4a', lh:1.6, motion:'type'}) ],
+    end:  [ T({text:'안녕, 또 만나요 🌸', cy:.46, size:80, font:'Gowun Batang', bold:true, color:'#5b4a4a', motion:'fade'}) ] },
+
+  { id:'typewriter', name:'타자기', cat:'mono',
+    bg:{type:'image', img:'a:tpl/paper.jpg', tone:'light'},
+    cover:[ T({text:'> 오늘의 기록_', cy:.4, size:46, font:'Nanum Myeongjo', bold:true, color:'#48484a', align:'left', w:.8, motion:'type'}),
+            T({text:'생각을 글로\n옮기는 시간', cy:.52, size:92, font:'Nanum Myeongjo', bold:true, color:'#1c1c1e', align:'left', lh:1.3, w:.8, motion:'type'}) ],
+    body: [ T({text:'한 글자씩 나타나는\n문장을 적어요.\n**중요한 말**은 강조해요.', cy:.46, size:56, font:'Nanum Myeongjo', bold:true, color:'#1c1c1e', em:'#d1d1d6', emStyle:'highlight', align:'left', lh:1.7, w:.8, motion:'type'}) ],
+    end:  [ T({text:'— 끝 —', cy:.46, size:80, font:'Nanum Myeongjo', bold:true, color:'#1c1c1e', motion:'type'}) ] },
+
+  { id:'love', name:'하트 뿅뿅', cat:'color',
+    bg:{type:'gradient', color:'#ff9a9e', color2:'#fecfef', angle:45, fx:'hearts'},
+    cover:[ T({text:'사랑하는\n**너에게**', cy:.45, size:110, font:'Jua', bold:false, color:'#ffffff', em:'#c2185b', emStyle:'color', shadow:true, lh:1.25, motion:'pop'}) ],
+    body: [ T({text:'고마운 일을\n하나씩 적어요 💌', cy:.45, size:72, font:'Jua', bold:false, color:'#ffffff', shadow:true, lh:1.4, motion:'word'}) ],
+    end:  [ T({text:'사랑해 ♥', cy:.46, size:130, font:'Jua', bold:false, color:'#ffffff', shadow:true, motion:'bounce'}) ] },
+
+  { id:'count', name:'카운트다운', cat:'mono',
+    bg:{type:'color', color:'#ffffff', fx:'none'},
+    cover:[ T({text:'TOP 3', cy:.38, size:220, font:'Black Han Sans', bold:false, color:'#1c1c1e', motion:'zoom'}),
+            T({text:'올해 가장 잘한 선택', cy:.58, size:56, color:'#48484a', motion:'word'}) ],
+    body: [ T({text:'3', cy:.3, size:260, font:'Black Han Sans', bold:false, color:'#e5e5ea', motion:'pop'}),
+            T({text:'선택한 것', cy:.48, size:84, font:'Black Han Sans', bold:false, color:'#1c1c1e', motion:'up'}),
+            T({text:'이유를 짧게 적어요', cy:.6, size:42, bold:false, color:'#8e8e93', motion:'fade'}) ],
+    end:  [ T({text:'여러분의\n**1위**는?', cy:.45, size:110, font:'Black Han Sans', bold:false, color:'#1c1c1e', em:'#8e8e93', lh:1.2, motion:'pop'}) ] },
+
+  /* ---- 힉스필드 배경 2차 ---- */
+  { id:'chalk', name:'칠판 수업', cat:'color',
+    bg:{type:'image', img:'a:tpl/chalk.jpg', tone:'dark'},
+    cover:[ T({text:'오늘의 수업', cy:.25, size:44, font:'Gamja Flower', bold:false, color:'#ffe9a8', motion:'fade'}),
+            T({text:'헷갈리는 맞춤법\n**한 번에** 정리!', cy:.42, size:104, font:'Gamja Flower', bold:false, color:'#f6f5ee', em:'#ffe9a8', lh:1.3, motion:'type'}) ],
+    body: [ T({text:'1교시. 제목', cy:.2, size:76, font:'Gamja Flower', bold:false, color:'#ffe9a8', motion:'up'}),
+            T({text:'✔ 이렇게 써요\n✘ 이렇게 쓰지 않아요', cy:.45, size:64, font:'Gamja Flower', bold:false, color:'#f6f5ee', align:'left', lh:1.7, w:.78, motion:'type'}) ],
+    end:  [ T({text:'숙제: 저장하고\n세 번 읽기 ✏️', cy:.42, size:96, font:'Gamja Flower', bold:false, color:'#f6f5ee', lh:1.3, motion:'type'}) ] },
+
+  { id:'hanji', name:'한지 붓글씨', cat:'mono',
+    bg:{type:'image', img:'a:tpl/hanji.jpg', tone:'light'},
+    cover:[ T({text:'마음이\n고요해지는 말', cy:.4, size:150, font:'Nanum Brush Script', bold:false, color:'#1c1c1e', lh:1.1, motion:'fade'}),
+            T({text:'— 옛 문장에서 배우다', cy:.6, size:38, font:'Song Myung', bold:false, color:'#6b5a49', motion:'fade'}) ],
+    body: [ T({text:'한 줄 문장', cy:.32, size:130, font:'Nanum Brush Script', bold:false, color:'#1c1c1e', motion:'fade'}),
+            T({text:'뜻을 풀어 적어요.\n지금 나에게 주는 말로요.', cy:.5, size:42, font:'Song Myung', bold:false, color:'#48484a', lh:1.8, motion:'fade'}) ],
+    end:  [ T({text:'천천히, 깊게', cy:.42, size:160, font:'Nanum Brush Script', bold:false, color:'#1c1c1e', motion:'zoom'}) ] },
+
+  { id:'xmas', name:'크리스마스 리스', cat:'color', season:'xmas',
+    bg:{type:'image', img:'a:tpl/xmas.jpg', tone:'dark', fx:'snow'},
+    cover:[ T({text:'Merry Christmas', cy:.36, size:52, font:'Grandiflora One', bold:false, color:'#e8c77a', motion:'fade'}),
+            T({text:'올해 크리스마스\n**선물 리스트**', cy:.5, size:88, font:'Song Myung', bold:false, color:'#ffffff', em:'#e8c77a', lh:1.35, motion:'pop'}) ],
+    body: [ T({text:'🎁 선물 이름', cy:.38, size:72, font:'Song Myung', bold:false, color:'#ffffff', motion:'pop'}),
+            T({text:'누구에게 · 왜 좋은지', cy:.52, size:42, font:'Gowun Dodum', bold:true, color:'#f5e6c4', motion:'fade'}) ],
+    end:  [ T({text:'따뜻한 연말\n보내세요 🎄', cy:.48, size:90, font:'Song Myung', bold:false, color:'#ffffff', lh:1.35, motion:'bounce'}) ] },
+
+  { id:'kitchen', name:'오늘의 요리', cat:'color',
+    bg:{type:'image', img:'a:tpl/kitchen.jpg', tone:'light'},
+    cover:[ T({text:'10분 레시피', cy:.2, size:40, font:'Jua', bold:false, color:'#ffffff', box:true, boxShape:'pill', boxColor:'#c0392b', boxA:1, w:.4, motion:'pop'}),
+            T({text:'토마토 바질\n파스타', cy:.33, size:104, font:'Jua', bold:false, color:'#3d2b1a', lh:1.2, motion:'up'}) ],
+    body: [ T({text:'STEP 1', cy:.14, size:40, font:'Jua', bold:false, color:'#c0392b', motion:'fade'}),
+            T({text:'만드는 방법을\n순서대로 적어요', cy:.3, size:64, font:'Jua', bold:false, color:'#3d2b1a', lh:1.4, motion:'up'}) ],
+    end:  [ T({text:'맛있게\n드세요! 🍝', cy:.3, size:104, font:'Jua', bold:false, color:'#3d2b1a', lh:1.2, motion:'bounce'}) ] },
+
+  { id:'latte', name:'카페 라떼', cat:'color',
+    bg:{type:'image', img:'a:tpl/latte.jpg', tone:'light', move:'zoom'},
+    cover:[ T({text:'coffee break', cx:.4, cy:.22, size:36, font:'Diphylleia', bold:false, color:'#8a6a4f', align:'left', w:.68, motion:'fade'}),
+            T({text:'커피 한 잔과\n읽기 좋은 글', cx:.4, cy:.35, size:88, font:'Diphylleia', bold:false, color:'#3d2b1a', align:'left', lh:1.3, w:.68, motion:'up'}) ],
+    body: [ T({text:'제목을 적어요', cx:.4, cy:.2, size:64, font:'Diphylleia', bold:false, color:'#3d2b1a', align:'left', w:.68, motion:'up'}),
+            T({text:'편안한 이야기를\n천천히 적어요.', cx:.4, cy:.36, size:42, font:'Gowun Dodum', bold:false, color:'#5b4636', align:'left', lh:1.7, w:.68, motion:'fade'}) ],
+    end:  [ T({text:'오늘도\n좋은 하루 ☕', cx:.4, cy:.3, size:90, font:'Diphylleia', bold:false, color:'#3d2b1a', align:'left', lh:1.3, w:.68, motion:'up'}) ] },
+
+  { id:'travel', name:'여행 기록', cat:'color',
+    bg:{type:'image', img:'a:tpl/travel.jpg', tone:'light', move:'pan'},
+    cover:[ T({text:'TRAVEL LOG', cy:.38, size:42, font:'Black And White Picture', bold:false, color:'#5b4030', motion:'fade'}),
+            T({text:'혼자 떠난\n3박 4일', cy:.52, size:120, font:'Black And White Picture', bold:false, color:'#2b1d12', lh:1.15, motion:'zoom'}) ],
+    body: [ T({text:'DAY 1 · 장소', cy:.4, size:72, font:'Black And White Picture', bold:false, color:'#2b1d12', motion:'up'}),
+            T({text:'그날 있었던 일을 적어요', cy:.52, size:42, font:'Gowun Batang', bold:true, color:'#4a3426', box:true, boxShape:'square', boxColor:'#f3e6cf', boxA:.85, w:.7, motion:'fade'}) ],
+    end:  [ T({text:'다음 여행지는\n어디로 갈까?', cy:.5, size:96, font:'Black And White Picture', bold:false, color:'#2b1d12', lh:1.2, motion:'fade'}) ] },
+
+  { id:'desk', name:'공부 책상', cat:'mono',
+    bg:{type:'image', img:'a:tpl/desk.jpg', tone:'light'},
+    cover:[ T({text:'STUDY WITH ME', cy:.42, size:36, font:'Gothic A1', bold:true, color:'#636366', motion:'fade'}),
+            T({text:'시험 2주 전\n**공부 계획표**', cy:.54, size:88, font:'Gothic A1', bold:true, color:'#1c1c1e', em:'#fff176', emStyle:'highlight', lh:1.3, motion:'up'}) ],
+    body: [ T({text:'월 · 화 · 수', cy:.4, size:64, font:'Gothic A1', bold:true, color:'#1c1c1e', motion:'up'}),
+            T({text:'할 일을 적어요\n**가장 중요한 것**은 형광펜', cy:.55, size:44, font:'IBM Plex Sans KR', bold:false, color:'#3a3a3c', em:'#fff176', emStyle:'highlight', lh:1.7, motion:'fade'}) ],
+    end:  [ T({text:'오늘 공부\n**끝!** ✔', cy:.52, size:100, font:'Gothic A1', bold:true, color:'#1c1c1e', em:'#fff176', emStyle:'highlight', lh:1.25, motion:'pop'}) ] },
+
+  { id:'retro', name:'레트로 80s', cat:'color',
+    bg:{type:'image', img:'a:tpl/retro.jpg', tone:'dark'},
+    cover:[ T({text:'BACK TO 1988', cy:.13, size:40, font:'Orbit', bold:false, color:'#ffe14d', motion:'fade'}),
+            T({text:'그때 그 시절\n유행템', cy:.27, size:110, font:'Gasoek One', bold:false, color:'#ffffff', outline:6, outlineColor:'#ff2e88', lh:1.15, motion:'zoom'}) ],
+    body: [ T({text:'No.1 이름', cy:.17, size:84, font:'Gasoek One', bold:false, color:'#ffe14d', outline:5, outlineColor:'#ff2e88', motion:'pop'}),
+            T({text:'추억 한 줄을 적어요', cy:.3, size:44, font:'Orbit', bold:false, color:'#ffffff', motion:'type'}) ],
+    end:  [ T({text:'추억 소환\n완료!', cy:.24, size:120, font:'Gasoek One', bold:false, color:'#ffffff', outline:6, outlineColor:'#ff2e88', lh:1.15, motion:'shake'}) ] },
+
+  { id:'rainy', name:'비 오는 창', cat:'mono',
+    bg:{type:'image', img:'a:tpl/rain.jpg', tone:'dark', fx:'rain'},
+    cover:[ T({text:'비 오는 날엔', cy:.4, size:110, font:'Yeon Sung', bold:false, color:'#ffffff', shadow:true, motion:'fade'}),
+            T({text:'듣기 좋은 노래 5곡', cy:.52, size:46, font:'Gowun Dodum', bold:true, color:'#dfe6f3', shadow:true, motion:'fade'}) ],
+    body: [ T({text:'노래 제목', cy:.4, size:84, font:'Yeon Sung', bold:false, color:'#ffffff', shadow:true, motion:'fade'}),
+            T({text:'가수 · 듣기 좋은 순간', cy:.51, size:40, font:'Gowun Dodum', bold:true, color:'#dfe6f3', shadow:true, motion:'fade'}) ],
+    end:  [ T({text:'오늘 밤은\n이 노래와 함께', cy:.45, size:96, font:'Yeon Sung', bold:false, color:'#ffffff', shadow:true, lh:1.3, motion:'fade'}) ] },
+
+  { id:'blossom', name:'벚꽃 봄', cat:'color',
+    bg:{type:'image', img:'a:tpl/blossom.jpg', tone:'light', fx:'petals'},
+    cover:[ T({text:'봄 소풍\n가기 좋은 곳', cy:.5, size:110, font:'Hi Melody', bold:false, color:'#2b3a5c', lh:1.2, motion:'up'}),
+            T({text:'🌸 벚꽃 명소 모음', cy:.66, size:52, font:'Hi Melody', bold:false, color:'#c2185b', motion:'fade'}) ],
+    body: [ T({text:'장소 이름', cy:.45, size:96, font:'Hi Melody', bold:false, color:'#2b3a5c', motion:'up'}),
+            T({text:'가는 길 · 좋은 시간을 적어요', cy:.57, size:50, font:'Hi Melody', bold:false, color:'#3d4f75', motion:'fade'}) ],
+    end:  [ T({text:'봄이 왔어요 🌸', cy:.5, size:110, font:'Hi Melody', bold:false, color:'#2b3a5c', motion:'bounce'}) ] },
+
+  { id:'kraft', name:'크라프트 다꾸', cat:'color',
+    bg:{type:'image', img:'a:tpl/kraft.jpg', tone:'dark'},
+    cover:[ T({text:'나만의\n**다꾸 꿀팁**', cy:.45, size:120, font:'Poor Story', bold:false, color:'#fffaf0', em:'#3d2b1a', emStyle:'box', lh:1.25, motion:'pop'}),
+            T({text:'다이어리 꾸미기', cy:.64, size:48, font:'Poor Story', bold:false, color:'#fff3d6', motion:'fade'}) ],
+    body: [ T({text:'TIP 1', cy:.3, size:60, font:'Poor Story', bold:false, color:'#3d2b1a', box:true, boxShape:'pill', boxColor:'#fffaf0', boxA:1, w:.3, motion:'pop'}),
+            T({text:'준비물과 방법을\n귀엽게 적어요 ✂️', cy:.48, size:66, font:'Poor Story', bold:false, color:'#fffaf0', lh:1.4, motion:'word'}) ],
+    end:  [ T({text:'오늘도 다꾸 완성!', cy:.47, size:90, font:'Poor Story', bold:false, color:'#fffaf0', motion:'bounce'}) ] },
+
+  { id:'holo', name:'홀로그램', cat:'color',
+    bg:{type:'image', img:'a:tpl/holo.jpg', tone:'light', move:'pan'},
+    cover:[ T({text:'요즘 MZ\n**핫템** 모음', cy:.45, size:118, font:'Bagel Fat One', bold:false, color:'#ffffff', em:'#6a4cff', outline:8, outlineColor:'#3d2c5c', lh:1.15, motion:'pop'}) ],
+    body: [ T({text:'아이템 이름', cy:.38, size:90, font:'Bagel Fat One', bold:false, color:'#ffffff', outline:7, outlineColor:'#3d2c5c', motion:'bounce'}),
+            T({text:'왜 핫한지 적어요', cy:.52, size:46, font:'Gothic A1', bold:true, color:'#3d2c5c', box:true, boxShape:'pill', boxColor:'#ffffff', boxA:.85, w:.6, motion:'fade'}) ],
+    end:  [ T({text:'저장 각!', cy:.46, size:150, font:'Bagel Fat One', bold:false, color:'#ffffff', outline:9, outlineColor:'#3d2c5c', motion:'shake'}) ] },
+
+  /* ---- 글씨체가 주인공인 템플릿 ---- */
+  { id:'bagel', name:'팝 포스터', cat:'color',
+    bg:{type:'color', color:'#ffe14d'},
+    cover:[ T({text:'SALE', cy:.32, size:220, font:'Bagel Fat One', bold:false, color:'#1c1c1e', motion:'pop'}),
+            T({text:'이번 주만\n**반값**이에요!', cy:.56, size:84, font:'Bagel Fat One', bold:false, color:'#1c1c1e', em:'#ff3b30', lh:1.2, motion:'bounce'}) ],
+    body: [ T({text:'상품 이름', cy:.32, size:100, font:'Bagel Fat One', bold:false, color:'#1c1c1e', motion:'pop'}),
+            T({text:'가격 · 기간 · 방법', cy:.48, size:48, font:'Gothic A1', bold:true, color:'#1c1c1e', box:true, boxShape:'pill', boxColor:'#ffffff', boxA:1, w:.6, motion:'fade'}) ],
+    end:  [ T({text:'놓치면\n후회해요!', cy:.46, size:130, font:'Bagel Fat One', bold:false, color:'#1c1c1e', lh:1.15, motion:'shake'}) ] },
+
+  { id:'gasoek', name:'초굵은 임팩트', cat:'mono',
+    bg:{type:'color', color:'#f4f4f5'},
+    cover:[ T({text:'딱\n3가지만\n기억해', cy:.45, size:170, font:'Gasoek One', bold:false, color:'#1c1c1e', lh:1.05, motion:'zoom'}) ],
+    body: [ T({text:'01', cx:.2, cy:.2, size:120, font:'Gasoek One', bold:false, color:'#d1d1d6', w:.3, motion:'pop'}),
+            T({text:'핵심 한 줄', cy:.38, size:110, font:'Gasoek One', bold:false, color:'#1c1c1e', motion:'left'}),
+            T({text:'짧은 설명을 적어요', cy:.55, size:44, font:'Gothic A1', bold:true, color:'#636366', motion:'fade'}) ],
+    end:  [ T({text:'끝.', cy:.45, size:280, font:'Gasoek One', bold:false, color:'#1c1c1e', motion:'zoom'}) ] },
+
+  { id:'dongle', name:'말랑 동글', cat:'color',
+    bg:{type:'color', color:'#e8f4ff', pattern:'dots'},
+    cover:[ T({text:'말랑말랑\n**힐링 일상**', cy:.45, size:150, font:'Dongle', bold:true, color:'#2b4a7a', em:'#ff8fab', lh:.95, motion:'bounce'}) ],
+    body: [ T({text:'오늘의 힐링', cy:.3, size:130, font:'Dongle', bold:true, color:'#2b4a7a', motion:'bounce'}),
+            T({text:'기분 좋았던 순간을\n동글동글 적어요', cy:.5, size:84, font:'Dongle', bold:false, color:'#3d5a8a', lh:1, box:true, boxShape:'round', boxColor:'#ffffff', boxA:.9, w:.74, motion:'pop'}) ],
+    end:  [ T({text:'내일도 말랑하게 ☁️', cy:.46, size:120, font:'Dongle', bold:true, color:'#2b4a7a', motion:'bounce'}) ] },
+
+  { id:'brush', name:'붓글씨 명언', cat:'mono',
+    bg:{type:'color', color:'#ffffff', pattern:'frame'},
+    cover:[ T({text:'포기하지\n않으면\n끝난 게 아니다', cy:.45, size:120, font:'East Sea Dokdo', bold:false, color:'#1c1c1e', lh:1.1, motion:'type'}) ],
+    body: [ T({text:'오늘의 한 마디', cy:.36, size:130, font:'East Sea Dokdo', bold:false, color:'#1c1c1e', motion:'type'}),
+            T({text:'그 말을 고른 이유를 적어요', cy:.55, size:40, font:'Song Myung', bold:false, color:'#636366', motion:'fade'}) ],
+    end:  [ T({text:'힘내요!', cy:.45, size:220, font:'East Sea Dokdo', bold:false, color:'#1c1c1e', motion:'zoom'}) ] },
+
+  { id:'kawaii', name:'다꾸 스티커', cat:'color',
+    bg:{type:'color', color:'#fffbe8', pattern:'grid'},
+    cover:[ T({text:'오늘의\n**귀여운** 기록', cy:.45, size:130, font:'Cute Font', bold:false, color:'#5b4b66', em:'#ff8fab', emStyle:'highlight', lh:1.1, motion:'bounce'}),
+            T({text:'🧸', cx:.2, cy:.22, size:140, bold:false, w:.3, kind:'sticker', motion:'pop'}),
+            T({text:'🌷', cx:.82, cy:.7, size:120, bold:false, w:.3, kind:'sticker', motion:'pop'}) ],
+    body: [ T({text:'오늘 있었던 일 💕\n먹은 것 🍰\n기분 ⭐⭐⭐⭐', cy:.45, size:90, font:'Cute Font', bold:false, color:'#5b4b66', align:'left', lh:1.4, w:.78, motion:'word'}) ],
+    end:  [ T({text:'내일 또 만나 🐰', cy:.46, size:120, font:'Cute Font', bold:false, color:'#5b4b66', motion:'bounce'}) ] },
+
+  { id:'film', name:'흑백 필름', cat:'mono',
+    bg:{type:'color', color:'#111111', pattern:'frame'},
+    cover:[ T({text:'SCENE #01', cy:.3, size:44, font:'Black And White Picture', bold:false, color:'#8e8e93', motion:'fade'}),
+            T({text:'그날의\n장면들', cy:.47, size:150, font:'Black And White Picture', bold:false, color:'#f2f2f7', lh:1.1, motion:'fade'}) ],
+    body: [ T({text:'장면 이름', cy:.38, size:110, font:'Black And White Picture', bold:false, color:'#f2f2f7', motion:'fade'}),
+            T({text:'그 순간의 기억을 적어요', cy:.52, size:44, font:'Song Myung', bold:false, color:'#aeaeb2', motion:'fade'}) ],
+    end:  [ T({text:'THE END', cy:.46, size:150, font:'Black And White Picture', bold:false, color:'#f2f2f7', motion:'blink'}) ] },
+
+  { id:'orbit', name:'레트로 컴퓨터', cat:'color',
+    bg:{type:'color', color:'#0b140d', pattern:'grid'},
+    cover:[ T({text:'C:\\> 오늘의_정보.exe', cy:.38, size:48, font:'Orbit', bold:false, color:'#39ff88', align:'left', w:.84, motion:'type'}),
+            T({text:'개발자가 알려주는\n꿀팁 3가지', cy:.52, size:84, font:'Orbit', bold:false, color:'#d7ffe6', align:'left', lh:1.3, w:.84, motion:'type'}) ],
+    body: [ T({text:'> TIP_01', cy:.28, size:56, font:'Orbit', bold:false, color:'#39ff88', align:'left', w:.84, motion:'type'}),
+            T({text:'내용을 적어요.\n짧게, 정확하게.', cy:.45, size:52, font:'Orbit', bold:false, color:'#d7ffe6', align:'left', lh:1.6, w:.84, motion:'type'}) ],
+    end:  [ T({text:'> 저장하기 [Y/N]_', cy:.46, size:68, font:'Orbit', bold:false, color:'#39ff88', motion:'blink'}) ] },
+
+  { id:'arcade', name:'오락실', cat:'color',
+    bg:{type:'gradient', color:'#2b1055', color2:'#7597de', angle:0, fx:'sparkle'},
+    cover:[ T({text:'LEVEL UP!', cy:.32, size:110, font:'Gugi', bold:false, color:'#ffe14d', outline:6, outlineColor:'#2b1055', motion:'pop'}),
+            T({text:'나를 성장시킨\n작은 습관', cy:.52, size:84, font:'Gugi', bold:false, color:'#ffffff', lh:1.3, motion:'up'}) ],
+    body: [ T({text:'STAGE 1', cy:.28, size:70, font:'Gugi', bold:false, color:'#ffe14d', motion:'pop'}),
+            T({text:'습관 이름과\n얻은 점을 적어요', cy:.46, size:62, font:'Gugi', bold:false, color:'#ffffff', lh:1.4, motion:'word'}) ],
+    end:  [ T({text:'GAME CLEAR', cy:.46, size:110, font:'Gugi', bold:false, color:'#ffe14d', outline:6, outlineColor:'#2b1055', motion:'blink'}) ] },
+
+  { id:'letter', name:'손편지', cat:'color',
+    bg:{type:'color', color:'#fdf6ec', pattern:'lines'},
+    cover:[ T({text:'사랑하는\n우리 가족에게', cy:.4, size:120, font:'Kirang Haerang', bold:false, color:'#5b4636', lh:1.2, motion:'type'}) ],
+    body: [ T({text:'하고 싶은 말을\n편지처럼 또박또박\n적어 보아요.', cy:.45, size:96, font:'Kirang Haerang', bold:false, color:'#5b4636', align:'left', lh:1.45, w:.8, motion:'type'}) ],
+    end:  [ T({text:'늘 고마워요 💌', cy:.46, size:120, font:'Kirang Haerang', bold:false, color:'#5b4636', motion:'fade'}) ] },
+
+  { id:'editorial', name:'에디토리얼', cat:'mono',
+    bg:{type:'color', color:'#ffffff'},
+    cover:[ T({text:'THE ESSAY  —  NO.07', cx:.5, cy:.12, size:28, font:'IBM Plex Sans KR', bold:true, color:'#8e8e93', align:'left', w:.84, motion:'fade'}),
+            T({text:'잘 쉬는 것도\n실력이다', cx:.5, cy:.6, size:120, font:'Hahmlet', bold:true, color:'#1c1c1e', align:'left', lh:1.15, w:.84, motion:'up'}),
+            T({text:'바쁜 사람들을 위한 휴식 안내서', cx:.5, cy:.78, size:36, font:'IBM Plex Sans KR', bold:false, color:'#48484a', align:'left', w:.84, motion:'fade'}) ],
+    body: [ T({text:'1. 소제목', cy:.2, size:66, font:'Hahmlet', bold:true, color:'#1c1c1e', align:'left', w:.84, motion:'up'}),
+            T({text:'본문을 적어요. 잡지 기사처럼 왼쪽 정렬로, 문단을 넉넉하게 두면 읽기 편해요.', cy:.45, size:40, font:'IBM Plex Sans KR', bold:false, color:'#3a3a3c', align:'left', lh:1.8, w:.84, motion:'fade'}) ],
+    end:  [ T({text:'오늘은\n쉬어도 돼요.', cx:.5, cy:.62, size:110, font:'Hahmlet', bold:true, color:'#1c1c1e', align:'left', lh:1.15, w:.84, motion:'up'}) ] },
+
+  { id:'monoBlack', cat:'mono', name:'모노 블랙',
+    bg:{type:'color', color:'#1c1c1e', pattern:'none'},
+    cover:[ T({text:'VOL.01', cy:.27, size:32, font:'Noto Sans KR', color:'#8e8e93'}),
+            T({text:'꼭 알아야 할\n**정리 노트**', cy:.46, size:100, font:'Noto Sans KR', color:'#ffffff', em:'#636366', emStyle:'underline', lh:1.25}),
+            T({text:'넘겨서 끝까지 보기 →', cy:.68, size:34, bold:false, color:'#aeaeb2'}) ],
+    body: [ T({text:'01', cx:.14, cy:.16, size:56, color:'#636366', align:'left', w:.2}),
+            T({text:'**핵심**을 한 줄로', cy:.3, size:70, color:'#ffffff', em:'#636366', emStyle:'underline', align:'left', w:.8}),
+            T({text:'자세한 설명을 여기에 적어요.\n두세 줄이면 충분해요.', cy:.5, size:40, bold:false, color:'#c7c7cc', lh:1.65, align:'left', w:.8}) ],
+    end:  [ T({text:'저장하고\n다시 보기', cy:.44, size:100, color:'#ffffff', lh:1.2}),
+            T({text:'FOLLOW FOR MORE', cy:.63, size:32, color:'#8e8e93'}) ] },
+
+  { id:'magazine', cat:'mono', name:'매거진',
+    bg:{type:'color', color:'#ffffff', pattern:'frame'},
+    cover:[ T({text:'ISSUE 01 · 2026', cy:.17, size:30, font:'Noto Sans KR', bold:false, color:'#8e8e93'}),
+            T({text:'조용한\n주말의 기술', cy:.44, size:118, font:'Nanum Myeongjo', bold:true, color:'#1c1c1e', lh:1.18}),
+            T({text:'혼자 보내는 시간을 더 좋게 만드는 법', cy:.66, size:36, font:'Gowun Batang', bold:false, color:'#48484a'}) ],
+    body: [ T({text:'Chapter 1', cy:.18, size:34, font:'Nanum Myeongjo', bold:false, color:'#8e8e93'}),
+            T({text:'소제목을 적어요', cy:.3, size:66, font:'Nanum Myeongjo', bold:true, color:'#1c1c1e'}),
+            T({text:'본문을 적어요. 매거진처럼 조금 길게 써도 잘 어울려요. 줄 간격이 넉넉해서 읽기 편해요.', cy:.55, size:38, font:'Gowun Batang', bold:false, color:'#3a3a3c', lh:1.8, align:'left', w:.76}) ],
+    end:  [ T({text:'— fin —', cy:.42, size:60, font:'Nanum Myeongjo', bold:false, color:'#1c1c1e'}),
+            T({text:'다음 호에서 만나요', cy:.52, size:36, font:'Gowun Batang', bold:false, color:'#8e8e93'}) ] },
+
+  { id:'grid', cat:'mono', name:'모눈 노트',
+    bg:{type:'color', color:'#fafafa', pattern:'grid'},
+    cover:[ T({text:'**STUDY**', cy:.3, size:40, color:'#1c1c1e', em:'#1c1c1e', emStyle:'box', w:.4}),
+            T({text:'한 장으로 끝내는\n**핵심 요약**', cy:.47, size:92, color:'#1c1c1e', em:'#d1d1d6', emStyle:'highlight', lh:1.3}),
+            T({text:'공부 · 업무 · 자기계발', cy:.66, size:34, bold:false, color:'#8e8e93'}) ],
+    body: [ T({text:'① 첫 번째 요약\n② 두 번째 요약\n③ **가장 중요한 것**', cy:.45, size:58, color:'#1c1c1e', em:'#d1d1d6', emStyle:'highlight', align:'left', lh:1.8, w:.8}) ],
+    end:  [ T({text:'오늘 배운 것,\n**하나만** 기억해요', cy:.45, size:84, color:'#1c1c1e', em:'#d1d1d6', emStyle:'highlight', lh:1.3}) ] },
+
+  { id:'news', cat:'mono', name:'신문',
+    bg:{type:'color', color:'#efebe4', pattern:'none'},
+    cover:[ T({text:'오늘의 소식', cy:.14, size:44, font:'Nanum Myeongjo', bold:true, color:'#1c1c1e', box:true, boxShape:'square', boxColor:'#1c1c1e', boxA:.08, w:.9}),
+            T({text:'모두가 놓친\n이번 주 이야기', cy:.42, size:110, font:'Black Han Sans', bold:false, color:'#1c1c1e', lh:1.15}),
+            T({text:'기자의 한마디: 끝까지 읽어 보세요', cy:.64, size:34, font:'Nanum Myeongjo', bold:false, color:'#48484a'}) ],
+    body: [ T({text:'헤드라인을 적어요', cy:.2, size:68, font:'Black Han Sans', bold:false, color:'#1c1c1e', align:'left', w:.84}),
+            T({text:'기사처럼 사실을 차분하게 적어요. 누가, 언제, 어디서, 무엇을, 왜 했는지 짧게 정리하면 좋아요.', cy:.47, size:38, font:'Nanum Myeongjo', bold:false, color:'#2c2c2e', lh:1.8, align:'left', w:.84}) ],
+    end:  [ T({text:'이상 오늘의 소식이었습니다', cy:.45, size:62, font:'Nanum Myeongjo', bold:true, color:'#1c1c1e'}),
+            T({text:'구독 = 팔로우', cy:.56, size:34, font:'Nanum Myeongjo', bold:false, color:'#636366'}) ] },
+
+  { id:'qna', cat:'mono', name:'Q&A',
+    bg:{type:'color', color:'#f2f2f4', pattern:'none'},
+    cover:[ T({text:'자주 묻는 질문', cy:.3, size:38, color:'#ffffff', box:true, boxShape:'pill', boxColor:'#1c1c1e', boxA:1, w:.45}),
+            T({text:'이거 궁금했죠?\n**한 번에** 답해 드려요', cy:.48, size:84, color:'#1c1c1e', em:'#8e8e93', lh:1.3}) ],
+    body: [ T({text:'Q. 질문을 적어요?', cy:.28, size:60, color:'#1c1c1e', box:true, boxShape:'bubble', boxColor:'#ffffff', boxA:1, align:'left', w:.78}),
+            T({text:'A. 답을 적어요.\n짧고 친절하게요.', cy:.56, size:46, bold:false, color:'#ffffff', box:true, boxShape:'bubbleR', boxColor:'#1c1c1e', boxA:1, align:'left', lh:1.5, w:.7}) ],
+    end:  [ T({text:'더 궁금한 건\n**댓글**로 물어보세요 💬', cy:.45, size:78, color:'#1c1c1e', em:'#8e8e93', lh:1.3}) ] },
+
+  { id:'check', cat:'mono', name:'체크리스트',
+    bg:{type:'color', color:'#ffffff', pattern:'lines'},
+    cover:[ T({text:'CHECK LIST', cy:.3, size:36, color:'#8e8e93'}),
+            T({text:'떠나기 전에\n**꼭 챙길 것**', cy:.45, size:96, color:'#1c1c1e', em:'#d1d1d6', emStyle:'highlight', lh:1.25}) ],
+    body: [ T({text:'☐ 첫 번째 할 일\n☐ 두 번째 할 일\n☑ 다 한 일\n☐ 네 번째 할 일', cy:.46, size:56, bold:false, color:'#1c1c1e', align:'left', lh:1.9, w:.76}) ],
+    end:  [ T({text:'저장해 두고\n하나씩 ☑', cy:.45, size:92, color:'#1c1c1e', lh:1.25}) ] },
+
+  { id:'quote', cat:'mono', name:'명언·글귀',
+    bg:{type:'gradient', color:'#3a3a3c', color2:'#1c1c1e', angle:0},
+    cover:[ T({text:'“', cy:.27, size:200, font:'Nanum Myeongjo', bold:true, color:'#636366'}),
+            T({text:'천천히 가도\n멈추지만 않으면 돼요', cy:.47, size:76, font:'Gowun Batang', bold:true, color:'#ffffff', lh:1.5}),
+            T({text:'— 오늘의 글귀', cy:.66, size:34, font:'Gowun Batang', bold:false, color:'#aeaeb2'}) ],
+    body: [ T({text:'“', cy:.27, size:160, font:'Nanum Myeongjo', bold:true, color:'#636366'}),
+            T({text:'마음에 남는 문장을\n여기에 적어요', cy:.47, size:64, font:'Gowun Batang', bold:true, color:'#ffffff', lh:1.6}),
+            T({text:'— 출처', cy:.64, size:32, font:'Gowun Batang', bold:false, color:'#aeaeb2'}) ],
+    end:  [ T({text:'오늘 하루도\n잘 보냈어요', cy:.46, size:76, font:'Gowun Batang', bold:true, color:'#ffffff', lh:1.5}) ] },
+
+  { id:'vs', cat:'mono', name:'비교 O/X',
+    bg:{type:'color', color:'#f4f4f5', pattern:'none'},
+    cover:[ T({text:'이렇게 vs 저렇게', cy:.3, size:36, color:'#8e8e93'}),
+            T({text:'**맞는 방법**은\n무엇일까요?', cy:.46, size:94, color:'#1c1c1e', em:'#8e8e93', lh:1.28}) ],
+    body: [ T({text:'⭕', cx:.28, cy:.25, size:110, bold:false, w:.3}),
+            T({text:'❌', cx:.72, cy:.25, size:110, bold:false, w:.3}),
+            T({text:'좋은 예를\n적어요', cx:.28, cy:.5, size:44, color:'#1c1c1e', box:true, boxShape:'round', boxColor:'#ffffff', boxA:1, lh:1.5, w:.36}),
+            T({text:'나쁜 예를\n적어요', cx:.72, cy:.5, size:44, color:'#ffffff', box:true, boxShape:'round', boxColor:'#1c1c1e', boxA:1, lh:1.5, w:.36}) ],
+    end:  [ T({text:'이제 **헷갈리지** 않죠?', cy:.45, size:80, color:'#1c1c1e', em:'#8e8e93'}) ] },
+
+  { id:'number', cat:'mono', name:'숫자 강조',
+    bg:{type:'color', color:'#ffffff', pattern:'none'},
+    cover:[ T({text:'87%', cy:.38, size:240, font:'Black Han Sans', bold:false, color:'#1c1c1e'}),
+            T({text:'사람들이 모르는\n이 사실', cy:.6, size:64, color:'#48484a', lh:1.3}) ],
+    body: [ T({text:'3배', cy:.32, size:200, font:'Black Han Sans', bold:false, color:'#1c1c1e'}),
+            T({text:'숫자가 뜻하는 내용을\n짧게 설명해요', cy:.56, size:46, bold:false, color:'#48484a', lh:1.5}),
+            T({text:'출처: 적어 주세요', cy:.85, size:26, bold:false, color:'#aeaeb2'}) ],
+    end:  [ T({text:'숫자로 보니\n**확실하죠?**', cy:.45, size:90, color:'#1c1c1e', em:'#8e8e93', lh:1.3}) ] },
+
+  { id:'photoBand', cat:'mono', name:'사진 + 흰 띠',
+    bg:{type:'gradient', color:'#aeaeb2', color2:'#48484a', angle:0},
+    cover:[ T({text:'사진을 넣고\n**제목**을 적어요', cy:.8, size:70, color:'#1c1c1e', em:'#8e8e93', box:true, boxShape:'square', boxColor:'#ffffff', boxA:.95, lh:1.3, w:.84}) ],
+    body: [ T({text:'사진 설명을 적어요', cy:.86, size:44, bold:false, color:'#1c1c1e', box:true, boxShape:'square', boxColor:'#ffffff', boxA:.95, w:.84}) ],
+    end:  [ T({text:'함께 봐 줘서 고마워요', cy:.82, size:54, color:'#1c1c1e', box:true, boxShape:'square', boxColor:'#ffffff', boxA:.95, w:.84}) ] },
+
+  { id:'beige', name:'베이지 무드',
+    bg:{type:'color', color:'#ede6dc', pattern:'none'},
+    cover:[ T({text:'my little routine', cy:.3, size:40, font:'Gowun Batang', bold:false, color:'#8a7b6a'}),
+            T({text:'아침을 바꾸는\n**작은 습관**', cy:.46, size:94, font:'Gowun Batang', bold:true, color:'#3d342b', em:'#d9cbb8', emStyle:'highlight', lh:1.35}),
+            T({text:'· 5 minutes a day ·', cy:.65, size:32, font:'Gowun Batang', bold:false, color:'#8a7b6a'}) ],
+    body: [ T({text:'01 · 습관 이름', cy:.25, size:58, font:'Gowun Batang', bold:true, color:'#3d342b'}),
+            T({text:'어떻게 하는지 적어요.\n하고 나서 달라진 점도요.', cy:.5, size:42, font:'Gowun Dodum', bold:false, color:'#5b4f44', lh:1.7, box:true, boxShape:'round', boxColor:'#f7f2ea', boxA:1, w:.78}) ],
+    end:  [ T({text:'내일 아침에\n하나만 해 봐요', cy:.45, size:80, font:'Gowun Batang', bold:true, color:'#3d342b', lh:1.4}) ] },
+
+  { id:'diary', cat:'mono', name:'손글씨 다이어리',
+    bg:{type:'color', color:'#f7f7f5', pattern:'dots'},
+    cover:[ T({text:'오늘의 일기', cy:.38, size:140, font:'Nanum Pen Script', bold:false, color:'#2c2c2e'}),
+            T({text:'2026. 11. 24 · 맑음', cy:.52, size:56, font:'Nanum Pen Script', bold:false, color:'#8e8e93'}) ],
+    body: [ T({text:'오늘 있었던 일을\n편하게 적어요.\n**좋았던 것** 하나도 꼭!', cy:.45, size:76, font:'Nanum Pen Script', bold:false, color:'#2c2c2e', em:'#d1d1d6', emStyle:'highlight', align:'left', lh:1.5, w:.8}) ],
+    end:  [ T({text:'오늘도 수고했어 :)', cy:.45, size:110, font:'Nanum Pen Script', bold:false, color:'#2c2c2e'}) ] },
+
+  { id:'clean', name:'깔끔 정보',
+    bg:{type:'color', color:'#f7f5f0', pattern:'none'},
+    cover:[ T({text:'오늘의 정보', cy:.26, size:36, font:'Noto Sans KR', color:'#ffffff', box:true, boxColor:'#ff5c8a', boxA:1, w:.4}),
+            T({text:'알아두면 **쓸모 있는**\n생활 꿀팁 5가지', cy:.47, size:92, font:'Noto Sans KR', color:'#1d1d1f', em:'#ff5c8a', lh:1.3}),
+            T({text:'저장해 두고 필요할 때 꺼내 보세요', cy:.68, size:38, bold:false, color:'#7a7a7a'}) ],
+    body: [ T({text:'01', cx:.5, cy:.2, size:64, font:'Black Han Sans', color:'#ff5c8a'}),
+            T({text:'**제목**을 적어요', cy:.33, size:68, color:'#1d1d1f', em:'#ff5c8a', emStyle:'highlight', w:.86}),
+            T({text:'여기에 설명을 적어요.\n짧게 두세 줄이면 읽기 좋아요.', cy:.58, size:42, bold:false, color:'#444444', lh:1.6, w:.8}) ],
+    end:  [ T({text:'도움이 됐다면\n**저장**하고 다시 보기 🔖', cy:.42, size:76, color:'#1d1d1f', em:'#ff5c8a', lh:1.35}),
+            T({text:'팔로우하면 매주 새 소식을 받아요', cy:.62, size:38, bold:false, color:'#7a7a7a'}) ] },
+
+  { id:'mood', name:'감성 사진',
+    bg:{type:'gradient', color:'#c9b8a8', color2:'#5d4f46', angle:0, dim:.25, fade:true},
+    cover:[ T({text:'가을이 머무는 곳', cy:.62, size:96, font:'Nanum Myeongjo', bold:true, color:'#ffffff', shadow:true, lh:1.3}),
+            T({text:'— 주말에 걷기 좋은 길 —', cy:.74, size:36, font:'Nanum Myeongjo', bold:false, color:'#f4ece4', shadow:true}) ],
+    body: [ T({text:'바람이 **천천히** 지나가는 길', cy:.7, size:58, font:'Nanum Myeongjo', color:'#ffffff', em:'#ffe7b3', shadow:true, lh:1.4}),
+            T({text:'한 줄 설명을 적어요', cy:.8, size:34, font:'Gowun Batang', bold:false, color:'#f4ece4', shadow:true}) ],
+    end:  [ T({text:'오늘도 수고했어요', cy:.5, size:80, font:'Nanum Myeongjo', color:'#ffffff', shadow:true}),
+            T({text:'다음 이야기에서 만나요', cy:.6, size:36, font:'Gowun Batang', bold:false, color:'#f4ece4', shadow:true}) ] },
+
+  { id:'pastel', name:'파스텔',
+    bg:{type:'color', color:'#ffe3ee', pattern:'dots'},
+    cover:[ T({text:'우리 아이와\n**집에서 놀기** 🧸', cy:.45, size:96, font:'Jua', bold:false, color:'#6a4c93', em:'#ff5c8a', emStyle:'highlight', lh:1.3}),
+            T({text:'준비물 없이 바로!', cy:.66, size:44, font:'Jua', bold:false, color:'#ffffff', box:true, boxColor:'#ff8ab4', boxA:1, w:.5}) ],
+    body: [ T({text:'**1** 놀이 이름', cy:.24, size:70, font:'Jua', bold:false, color:'#6a4c93', em:'#ff5c8a'}),
+            T({text:'어떻게 노는지 적어요.\n아이가 좋아한 점도 적어요.', cy:.55, size:46, font:'Gowun Dodum', bold:false, color:'#5b4b66', lh:1.6, box:true, boxColor:'#ffffff', boxA:.9, w:.82}) ],
+    end:  [ T({text:'오늘 해 보고\n**후기** 들려주세요 💌', cy:.45, size:84, font:'Jua', bold:false, color:'#6a4c93', em:'#ff5c8a', emStyle:'highlight', lh:1.3}) ] },
+
+  { id:'black', cat:'mono', name:'블랙 임팩트',
+    bg:{type:'color', color:'#111111', pattern:'none'},
+    cover:[ T({text:'이거 모르면\n**손해**입니다', cy:.46, size:120, font:'Black Han Sans', bold:false, color:'#ffffff', em:'#ffe14d', lh:1.2}),
+            T({text:'끝까지 넘겨 보세요 →', cy:.7, size:40, bold:false, color:'#bbbbbb'}) ],
+    body: [ T({text:'POINT 1', cy:.2, size:44, font:'Black Han Sans', bold:false, color:'#ffe14d'}),
+            T({text:'핵심을 **한 줄로**', cy:.36, size:84, font:'Black Han Sans', bold:false, color:'#ffffff', em:'#ffe14d', lh:1.25}),
+            T({text:'자세한 설명은 여기에 적어요.', cy:.6, size:42, bold:false, color:'#cccccc', lh:1.6, w:.8}) ],
+    end:  [ T({text:'**팔로우**하고\n더 받아 가세요', cy:.46, size:104, font:'Black Han Sans', bold:false, color:'#ffffff', em:'#ffe14d', lh:1.2}) ] },
+
+  { id:'memo', name:'메모 노트',
+    bg:{type:'color', color:'#fffbe8', pattern:'lines'},
+    cover:[ T({text:'오늘의 **기록**', cy:.4, size:120, font:'Nanum Pen Script', bold:false, color:'#333333', em:'#ff5c8a', emStyle:'underline'}),
+            T({text:'2026. 11. 23', cy:.55, size:56, font:'Nanum Pen Script', bold:false, color:'#888888'}) ],
+    body: [ T({text:'✔ 하나, 이렇게 했어요\n✔ 둘, **이게 제일 좋았어요**\n✔ 셋, 다음엔 이렇게', cy:.45, size:72, font:'Nanum Pen Script', bold:false, color:'#333333', em:'#ffd6e0', emStyle:'highlight', align:'left', lh:1.55, w:.82}) ],
+    end:  [ T({text:'오늘도 **잘했다** 💛', cy:.45, size:110, font:'Nanum Pen Script', bold:false, color:'#333333', em:'#ffe14d', emStyle:'highlight'}) ] },
+
+  { id:'mint', name:'민트 그라데',
+    bg:{type:'gradient', color:'#a8edea', color2:'#fed6e3', angle:45},
+    cover:[ T({text:'한눈에 보는\n**이번 주 소식**', cy:.45, size:100, font:'Do Hyeon', bold:false, color:'#2d3a4a', em:'#ff5c8a', lh:1.25}),
+            T({text:'VOL. 01', cy:.67, size:40, font:'Do Hyeon', bold:false, color:'#2d3a4a', box:true, boxColor:'#ffffff', boxA:.7, w:.3}) ],
+    body: [ T({text:'소식 제목', cy:.22, size:72, font:'Do Hyeon', bold:false, color:'#2d3a4a'}),
+            T({text:'내용을 적어요.\n**중요한 말**은 강조해요.', cy:.52, size:46, font:'Gowun Dodum', bold:false, color:'#2d3a4a', em:'#ff5c8a', lh:1.6, box:true, boxColor:'#ffffff', boxA:.65, w:.82}) ],
+    end:  [ T({text:'다음 주에 또 만나요 👋', cy:.46, size:80, font:'Do Hyeon', bold:false, color:'#2d3a4a'}) ] }
+];
+
+var DEFAULT_TEXTS = {};
+TEMPLATES.forEach(function(t){ ['cover','body','end'].forEach(function(r){ t[r].forEach(function(x){ DEFAULT_TEXTS[x.text] = 1; }); }); });
+DEFAULT_TEXTS['새 글'] = 1;
+
+function roleFor(i, n){ return i === 0 ? 'cover' : (i === n - 1 && n > 1 ? 'end' : 'body'); }
+
+function pageFromTemplate(t, role, keep){
+  var texts = t[role].map(function(x){ var c = clone(x); c.id = uid(); if (c.kind) c.fromTpl = 1; return c; });
+  var bg = BG(clone(t.bg));
+  if (keep){
+    // 직접 고친 글만 옮긴다. 큰 글은 큰 자리로, 작은 글은 작은 자리로.
+    (keep.texts || []).forEach(function(o){ if (o.kind && !o.fromTpl) texts.push(clone(o)); });   // 템플릿에 딸린 스티커는 빼고   // 사진·이모지 스티커는 그대로
+    var oldS = (keep.texts || []).filter(function(o){ return !o.vert && !o.kind; }).sort(function(a, b){ return b.size - a.size; });
+    var newS = texts.filter(function(x){ return !x.kind; }).sort(function(a, b){ return b.size - a.size; });
+    var extras = [];
+    oldS.forEach(function(o, k){
+      if (!o.text || DEFAULT_TEXTS[o.text]) return;
+      if (k < newS.length) newS[k].text = o.text; else extras.push(o.text);
+    });
+    if (extras.length){
+      var base = newS[newS.length - 1] || T(), lowest = texts.reduce(function(m, x){ return Math.max(m, x.cy); }, .3);
+      extras.forEach(function(s, i){ var e = clone(base); e.id = uid(); e.text = s; e.box = false; e.cy = Math.min(.9, lowest + .1 * (i + 1)); texts.push(e); });
+    }
+    if (keep.bg && keep.bg.type === 'image' && keep.bg.img && keep.bg.img.indexOf('a:') !== 0){
+      var b = keep.bg;
+      bg.type = 'image'; bg.img = b.img; bg.zoom = b.zoom; bg.ox = b.ox; bg.oy = b.oy; bg.gray = b.gray; delete bg.tone;
+      if (!t.bg.dim && isLight(texts[0] && texts[0].color)) bg.dim = .35;
+      else bg.dim = Math.max(t.bg.dim || 0, b.dim || 0);
+    }
+  }
+  var page = { id:uid(), tpl:t.id, bg:bg, texts:texts };
+  if (keep && keep.strokes) page.strokes = clone(keep.strokes);
+  return page;
+}
+
+function newDoc(){
+  var t = TEMPLATES[0];
+  return { ratio:'4:5', acc:'@my_account', showAcc:true, showNum:true, showNext:true, chrome:'auto', safe:false, tpl:t.id,
+    pages:[ pageFromTemplate(t,'cover'), pageFromTemplate(t,'body'), pageFromTemplate(t,'end') ] };
+}
+
+/* ---------- 상태 ---------- */
+var doc = newDoc(), imgs = {}, imgEls = {}, cur = 0, selId = null, tplSel = 'mono';
+var cv = $('cv'), ctx = cv.getContext('2d');
+var hitBoxes = [];
+
+/* ---------- 색 도우미 ---------- */
+function hexRgb(h){ h = (h||'#000').replace('#',''); if (h.length === 3) h = h.split('').map(function(c){return c+c;}).join(''); var n = parseInt(h,16); return [(n>>16)&255,(n>>8)&255,n&255]; }
+function lum(h){ var c = hexRgb(h); return (0.299*c[0] + 0.587*c[1] + 0.114*c[2]) / 255; }
+function isLight(h){ return lum(h || '#000') > .6; }
+function rgba(h, a){ var c = hexRgb(h); return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'; }
+
+/* ---------- 이미지 ---------- */
+function getImg(id){
+  // 'a:tpl/xx.jpg' = 템플릿에 들어 있는 배경 그림, 그 밖은 내가 넣은 사진
+  var src = id && id.indexOf('a:') === 0 ? id.slice(2) : (id && imgs[id]);
+  if (!src) return null;
+  var el = imgEls[id];
+  if (!el){ el = new Image(); el.onload = function(){ scheduleRender(true); if (id.indexOf('a:') === 0) tplRefresh(); }; el.src = src; imgEls[id] = el; }
+  return el.complete && el.naturalWidth ? el : null;
+}
+var tplTimer = null;
+function tplRefresh(){ clearTimeout(tplTimer); tplTimer = setTimeout(function(){ if (typeof buildTemplates === 'function') buildTemplates(); }, 250); }
+function loadFileAsImage(file){
+  return new Promise(function(res, rej){
+    var url = URL.createObjectURL(file), im = new Image();
+    im.onload = function(){
+      var max = 1800, w = im.naturalWidth, h = im.naturalHeight, s = Math.min(1, max / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w*s); c.height = Math.round(h*s);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      var id = 'i' + uid(); imgs[id] = c.toDataURL('image/jpeg', .9);
+      res(id);
+    };
+    im.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('사진을 열 수 없어요')); };
+    im.src = url;
+  });
+}
+
+/* ---------- 글자 배치 ---------- */
+function fontStr(t, size){ return (t.bold ? '700 ' : '400 ') + size + 'px "' + t.font + '", "Noto Sans KR", sans-serif'; }
+
+function parseLines(text){
+  // **강조** 를 나누고 줄바꿈별로 문단을 만든다
+  var paras = [[]], em = false;
+  String(text || '').split('**').forEach(function(seg, i){
+    if (i > 0) em = !em;
+    seg.split('\n').forEach(function(part, j){
+      if (j > 0) paras.push([]);
+      if (part) paras[paras.length-1].push({t:part, em:em});
+    });
+  });
+  return paras;
+}
+
+function layoutText(c, t, maxW, size){
+  c.font = fontStr(t, size);
+  var lines = [];
+  parseLines(t.text).forEach(function(runs){
+    var line = [], lw = 0;
+    function push(){ lines.push({runs:line, w:lw}); line = []; lw = 0; }
+    function add(piece, em){
+      var w = c.measureText(piece).width;
+      if (lw + w > maxW && line.length){
+        if (/^\s+$/.test(piece)) { push(); return; }
+        push();
+      }
+      if (!line.length && /^\s+$/.test(piece)) return;
+      if (w > maxW){ // 너무 긴 단어는 글자 단위로 자른다
+        for (var k = 0; k < piece.length; k++){
+          var ch = piece[k], cw = c.measureText(ch).width;
+          if (lw + cw > maxW && line.length) push();
+          appendRun(ch, em, cw);
+        }
+        return;
+      }
+      appendRun(piece, em, w);
+    }
+    function appendRun(s, em, w){
+      var last = line[line.length-1];
+      if (last && last.em === em) last.t += s; else line.push({t:s, em:em});
+      lw += w;
+    }
+    runs.forEach(function(r){ r.t.split(/(\s+)/).forEach(function(p){ if (p) add(p, r.em); }); });
+    // 줄 끝 공백 정리
+    if (line.length){ var l = line[line.length-1]; var trimmed = l.t.replace(/\s+$/,''); lw -= c.measureText(l.t).width - c.measureText(trimmed).width; l.t = trimmed; }
+    push();
+  });
+  // 각 줄 실제 폭 다시 재기 (공백 정리 후)
+  lines.forEach(function(L){ L.runs = L.runs.filter(function(r){ return r.t; }); L.w = L.runs.reduce(function(s, r){ return s + c.measureText(r.t).width; }, 0); });
+  return lines;
+}
+
+function roundRect(c, x, y, w, h, r){
+  r = Math.min(r, w/2, h/2);
+  c.beginPath(); c.moveTo(x+r, y); c.arcTo(x+w, y, x+w, y+h, r); c.arcTo(x+w, y+h, x, y+h, r);
+  c.arcTo(x, y+h, x, y, r); c.arcTo(x, y, x+w, y, r); c.closePath();
+}
+
+function boxPath(c, shape, x, y, w, h, size){
+  // 글 뒤 바탕 모양 (말풍선은 꼬리까지)
+  if (shape === 'square'){ c.beginPath(); c.rect(x, y, w, h); return; }
+  if (shape === 'pill'){ roundRect(c, x, y, w, h, h / 2); return; }
+  roundRect(c, x, y, w, h, size * .35);
+  if (shape === 'bubble' || shape === 'bubbleR'){
+    var tw = Math.min(w * .18, size * .9), tx = shape === 'bubble' ? x + w * .2 : x + w * .8 - tw;
+    c.moveTo(tx, y + h - 1); c.lineTo(shape === 'bubble' ? tx - tw * .3 : tx + tw * 1.3, y + h + size * .7); c.lineTo(tx + tw, y + h - 1); c.closePath();
+  }
+}
+
+function limitLines(lines, lim){
+  // 타자 치기: 앞에서부터 lim 글자만
+  return lines.map(function(L){
+    var runs = [];
+    L.runs.forEach(function(r){
+      if (lim <= 0) return;
+      var ch = Array.from(r.t);
+      if (ch.length > lim){ runs.push({t:ch.slice(0, lim).join(''), em:r.em}); lim = 0; }
+      else { runs.push(r); lim -= ch.length; }
+    });
+    return { runs:runs, w:L.w };
+  });
+}
+
+function drawTextBox(c, t, W, H, lim){
+  var k = W / 1080, size = t.size * k, lineH = size * t.lh;
+  if (t.vert) return drawVertical(c, t, W, H, k, size);
+  var maxW = t.w * W, lines = layoutText(c, t, maxW, size);
+  var blockH = lines.length * lineH, top = t.cy * H - blockH / 2;
+  var left = t.cx * W - maxW / 2;
+  var realW = lines.reduce(function(m, L){ return Math.max(m, L.w); }, 0);
+  var pad = size * .45;
+
+  if (t.box){
+    var bx;
+    if (t.align === 'left') bx = left; else if (t.align === 'right') bx = left + maxW - realW; else bx = t.cx * W - realW / 2;
+    c.save(); c.fillStyle = rgba(t.boxColor, t.boxA);
+    boxPath(c, t.boxShape, bx - pad, top - pad*.6, realW + pad*2, blockH + pad*1.2, size); c.fill(); c.restore();
+  }
+
+  c.font = fontStr(t, size); c.textBaseline = 'middle'; c.lineJoin = 'round';
+  (lim != null ? limitLines(lines, lim) : lines).forEach(function(L, i){
+    var y = top + lineH * i + lineH / 2, x;
+    if (t.align === 'left') x = left; else if (t.align === 'right') x = left + maxW - L.w; else x = t.cx * W - L.w / 2;
+    // 강조 바탕(형광펜/띠/밑줄)을 먼저
+    var xx = x;
+    L.runs.forEach(function(r){
+      var w = c.measureText(r.t).width;
+      if (r.em && t.emStyle !== 'color'){
+        c.save(); c.fillStyle = t.em;
+        if (t.emStyle === 'highlight') c.fillRect(xx - size*.04, y + size*.02, w + size*.08, size*.42);
+        else if (t.emStyle === 'underline') c.fillRect(xx, y + size*.42, w, Math.max(2, size*.08));
+        else if (t.emStyle === 'box'){ roundRect(c, xx - size*.12, y - size*.6, w + size*.24, size*1.2, size*.12); c.fill(); }
+        c.restore();
+      }
+      xx += w;
+    });
+    // 테두리
+    if (t.outline > 0){
+      c.save(); c.strokeStyle = t.outlineColor; c.lineWidth = t.outline * k * 2;
+      xx = x; L.runs.forEach(function(r){ c.strokeText(r.t, xx, y); xx += c.measureText(r.t).width; });
+      c.restore();
+    }
+    // 글자
+    c.save();
+    if (t.shadow){ c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = size * .25; c.shadowOffsetY = size * .05; }
+    xx = x;
+    L.runs.forEach(function(r){
+      var fill = t.color;
+      if (r.em && t.emStyle === 'color') fill = t.em;
+      if (r.em && t.emStyle === 'box') fill = isLight(t.em) ? '#222222' : '#ffffff';
+      c.fillStyle = fill; c.fillText(r.t, xx, y); xx += c.measureText(r.t).width;
+    });
+    c.restore();
+  });
+  var hx = t.box ? Math.min(left, t.cx*W - realW/2 - pad) : left;
+  return { id:t.id, x:hx - 6*k, y:top - (t.box ? pad*.6 : 0) - 6*k, w:Math.max(maxW, realW + (t.box ? pad*2 : 0)) + 12*k, h:blockH + (t.box ? pad*1.2 : 0) + 12*k };
+}
+
+function drawVertical(c, t, W, H, k, size){
+  // 세로쓰기: 문단 하나가 한 열, 오른쪽 열부터
+  var paras = parseLines(t.text), colW = size * t.lh, step = size * 1.08;
+  var cols = paras.map(function(runs){ var chars = []; runs.forEach(function(r){ Array.from(r.t).forEach(function(ch){ chars.push({ch:ch, em:r.em}); }); }); return chars; });
+  var maxLen = cols.reduce(function(m, a){ return Math.max(m, a.length); }, 0);
+  var totW = cols.length * colW, totH = maxLen * step;
+  var x0 = t.cx * W + totW / 2 - colW / 2, y0 = t.cy * H - totH / 2;
+  c.font = fontStr(t, size); c.textBaseline = 'middle'; c.textAlign = 'center'; c.lineJoin = 'round';
+  if (t.box){ c.save(); c.fillStyle = rgba(t.boxColor, t.boxA); roundRect(c, t.cx*W - totW/2 - size*.4, y0 - size*.4, totW + size*.8, totH + size*.8, size*.35); c.fill(); c.restore(); }
+  cols.forEach(function(chars, ci){
+    var x = x0 - ci * colW;
+    chars.forEach(function(o, i){
+      var y = y0 + i * step + step / 2;
+      if (o.em && t.emStyle === 'highlight'){ c.fillStyle = t.em; c.fillRect(x + size*.05, y - step/2, size*.42, step); }
+      if (t.outline > 0){ c.strokeStyle = t.outlineColor; c.lineWidth = t.outline*k*2; c.strokeText(o.ch, x, y); }
+      c.save(); if (t.shadow){ c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = size*.25; }
+      c.fillStyle = (o.em && t.emStyle === 'color') ? t.em : t.color; c.fillText(o.ch, x, y); c.restore();
+    });
+  });
+  c.textAlign = 'left';
+  return { id:t.id, x:t.cx*W - totW/2 - 8*k, y:y0 - 8*k, w:totW + 16*k, h:totH + 16*k };
+}
+
+/* ---------- 페이지 그리기 ---------- */
+function drawBg(c, bg, W, H, time){
+  c.save();
+  if (bg.type === 'image' && getImg(bg.img)){
+    var im = getImg(bg.img), s = Math.max(W / im.naturalWidth, H / im.naturalHeight) * bg.zoom;
+    var mt = time == null ? 0 : Math.min(1, time / 6), mv = 0;
+    if (bg.move === 'zoom') s *= 1 + .1 * ease(mt);
+    if (bg.move === 'pan'){ s *= 1.12; mv = mt - .5; }
+    var iw = im.naturalWidth * s, ih = im.naturalHeight * s;
+    var x = (W - iw) / 2 + bg.ox * W - mv * (iw - W) * .9, y = (H - ih) / 2 + bg.oy * H;
+    // 사진이 칸 밖으로 비지 않게
+    x = Math.min(0, Math.max(W - iw, x)); y = Math.min(0, Math.max(H - ih, y));
+    c.fillStyle = '#ddd'; c.fillRect(0, 0, W, H);
+    c.drawImage(im, x, y, iw, ih);
+    if (bg.gray){ c.globalCompositeOperation = 'saturation'; c.fillStyle = '#808080'; c.fillRect(0,0,W,H); c.globalCompositeOperation = 'source-over'; }
+  } else if (bg.type === 'gradient' || (bg.type === 'image')){
+    var a = (bg.angle || 0) * Math.PI / 180, gx = Math.sin(a), gy = Math.cos(a);
+    if (bg.angle === 135){ gx = 1; gy = -1; }
+    var cx = W/2, cy = H/2, L = Math.max(W, H) / 2;
+    var g = c.createLinearGradient(cx - gx*L, cy - gy*L, cx + gx*L, cy + gy*L);
+    g.addColorStop(0, bg.color); g.addColorStop(1, bg.color2); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  } else { c.fillStyle = bg.color; c.fillRect(0, 0, W, H); }
+
+  if (bg.dim > 0){ c.fillStyle = 'rgba(0,0,0,' + bg.dim + ')'; c.fillRect(0, 0, W, H); }
+  if (bg.fade){ var f = c.createLinearGradient(0, H*.45, 0, H); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, 'rgba(0,0,0,.6)'); c.fillStyle = f; c.fillRect(0, 0, W, H); }
+
+  var dark = bgIsDark(bg), pc = dark ? 'rgba(255,255,255,.13)' : 'rgba(90,70,100,.12)', k = W / 1080;
+  c.strokeStyle = pc; c.fillStyle = pc; c.lineWidth = 2 * k;
+  if (bg.pattern === 'lines'){ for (var y1 = 120*k; y1 < H; y1 += 64*k){ c.beginPath(); c.moveTo(0, y1); c.lineTo(W, y1); c.stroke(); } c.strokeStyle = 'rgba(140,140,148,.4)'; c.beginPath(); c.moveTo(90*k,0); c.lineTo(90*k,H); c.stroke(); }
+  else if (bg.pattern === 'grid'){ for (var gx2 = 0; gx2 < W; gx2 += 54*k){ c.beginPath(); c.moveTo(gx2,0); c.lineTo(gx2,H); c.stroke(); } for (var gy2 = 0; gy2 < H; gy2 += 54*k){ c.beginPath(); c.moveTo(0,gy2); c.lineTo(W,gy2); c.stroke(); } }
+  else if (bg.pattern === 'dots'){ c.fillStyle = dark ? 'rgba(255,255,255,.18)' : 'rgba(255,255,255,.75)'; for (var dy = 30*k, r = 0; dy < H; dy += 60*k, r++){ for (var dx = (r%2 ? 60 : 30)*k; dx < W; dx += 60*k){ c.beginPath(); c.arc(dx, dy, 7*k, 0, 7); c.fill(); } } }
+  else if (bg.pattern === 'frame'){ c.strokeStyle = dark ? 'rgba(255,255,255,.7)' : 'rgba(60,40,70,.55)'; c.lineWidth = 3*k; c.strokeRect(44*k, 44*k, W - 88*k, H - 88*k); c.lineWidth = 1.5*k; c.strokeRect(58*k, 58*k, W - 116*k, H - 116*k); }
+  c.restore();
+}
+
+function rnd(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function star(c, x, y, r){ c.beginPath(); for (var i = 0; i < 8; i++){ var a = i * Math.PI / 4, rr = i % 2 ? r * .28 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); c.fill(); }
+function drawFx(c, fx, W, H, time){
+  // 움직이는 효과 (영상에서 움직이고, 그림으로 저장하면 멈춘 모습)
+  if (!fx || fx === 'none') return;
+  var k = W / 1080, t = time || 0, n = { rain:90, snow:80, sparkle:34, bubbles:22, petals:28, confetti:70, stars:70, hearts:20 }[fx] || 40;
+  var CONF = ['#ffd23f','#ff5c8a','#2fb3ff','#3ddc97','#ffffff','#6a4cff'];
+  c.save();
+  for (var i = 0; i < n; i++){
+    var r1 = rnd(i * 3 + 1), r2 = rnd(i * 3 + 2), r3 = rnd(i * 3 + 3), x, y;
+    if (fx === 'rain'){
+      var len = (40 + r3 * 50) * k; y = (r2 * (H + 120) + t * (700 + r3 * 400) * k) % (H + 120) - 60; x = r1 * W;
+      c.strokeStyle = 'rgba(220,235,255,' + (.25 + r3 * .3) + ')'; c.lineWidth = (1.5 + r3 * 1.5) * k;
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x - len * .12, y + len); c.stroke();
+    } else if (fx === 'snow'){
+      y = (r2 * (H + 40) + t * (50 + r3 * 70) * k) % (H + 40) - 20; x = r1 * W + Math.sin(t * .9 + r2 * 6) * 24 * k;
+      c.fillStyle = 'rgba(255,255,255,' + (.55 + r3 * .4) + ')'; c.beginPath(); c.arc(x, y, (3 + r3 * 7) * k, 0, 7); c.fill();
+    } else if (fx === 'sparkle'){
+      var p = .5 + .5 * Math.sin(t * 3 + r3 * 9); x = r1 * W; y = r2 * H;
+      c.fillStyle = 'rgba(255,233,168,' + (.35 + p * .65) + ')'; star(c, x, y, (8 + r3 * 18) * k * (.5 + p * .7));
+    } else if (fx === 'stars'){
+      var q = .5 + .5 * Math.sin(t * 2.4 + r3 * 12); c.fillStyle = 'rgba(255,255,255,' + (.2 + q * .7) + ')';
+      c.beginPath(); c.arc(r1 * W, r2 * H * .8, (1.5 + r3 * 3) * k, 0, 7); c.fill();
+    } else if (fx === 'bubbles'){
+      var rr = (14 + r3 * 42) * k; y = H + rr - ((r2 * (H + 200) + t * (60 + r3 * 50) * k) % (H + 200)); x = r1 * W + Math.sin(t * 1.3 + r1 * 8) * 18 * k;
+      c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2.5 * k; c.fillStyle = 'rgba(255,255,255,.12)';
+      c.beginPath(); c.arc(x, y, rr, 0, 7); c.fill(); c.stroke();
+      c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.arc(x - rr * .35, y - rr * .35, rr * .16, 0, 7); c.fill();
+    } else if (fx === 'petals' || fx === 'confetti' || fx === 'hearts'){
+      y = (r2 * (H + 60) + t * (70 + r3 * 60) * k) % (H + 60) - 30; x = r1 * W + Math.sin(t * 1.1 + r2 * 7) * 40 * k;
+      c.save(); c.translate(x, y); c.rotate(t * (1 + r3 * 2) + r1 * 6);
+      if (fx === 'petals'){ c.fillStyle = r3 > .5 ? 'rgba(246,201,207,.9)' : 'rgba(255,236,238,.95)'; c.beginPath(); c.ellipse(0, 0, 14 * k, 8 * k, 0, 0, 7); c.fill(); }
+      else if (fx === 'confetti'){ c.fillStyle = CONF[i % CONF.length]; c.fillRect(-9 * k, -5 * k, 18 * k, 10 * k); }
+      else {
+        var hs = (12 + r3 * 14) * k; c.rotate(-(t * (1 + r3 * 2) + r1 * 6) * .85);   // 하트는 조금만 기울게
+        c.fillStyle = r3 > .5 ? 'rgba(255,255,255,.9)' : 'rgba(255,110,150,.85)';
+        c.beginPath(); c.moveTo(0, hs * .35); c.bezierCurveTo(-hs * 1.2, -hs * .4, -hs * .5, -hs * 1.2, 0, -hs * .45); c.bezierCurveTo(hs * .5, -hs * 1.2, hs * 1.2, -hs * .4, 0, hs * .35); c.fill();
+      }
+      c.restore();
+    }
+  }
+  c.restore();
+}
+
+function bgIsDark(bg){
+  if (bg.type === 'image') return bg.tone ? bg.tone === 'dark' : true;
+  var l = bg.type === 'gradient' ? (lum(bg.color) + lum(bg.color2)) / 2 : lum(bg.color);
+  return l - (bg.dim || 0) * .8 < .5;
+}
+
+function drawChrome(c, page, idx, n, W, H){
+  var k = W / 1080, col = doc.chrome === 'auto' ? (bgIsDark(page.bg) ? '#ffffff' : '#333333') : doc.chrome;
+  c.save(); c.fillStyle = col; c.textBaseline = 'alphabetic';
+  c.font = '500 ' + (30*k) + 'px "Noto Sans KR", sans-serif';
+  if (page.bg.type === 'image'){ c.shadowColor = 'rgba(0,0,0,.4)'; c.shadowBlur = 8*k; }
+  c.globalAlpha = .85;
+  if (doc.showAcc && doc.acc) c.fillText(doc.acc, 56*k, H - 52*k);
+  if (doc.showNum && n > 1){ var s = (idx+1) + ' / ' + n; c.fillText(s, W - 56*k - c.measureText(s).width, H - 52*k); }
+  if (doc.showNext && idx < n - 1){
+    var s2 = '밀어서 보기 →'; c.font = '500 ' + (28*k) + 'px "Noto Sans KR", sans-serif';
+    var w = c.measureText(s2).width; c.fillText(s2, (W - w) / 2, H - 52*k);   // 오른쪽 위는 인스타 1/N 표시가 가려서 아래 가운데
+  }
+  c.restore();
+}
+
+function drawSafe(c, W, H){
+  var k = W / 1080; c.save();
+  c.setLineDash([12*k, 10*k]); c.lineWidth = 3*k; c.strokeStyle = 'rgba(20,20,20,.85)'; c.fillStyle = 'rgba(20,20,20,.12)';
+  // 프로필 격자(3:4)에서 보이는 영역
+  var gw = Math.min(W, H * .75), gh = Math.min(H, W / .75), gx = (W - gw) / 2, gy = (H - gh) / 2;
+  if (gw < W - 1 || gh < H - 1){ c.strokeRect(gx, gy, gw, gh); }
+  // 1/N 표시
+  c.fillRect(W - 150*k, 24*k, 126*k, 64*k); c.strokeRect(W - 150*k, 24*k, 126*k, 64*k);
+  // 태그 버튼
+  c.beginPath(); c.arc(70*k, H - 70*k, 40*k, 0, 7); c.fill(); c.stroke();
+  c.setLineDash([]); c.fillStyle = 'rgba(20,20,20,.95)'; c.font = '600 ' + (24*k) + 'px "Noto Sans KR", sans-serif';
+  c.fillText('1/N', W - 108*k, 64*k); c.fillText('태그', 122*k, H - 62*k);
+  if (gw < W - 1) c.fillText('프로필 격자', gx + 12*k, 40*k);
+  c.restore();
+}
+
+/* ---------- 움직임 ---------- */
+var MOTION_GAP = .45;
+function plainChars(t){ return Array.from(String(t.text || '').replace(/\*\*/g, '').replace(/\n/g, '')); }
+function motionDur(t){ return t.motion === 'type' ? Math.max(.8, plainChars(t).length * .07) : t.motion === 'word' ? Math.max(.8, String(t.text || '').split(/\s+/).length * .28) : .8; }
+function ease(p){ return 1 - Math.pow(1 - p, 3); }
+function back(p){ var c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); }
+function animState(t, time, order){
+  var a = { alpha:1, dx:0, dy:0, scale:1, rot:0, lim:null };
+  if (time == null || !t.motion || t.motion === 'none') return a;
+  var start = .25 + order * MOTION_GAP, d = motionDur(t), p = Math.max(0, Math.min(1, (time - start) / d)), e = ease(p);
+  switch (t.motion){
+    case 'fade': a.alpha = e; break;
+    case 'up': a.alpha = e; a.dy = (1 - e) * .06; break;
+    case 'left': a.alpha = e; a.dx = (1 - e) * .1; break;
+    case 'pop': a.alpha = Math.min(1, p * 3); a.scale = p >= 1 ? 1 : .4 + .6 * back(p); break;
+    case 'zoom': a.alpha = e; a.scale = 1 + (1 - e) * .5; break;
+    case 'bounce': a.alpha = Math.min(1, p * 4); a.dy = p >= 1 ? 0 : -Math.abs(Math.cos(p * Math.PI * 2.5)) * (1 - p) * .08; break;
+    case 'type': a.lim = Math.floor(plainChars(t).length * p); break;
+    case 'word':
+      var words = String(t.text || '').replace(/\*\*/g, '').replace(/\n/g, ' ').split(' '), n = Math.ceil(words.length * p);
+      a.lim = Array.from(words.slice(0, n).join('')).length + (n >= words.length ? 999 : 0); break;
+    case 'shake': a.alpha = e; a.rot = p < 1 ? 0 : Math.sin((time - start - d) * 9) * .04; break;
+    case 'blink': a.alpha = p < 1 ? e : .55 + .45 * Math.cos((time - start - d) * 6); break;
+  }
+  return a;
+}
+function pageDuration(page){
+  var order = 0, end = 0;
+  page.texts.forEach(function(t){ if (t.motion && t.motion !== 'none'){ end = Math.max(end, .25 + order * MOTION_GAP + motionDur(t)); order++; } });
+  return Math.max((page.bg.fx && page.bg.fx !== 'none') || (page.bg.move && page.bg.move !== 'none') ? 5 : 3, end + 1.8);
+}
+
+/* ---------- 사진 스티커 ---------- */
+function drawPhoto(c, t, W, H){
+  var k = W / 1080, im = getImg(t.img), w = t.w * W;
+  var ar = t.shape === 'circle' ? 1 : (im ? im.naturalHeight / im.naturalWidth : 1);
+  if (t.shape !== 'free' && t.shape !== 'circle') ar = Math.min(1.4, Math.max(.6, ar));
+  var h = w * ar, x = t.cx * W - w / 2, y = t.cy * H - h / 2, bw = (t.border || 0) * k;
+  var pol = t.shape === 'polaroid', pb = pol ? Math.max(bw, w * .05) : bw, foot = pol ? w * .18 : 0;
+  c.save();
+  if (t.rot){ c.translate(t.cx * W, t.cy * H); c.rotate(t.rot * Math.PI / 180); c.translate(-t.cx * W, -t.cy * H); }
+  function outer(){ if (t.shape === 'circle'){ c.beginPath(); c.arc(t.cx * W, t.cy * H, w / 2 + bw, 0, 7); } else if (t.shape === 'round'){ roundRect(c, x - pb, y - pb, w + pb * 2, h + pb * 2 + foot, w * .08 + pb); } else { c.beginPath(); c.rect(x - pb, y - pb, w + pb * 2, h + pb * 2 + foot); } }
+  function inner(){ if (t.shape === 'circle'){ c.beginPath(); c.arc(t.cx * W, t.cy * H, w / 2, 0, 7); } else if (t.shape === 'round'){ roundRect(c, x, y, w, h, w * .08); } else { c.beginPath(); c.rect(x, y, w, h); } }
+  if (t.shadow){ c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 30 * k; c.shadowOffsetY = 10 * k; c.fillStyle = (pb > 0 ? t.borderColor : '#ffffff'); outer(); c.fill(); c.restore(); }
+  if (pb > 0){ c.fillStyle = t.borderColor || '#ffffff'; outer(); c.fill(); }
+  c.save(); inner(); c.clip();
+  if (im){
+    var s = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * s, ih = im.naturalHeight * s;
+    c.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
+  } else { c.fillStyle = '#eee'; c.fillRect(x, y, w, h); }
+  c.restore(); c.restore();
+  return { id:t.id, x:x - pb - 6 * k, y:y - pb - 6 * k, w:w + pb * 2 + 12 * k, h:h + pb * 2 + foot + 12 * k };
+}
+
+/* ---------- 손글씨 ---------- */
+function strokePath(c, pts, W, H, jx, jy){
+  c.beginPath();
+  if (pts.length === 1){ c.moveTo(pts[0][0] * W, pts[0][1] * H); c.lineTo(pts[0][0] * W + .1, pts[0][1] * H + .1); return; }
+  c.moveTo(pts[0][0] * W + (jx || 0), pts[0][1] * H + (jy || 0));
+  for (var i = 1; i < pts.length - 1; i++){
+    var mx = (pts[i][0] + pts[i+1][0]) / 2 * W, my = (pts[i][1] + pts[i+1][1]) / 2 * H;
+    c.quadraticCurveTo(pts[i][0] * W + (jx || 0), pts[i][1] * H + (jy || 0), mx + (jx || 0), my + (jy || 0));
+  }
+  var L = pts[pts.length - 1]; c.lineTo(L[0] * W + (jx || 0), L[1] * H + (jy || 0));
+}
+function drawStrokes(c, strokes, W, H){
+  var k = W / 1080;
+  strokes.forEach(function(s){
+    c.save(); c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = s.color; c.lineWidth = s.w * k;
+    if (s.tool === 'highlight'){ c.globalAlpha = .38; c.lineCap = 'butt'; c.lineWidth = s.w * k * 1.6; strokePath(c, s.pts, W, H); c.stroke(); }
+    else if (s.tool === 'marker'){ c.globalAlpha = .9; c.lineCap = 'square'; c.lineWidth = s.w * k * 1.3; strokePath(c, s.pts, W, H); c.stroke(); }
+    else if (s.tool === 'crayon'){
+      c.globalAlpha = .45; c.lineWidth = s.w * k * .55;
+      for (var j = 0; j < 4; j++){ var a = j * 1.7; strokePath(c, s.pts, W, H, Math.cos(a) * s.w * k * .25, Math.sin(a) * s.w * k * .25); c.stroke(); }
+    }
+    else if (s.tool === 'neon'){ c.shadowColor = s.color; c.shadowBlur = s.w * k * 2; strokePath(c, s.pts, W, H); c.stroke(); c.shadowBlur = 0; c.strokeStyle = '#ffffff'; c.lineWidth = Math.max(1, s.w * k * .35); strokePath(c, s.pts, W, H); c.stroke(); }
+    else { strokePath(c, s.pts, W, H); c.stroke(); }
+    c.restore();
+  });
+}
+
+function renderPage(c, idx, W, H, opts){
+  opts = opts || {};
+  var page = doc.pages[idx], boxes = [];
+  c.clearRect(0, 0, W, H);
+  drawBg(c, page.bg, W, H, opts.time);
+  drawFx(c, page.bg.fx, W, H, opts.time);
+  var order = 0;
+  page.texts.forEach(function(t){
+    var a = animState(t, opts.time, t.motion && t.motion !== 'none' ? order++ : 0);
+    c.save();
+    if (a.alpha < 1) c.globalAlpha = Math.max(0, a.alpha);
+    var ax = t.cx * W, ay = t.cy * H;
+    c.translate(ax + a.dx * W, ay + a.dy * H); if (a.rot) c.rotate(a.rot); if (a.scale !== 1) c.scale(a.scale, a.scale); c.translate(-ax, -ay);
+    boxes.push(t.kind === 'photo' ? drawPhoto(c, t, W, H) : drawTextBox(c, t, W, H, a.lim));
+    c.restore();
+  });
+  drawStrokes(c, page.strokes || [], W, H);
+  drawChrome(c, page, idx, doc.pages.length, W, H);
+  if (opts.preview){
+    if (doc.safe) drawSafe(c, W, H);
+    var b = boxes.find(function(x){ return x.id === selId; });
+    if (b){ c.save(); c.setLineDash([10, 8]); c.lineWidth = 3 * W / 1080; c.strokeStyle = '#1c1c1e'; c.strokeRect(b.x, b.y, b.w, b.h); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineDashOffset = 9; c.strokeRect(b.x, b.y, b.w, b.h); c.restore(); }
+    if (opts.guideX){ c.save(); c.strokeStyle = 'rgba(120,120,128,.9)'; c.lineWidth = 2; c.beginPath(); c.moveTo(W/2, 0); c.lineTo(W/2, H); c.stroke(); c.restore(); }
+    if (opts.guideY){ c.save(); c.strokeStyle = 'rgba(120,120,128,.9)'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, H/2); c.lineTo(W, H/2); c.stroke(); c.restore(); }
+  }
+  return boxes;
+}
+
+/* ---------- 화면 갱신 ---------- */
+var rq = null, thumbsDirty = true, guides = {};
+function scheduleRender(thumbs){ if (thumbs) thumbsDirty = true; if (rq) return; rq = requestAnimationFrame(function(){ rq = null; render(); }); }
+
+function render(){
+  var sz = SIZES[doc.ratio], W = sz[0], H = sz[1];
+  if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
+  document.documentElement.style.setProperty('--ar', W / H);
+  if (cur >= doc.pages.length) cur = doc.pages.length - 1;
+  if (playing) return;
+  hitBoxes = renderPage(ctx, cur, W, H, { preview:!drawMode, guideX:guides.x, guideY:guides.y });
+  if (thumbsDirty){ thumbsDirty = false; renderStrip(); }
+  if (render.ratio !== doc.ratio){ render.ratio = doc.ratio; fitCanvas(); }
+}
+
+function renderStrip(){
+  var strip = $('strip'), sz = SIZES[doc.ratio];
+  strip.innerHTML = '';
+  doc.pages.forEach(function(p, i){
+    var b = document.createElement('button'); b.className = 'thumb' + (i === cur ? ' on' : '');
+    var c = document.createElement('canvas'); c.width = 216; c.height = Math.round(216 * sz[1] / sz[0]);
+    var cc = c.getContext('2d'); cc.scale(216 / sz[0], 216 / sz[0]);
+    renderPage(cc, i, sz[0], sz[1]);
+    var s = document.createElement('span'); s.textContent = i + 1;
+    b.appendChild(c); b.appendChild(s);
+    b.onclick = function(){ stopPlay(); cur = i; selId = null; syncUI(); scheduleRender(true); };
+    strip.appendChild(b);
+  });
+  var add = document.createElement('button'); add.className = 'thumb add'; add.textContent = '＋'; add.title = '페이지 추가';
+  add.onclick = addPage; strip.appendChild(add);
+  var on = strip.querySelector('.on'); if (on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'nearest'});
+  if (typeof fitCanvas === 'function') fitCanvas();
+}
+
+/* ---------- 기록(되돌리기) + 자동 저장 ---------- */
+var hist = [], fut = [], lastSnap = JSON.stringify(doc), commitTimer = null;
+function commit(now){
+  clearTimeout(commitTimer);
+  var go = function(){
+    var s = JSON.stringify(doc);
+    if (s === lastSnap) return;
+    hist.push(lastSnap); if (hist.length > 60) hist.shift();
+    fut = []; lastSnap = s; updateUndo(); persist();
+  };
+  if (now) go(); else commitTimer = setTimeout(go, 400);
+}
+function restore(s){ doc = JSON.parse(s); lastSnap = s; if (cur >= doc.pages.length) cur = doc.pages.length - 1; if (!curPage().texts.some(function(t){ return t.id === selId; })) selId = null; syncUI(); scheduleRender(true); updateUndo(); persist(); }
+function undo(){ commit(true); if (!hist.length) return; fut.push(lastSnap); restore(hist.pop()); }
+function redo(){ if (!fut.length) return; hist.push(lastSnap); restore(fut.pop()); }
+function updateUndo(){ $('undoBtn').disabled = !hist.length; $('redoBtn').disabled = !fut.length; }
+
+var DB = null;
+function openDB(){
+  return new Promise(function(res){
+    try {
+      var r = indexedDB.open('cardnews-gongbang', 1);
+      r.onupgradeneeded = function(){ r.result.createObjectStore('kv'); };
+      r.onsuccess = function(){ DB = r.result; res(DB); };
+      r.onerror = function(){ res(null); };
+    } catch(e){ res(null); }
+  });
+}
+function idbGet(key){ return new Promise(function(res){ if (!DB) return res(null); try { var q = DB.transaction('kv').objectStore('kv').get(key); q.onsuccess = function(){ res(q.result); }; q.onerror = function(){ res(null); }; } catch(e){ res(null); } }); }
+function idbPut(key, val){ if (!DB) return; try { DB.transaction('kv','readwrite').objectStore('kv').put(val, key); } catch(e){} }
+var persistTimer = null;
+function persist(){
+  clearTimeout(persistTimer);
+  persistTimer = setTimeout(function(){
+    // 쓰는 사진만 남긴다
+    var used = {};
+    hist.concat(fut, [JSON.stringify(doc)]).forEach(function(s){ (s.match(/"img":"(i[a-z0-9]+)"/g) || []).forEach(function(m){ used[m.slice(7,-1)] = 1; }); });
+    Object.keys(imgs).forEach(function(k){ if (!used[k]){ delete imgs[k]; delete imgEls[k]; } });
+    idbPut('doc', JSON.stringify(doc)); idbPut('imgs', imgs);
+  }, 500);
+}
+
+/* ---------- 편집 도우미 ---------- */
+function curPage(){ return doc.pages[cur]; }
+function selText(){ return curPage().texts.find(function(t){ return t.id === selId; }) || null; }
+function changed(thumbs){ scheduleRender(thumbs !== false); commit(); }
+function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(function(){ t.classList.remove('on'); }, 1800); }
+
+function addPage(){
+  var t = TEMPLATES.find(function(x){ return x.id === (curPage().tpl || doc.tpl); }) || TEMPLATES[0];
+  var p = pageFromTemplate(t, 'body');
+  doc.pages.splice(cur + 1, 0, p); cur++; selId = null; syncUI(); changed(); toast((cur+1) + '번째 페이지를 넣었어요');
+}
+
+/* ---------- 캔버스 끌기 ---------- */
+var drag = null;
+function toCanvas(e){ var r = cv.getBoundingClientRect(); return { x:(e.clientX - r.left) * cv.width / r.width, y:(e.clientY - r.top) * cv.height / r.height }; }
+function hitAt(p, padPx){
+  // 손가락으로도 잡히게 글상자 둘레를 넉넉하게 (화면에서 padPx 만큼)
+  var r = cv.getBoundingClientRect(), pad = padPx * cv.width / (r.width || 1);
+  function inBox(b, d){ return p.x >= b.x - d && p.x <= b.x + b.w + d && p.y >= b.y - d && p.y <= b.y + b.h + d; }
+  for (var i = hitBoxes.length - 1; i >= 0; i--) if (inBox(hitBoxes[i], 0)) return hitBoxes[i];
+  var sel = hitBoxes.find(function(b){ return b.id === selId; });
+  if (sel && inBox(sel, pad)) return sel;
+  for (var j = hitBoxes.length - 1; j >= 0; j--) if (inBox(hitBoxes[j], pad)) return hitBoxes[j];
+  return null;
+}
+function onDown(e){
+  if (stopPlay()) render();   // 움직임 미리보기 중이었으면 글상자 자리를 새로 잰다
+  if (drawMode){ startStroke(e); return; }
+  var p = toCanvas(e), hit = hitAt(p, e.pointerType === 'mouse' ? 6 : 18);
+  if (hit){
+    var t = curPage().texts.find(function(x){ return x.id === hit.id; });
+    if (selId !== hit.id){ selId = hit.id; syncText(); showTab('txt', !document.body.classList.contains('m-phone')); }
+    drag = { kind:'text', t:t, sx:p.x, sy:p.y, cx:t.cx, cy:t.cy, moved:false };
+  } else if (curPage().bg.type === 'image' && curPage().bg.img){
+    var bg = curPage().bg; selId = null; syncText();
+    drag = { kind:'bg', bg:bg, sx:p.x, sy:p.y, ox:bg.ox, oy:bg.oy, moved:false };
+  } else { selId = null; syncText(); drag = null; }
+  try { if (e.pointerId != null && cv.setPointerCapture) cv.setPointerCapture(e.pointerId); } catch(_){}
+  scheduleRender();
+}
+function onMove(e){
+  if (drawMode){ moveStroke(e); return; }
+  if (!drag) return;
+  var p = toCanvas(e), dx = (p.x - drag.sx) / cv.width, dy = (p.y - drag.sy) / cv.height;
+  if (Math.abs(dx) + Math.abs(dy) > .004) drag.moved = true;
+  if (!drag.moved) return;
+  if (drag.kind === 'text'){
+    var nx = drag.cx + dx, ny = drag.cy + dy;
+    guides.x = Math.abs(nx - .5) < .015; guides.y = Math.abs(ny - .5) < .015;
+    if (guides.x) nx = .5; if (guides.y) ny = .5;
+    drag.t.cx = Math.max(0, Math.min(1, nx)); drag.t.cy = Math.max(0, Math.min(1, ny)); syncPos();
+  } else {
+    // 사진이 칸을 벗어나지 않는 만큼만
+    var im = getImg(drag.bg.img); if (!im) return;
+    var W = cv.width, H = cv.height, s = Math.max(W / im.naturalWidth, H / im.naturalHeight) * drag.bg.zoom;
+    var mx = (im.naturalWidth * s - W) / 2 / W, my = (im.naturalHeight * s - H) / 2 / H;
+    drag.bg.ox = Math.max(-mx, Math.min(mx, drag.ox + dx)); drag.bg.oy = Math.max(-my, Math.min(my, drag.oy + dy));
+  }
+  scheduleRender();
+}
+function endDrag(){ if (drawMode){ endStroke(); return; } if (drag && drag.kind === 'text' && !drag.moved) showTab('txt'); if (drag && drag.moved) changed(); drag = null; guides = {}; scheduleRender(); }
+if (window.PointerEvent){
+  cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointermove', onMove);
+  cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+} else {
+  // 오래된 휴대폰 브라우저: 손가락 이벤트로 똑같이
+  var tp = function(e){ var t = e.touches[0] || e.changedTouches[0]; return { clientX:t.clientX, clientY:t.clientY, pointerType:'touch' }; };
+  cv.addEventListener('touchstart', function(e){ e.preventDefault(); onDown(tp(e)); }, { passive:false });
+  cv.addEventListener('touchmove', function(e){ e.preventDefault(); onMove(tp(e)); }, { passive:false });
+  cv.addEventListener('touchend', function(e){ e.preventDefault(); endDrag(); }, { passive:false });
+  cv.addEventListener('mousedown', function(e){ onDown(e); var mv = function(ev){ onMove(ev); }, up = function(){ endDrag(); window.removeEventListener('mousemove', mv); window.removeEventListener('mouseup', up); }; window.addEventListener('mousemove', mv); window.addEventListener('mouseup', up); });
+}
+
+/* ---------- 그리기 ---------- */
+var drawMode = false, pen = { tool:'pen', w:10, color:'#ff5c8a' }, stroke = null;
+function setDrawMode(on){
+  drawMode = on; selId = null; syncText();
+  if (on && document.body.classList.contains('m-phone')) setSheet(false);   // 핸드폰은 그릴 자리를 넓게
+  document.body.classList.toggle('drawing', on);
+  $('drawToggle').textContent = on ? '✅ 그리기 끝' : '✏️ 그리기 시작';
+  $('hint').textContent = on ? '손가락이나 펜으로 카드 위에 그려요' : '글자를 눌러 고르고, 끌어서 옮겨요 · 빈 곳을 끌면 사진이 움직여요';
+  scheduleRender();
+}
+function eraseAt(p){
+  var page = curPage(), r = 30 / cv.width, before = (page.strokes || []).length;
+  page.strokes = (page.strokes || []).filter(function(s){ return !s.pts.some(function(q){ var dx = q[0] - p.x / cv.width, dy = (q[1] - p.y / cv.height) * cv.height / cv.width; return dx * dx + dy * dy < (r + s.w / 2160) * (r + s.w / 2160); }); });
+  if (page.strokes.length !== before){ stroke = stroke || { erased:true }; scheduleRender(); }
+}
+function startStroke(e){
+  var p = toCanvas(e), page = curPage(); page.strokes = page.strokes || [];
+  try { cv.setPointerCapture(e.pointerId); } catch(_){}
+  if (pen.tool === 'eraser'){ stroke = { erasing:true }; eraseAt(p); return; }
+  stroke = { tool:pen.tool, w:pen.w, color:pen.color, pts:[[p.x / cv.width, p.y / cv.height]] };
+  page.strokes.push(stroke); scheduleRender();
+}
+function moveStroke(e){
+  if (!stroke) return;
+  var p = toCanvas(e);
+  if (stroke.erasing || stroke.erased){ eraseAt(p); return; }
+  var L = stroke.pts[stroke.pts.length - 1], x = p.x / cv.width, y = p.y / cv.height;
+  if (Math.abs(x - L[0]) + Math.abs(y - L[1]) < .003) return;
+  stroke.pts.push([Math.round(x * 10000) / 10000, Math.round(y * 10000) / 10000]); scheduleRender();
+}
+function endStroke(){ if (stroke){ stroke = null; changed(); } }
+chips($('dTool'), function(){ return pen.tool; }, function(v){ pen.tool = v; if (!drawMode) setDrawMode(true); });
+var syncDW = range('dW', function(){ return pen.w; }, function(v){ pen.w = v; }, function(v){ return v; });
+swatches($('dColor'), ['#222222','#ffffff','#ff5c8a','#ff8a3d','#ffe14d','#3ddc97','#2fb3ff','#6a4cff','#a0522d'], function(){ return pen.color; }, function(v){ pen.color = v; if (pen.tool === 'eraser') pen.tool = 'pen'; refreshChips($('dTool'), pen.tool); });
+refreshChips($('dTool'), pen.tool); syncDW(); refreshSw($('dColor'), pen.color);
+$('drawToggle').onclick = function(){ setDrawMode(!drawMode); };
+$('drawDone').onclick = function(){ setDrawMode(false); };
+$('drawUndo').onclick = function(){ var s = curPage().strokes || []; if (s.length){ s.pop(); changed(); } };
+$('dClear').onclick = function(){ if ((curPage().strokes || []).length && confirm('이 페이지 그림을 모두 지울까요?')){ curPage().strokes = []; changed(); } };
+
+/* ---------- 이모지 · 사진 스티커 · 말풍선 ---------- */
+var EMOJIS = '❤️ 💛 💚 💙 💜 🤍 ✨ ⭐ 🌟 💫 🔥 💡 📌 📍 ✅ ❗ ❓ 👉 👆 👍 👏 🙌 🙏 💪 😊 😍 🥰 😂 🤔 😮 😭 🥹 🎉 🎁 🎀 🌸 🌷 🍀 🌈 ☀️ 🌙 ☁️ ❄️ 🎄 🍰 ☕ 📚 ✏️ 📝 💬 💭 🔖 📷 🎵 🏠 🐶 🐱 🐰 🐻 🧸 ⬆️ ➡️ ⬇️'.split(' ');
+EMOJIS.forEach(function(em){
+  var b = document.createElement('button'); b.textContent = em;
+  b.onclick = function(){
+    var t = T({ kind:'sticker', text:em, size:150, bold:false, w:.3, cx:.5 + (Math.random() - .5) * .3, cy:.5 + (Math.random() - .5) * .3, color:'#222222' });
+    curPage().texts.push(t); selId = t.id; syncText(); changed(); toast('끌어서 원하는 곳에 놓아요');
+  };
+  $('emojis').appendChild(b);
+});
+function addTextPreset(o){
+  var dark = bgIsDark(curPage().bg);
+  var t = T(Object.assign({ text:'말풍선 글', size:52, w:.6, cy:.3 }, o));
+  curPage().texts.push(t); selId = t.id; syncText(); showTab('txt'); changed();
+  setTimeout(function(){ var ta = $('tText'); ta.focus(); ta.select(); }, 30);
+  return dark;
+}
+$('addBubble').onclick = function(){ addTextPreset({ text:'말풍선 글', box:true, boxShape:'bubble', boxColor:'#ffffff', boxA:1, color:'#222222', font:'Jua', bold:false }); };
+$('addLabel').onclick = function(){ addTextPreset({ text:'라벨', size:40, w:.4, box:true, boxShape:'pill', boxColor:'#ff5c8a', boxA:1, color:'#ffffff' }); };
+var photoTarget = null;
+$('addPhoto').onclick = function(){ photoTarget = null; $('photoFile').click(); };
+$('photoFile').onchange = function(){
+  var f = this.files && this.files[0]; this.value = ''; if (!f) return;
+  loadFileAsImage(f).then(function(id){
+    if (photoTarget){ photoTarget.img = id; photoTarget = null; changed(); return; }
+    var t = { id:uid(), kind:'photo', img:id, cx:.5, cy:.45, w:.5, shape:'round', border:12, borderColor:'#ffffff', shadow:true, rot:0, motion:'none' };
+    curPage().texts.push(t); selId = t.id; syncText(); showTab('txt'); changed(); toast('끌어서 옮기고, 크기·모양을 바꿔요');
+  }).catch(function(err){ toast(err.message); });
+};
+
+/* ---------- 사진 스티커 편집 ---------- */
+var syncPW = range('pW', function(){ var t = selText(); return t ? Math.round(t.w * 100) : 50; }, function(v){ setT('w')(v / 100); }, function(v){ return v + '%'; });
+var syncPBorder = range('pBorder', getT('border', 0), setT('border'), function(v){ return v ? v : '없음'; });
+var syncPRot = range('pRot', getT('rot', 0), setT('rot'), function(v){ return v + '°'; });
+chips($('pShape'), getT('shape'), setT('shape'));
+swatches($('pBorderColor'), ['#ffffff','#111111','#ff5c8a','#ffe14d','#2fb3ff','#f7f1e3'], getT('borderColor'), function(v){ var t = selText(); if (!t) return; t.borderColor = v; if (!t.border){ t.border = 12; syncPBorder(); } changed(); });
+$('pShadow').onchange = function(){ setT('shadow')(this.checked); };
+$('pChange').onclick = function(){ photoTarget = selText(); $('photoFile').click(); };
+
+/* ---------- 움직임 보기 ---------- */
+chips($('tMotion'), function(){ var t = selText(); return t ? (t.motion || 'none') : 'none'; }, function(v){ var t = selText(); if (!t) return; t.motion = v; commit(); playPage(); });
+$('mAll').onclick = function(){ var t = selText(); if (!t) return; var m = t.motion || 'none'; curPage().texts.forEach(function(x){ x.motion = m; }); commit(); playPage(); toast('이 페이지 모두 같은 움직임'); };
+$('mPlay').onclick = function(){ playPage(); };
+var playing = false, playRaf = null;
+function stopPlay(){ if (!playing) return false; playing = false; cancelAnimationFrame(playRaf); scheduleRender(); return true; }
+function playPage(){
+  stopPlay(); playing = true;
+  var sz = SIZES[doc.ratio], t0 = performance.now(), dur = pageDuration(curPage());
+  (function tick(){
+    if (!playing) return;
+    var t = (performance.now() - t0) / 1000;
+    renderPage(ctx, cur, sz[0], sz[1], { time:t });
+    if (t < dur) playRaf = requestAnimationFrame(tick); else { playing = false; scheduleRender(); }
+  })();
+}
+
+/* ---------- 위치 옮기기 (끌기가 어려울 때) ---------- */
+var syncPos = (function(){
+  var a = range('posX', function(){ var t = selText(); return t ? Math.round(t.cx * 100) : 50; }, function(v){ setT('cx')(v / 100); }, function(v){ return v + '%'; });
+  var b = range('posY', function(){ var t = selText(); return t ? Math.round(t.cy * 100) : 50; }, function(v){ setT('cy')(v / 100); }, function(v){ return v + '%'; });
+  return function(){ a(); b(); };
+})();
+Array.prototype.forEach.call(document.querySelectorAll('.nudge .btn[data-dx]'), function(btn){
+  var timer = null;
+  function step(){ var t = selText(); if (!t) return; t.cx = Math.max(0, Math.min(1, t.cx + (+btn.dataset.dx) * .01)); t.cy = Math.max(0, Math.min(1, t.cy + (+btn.dataset.dy) * .01)); syncPos(); scheduleRender(true); }
+  // 꾹 누르고 있으면 계속 움직임
+  btn.addEventListener('pointerdown', function(e){ e.preventDefault(); step(); timer = setInterval(step, 70); });
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ btn.addEventListener(ev, function(){ if (timer){ clearInterval(timer); timer = null; commit(); } }); });
+});
+$('pCenterX').onclick = function(){ var t = selText(); if (!t) return; t.cx = .5; syncPos(); changed(); };
+$('pCenterY').onclick = function(){ var t = selText(); if (!t) return; t.cy = .5; syncPos(); changed(); };
+
+/* ---------- 탭 ---------- */
+function showTab(name, open){
+  if (open !== false) setSheet(true);
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){ b.classList.toggle('on', b.dataset.t === name); });
+  Array.prototype.forEach.call(document.querySelectorAll('.pane'), function(p){ p.classList.toggle('on', p.id === 'pane-' + name); });
+}
+$('tabs').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  // 핸드폰: 열린 탭을 한 번 더 누르면 편집판을 접는다
+  if (document.body.classList.contains('m-phone') && b.classList.contains('on') && document.body.classList.contains('sheet-open')){ setSheet(false); return; }
+  showTab(b.dataset.t);
+});
+$('grab').onclick = function(){ setSheet(false); };
+function setSheet(on){
+  if (document.body.classList.contains('sheet-open') === on) return;
+  document.body.classList.toggle('sheet-open', on); fitCanvas();
+}
+
+/* ---------- 화면 모드 (핸드폰 / 태블릿 / 컴퓨터) ---------- */
+var viewPref = 'auto';
+try { viewPref = localStorage.getItem('cardnews-view') || 'auto'; } catch(e){}
+function pickMode(){
+  if (viewPref !== 'auto') return viewPref;
+  var w = window.innerWidth, h = window.innerHeight, coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  if (Math.min(w, h) < 560 || w < 600) return 'phone';
+  if (coarse && w <= 1400) return 'tab';
+  return w < 1100 ? 'tab' : 'pc';
+}
+function applyMode(){
+  var m = pickMode(), b = document.body, land = window.innerWidth > window.innerHeight;
+  b.classList.add('app');
+  ['m-phone','m-tab','m-pc','land','port'].forEach(function(c){ b.classList.remove(c); });
+  b.classList.add('m-' + m); b.classList.add(land ? 'land' : 'port');
+  if (m !== 'phone') b.classList.add('sheet-open');
+  else if (!applyMode.done) b.classList.remove('sheet-open');   // 핸드폰은 처음엔 카드를 크게
+  applyMode.done = true;
+  refreshChips($('viewMode'), viewPref);
+  fitCanvas();
+}
+function fitCanvas(){
+  // 카드가 화면 안에 다 보이도록 크기를 맞춘다
+  var st = document.querySelector('.stage'), wrap = $('cwrap');
+  if (!document.body.classList.contains('app')) return;
+  requestAnimationFrame(function(){
+    var sz = SIZES[doc.ratio], ar = sz[0] / sz[1], cs = getComputedStyle(st);
+    var used = 0, gap = parseFloat(cs.rowGap) || 0;
+    Array.prototype.forEach.call(st.children, function(el){ if (el === wrap) return; var r = el.getBoundingClientRect(); if (r.height){ used += r.height + gap; } });
+    var availH = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - used - 14;
+    var availW = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4;
+    var w = Math.max(160, Math.min(availW, availH * ar, 900));
+    wrap.style.width = Math.floor(w) + 'px';
+  });
+}
+chips($('viewMode'), function(){ return viewPref; }, function(v){ viewPref = v; try { localStorage.setItem('cardnews-view', v); } catch(e){} applyMode(); toast(v === 'auto' ? '기기에 맞게 자동으로 바꿔요' : '화면 모드를 바꿨어요'); });
+window.addEventListener('resize', function(){ clearTimeout(applyMode.t); applyMode.t = setTimeout(applyMode, 120); });
+window.addEventListener('orientationchange', function(){ setTimeout(applyMode, 300); });
+if (window.ResizeObserver) new ResizeObserver(function(){ fitCanvas(); }).observe(document.querySelector('.stage'));
+
+/* ---------- 공용 UI 만들기 ---------- */
+function swatches(el, list, get, set, withPicker){
+  el.innerHTML = '';
+  list.forEach(function(col){
+    var b = document.createElement('button'); b.className = 'sw'; b.style.background = col; b.dataset.v = col; b.title = col;
+    b.onclick = function(){ set(col); refreshSw(el, get()); };
+    el.appendChild(b);
+  });
+  if (withPicker !== false){
+    var lab = document.createElement('label'); lab.className = 'pick'; lab.title = '다른 색';
+    var inp = document.createElement('input'); inp.type = 'color';
+    inp.oninput = function(){ set(inp.value); refreshSw(el, get()); };
+    lab.appendChild(inp); el.appendChild(lab); el._pick = inp;
+  }
+}
+function refreshSw(el, v){
+  Array.prototype.forEach.call(el.querySelectorAll('.sw'), function(b){ b.classList.toggle('on', (b.dataset.v || '').toLowerCase() === String(v).toLowerCase()); });
+  if (el._pick && /^#[0-9a-f]{6}$/i.test(v)) el._pick.value = v;
+}
+function chips(el, get, set){
+  el.addEventListener('click', function(e){ var b = e.target.closest('.chip[data-v]'); if (!b) return; set(b.dataset.v); refreshChips(el, get()); });
+}
+function refreshChips(el, v){ Array.prototype.forEach.call(el.querySelectorAll('.chip[data-v]'), function(b){ b.classList.toggle('on', b.dataset.v === String(v)); }); }
+function range(id, get, set, fmt){
+  var el = $(id), out = $(id + 'V');
+  el.addEventListener('input', function(){ set(+el.value); if (out) out.textContent = fmt(+el.value); });
+  return function(){ var v = get(); el.value = v; if (out) out.textContent = fmt(v); };
+}
+
+/* ---------- 템플릿 탭 ---------- */
+var tplFilter = 'all';
+function tplMoves(t){ return !!(t.bg.fx && t.bg.fx !== 'none') || !!(t.bg.move && t.bg.move !== 'none') || ['cover','body','end'].some(function(r){ return t[r].some(function(x){ return x.motion && x.motion !== 'none'; }); }); }
+function tplMatch(t){ return tplFilter === 'all' || (tplFilter === 'xmas' && t.season === 'xmas') || (tplFilter === 'motion' && tplMoves(t)) || (tplFilter === 'photo' && t.bg.type === 'image') || (tplFilter === (t.cat || 'color') && (tplFilter === 'mono' || tplFilter === 'color')); }
+function buildTemplates(){
+  var box = $('tpls'); box.innerHTML = '';
+  refreshChips($('tplFilter'), tplFilter);
+  TEMPLATES.filter(tplMatch).forEach(function(t){
+    var b = document.createElement('button'); b.className = 'tpl' + (t.id === tplSel ? ' on' : ''); b.dataset.id = t.id;
+    var c = document.createElement('canvas'); c.width = 216; c.height = 270;
+    var cc = c.getContext('2d'); cc.scale(.2, .2);
+    var saved = doc; // 미리보기만 잠깐 그린다
+    doc = Object.assign({}, saved, { pages:[pageFromTemplate(t, 'cover')], showAcc:false, showNum:false, showNext:false });
+    renderPage(cc, 0, 1080, 1350);
+    doc = saved;
+    var d = document.createElement('div'); d.textContent = (tplMoves(t) ? '🎬 ' : '') + t.name;
+    b.appendChild(c); b.appendChild(d);
+    b.onclick = function(){ tplSel = t.id; Array.prototype.forEach.call(box.children, function(x){ x.classList.toggle('on', x.dataset.id === t.id); }); openTplModal(t); };
+    box.appendChild(b);
+  });
+}
+chips($('tplFilter'), function(){ return tplFilter; }, function(v){ tplFilter = v; buildTemplates(); });
+function openTplModal(t){
+  stopPlay();
+  $('tplmName').textContent = (tplMoves(t) ? '🎬 ' : '') + t.name;
+  $('tplmInfo').textContent = tplMoves(t) ? '움직임이 들어 있어요. 영상으로 저장하면 움직여요.' : '';
+  $('tplAllN').textContent = '(' + doc.pages.length + '장)';
+  $('tplOneN').textContent = '(' + (cur + 1) + '번째 장)';
+  var prev = $('tplmPrev'); prev.innerHTML = '';
+  var sz = SIZES[doc.ratio];
+  [['cover','표지'], ['body','본문'], ['end','마무리']].forEach(function(r){
+    var f = document.createElement('figure'), c = document.createElement('canvas');
+    c.width = 270; c.height = Math.round(270 * sz[1] / sz[0]);
+    var cc = c.getContext('2d'); cc.scale(270 / sz[0], 270 / sz[0]);
+    var saved = doc;
+    doc = Object.assign({}, saved, { pages:[pageFromTemplate(t, r[0])], showAcc:false, showNum:false, showNext:false });
+    renderPage(cc, 0, sz[0], sz[1]);
+    doc = saved;
+    var cap = document.createElement('figcaption'); cap.textContent = r[1];
+    f.appendChild(c); f.appendChild(cap); prev.appendChild(f);
+  });
+  $('tplModal').classList.add('on');
+}
+function closeTplModal(){ $('tplModal').classList.remove('on'); }
+$('tplCancel').onclick = closeTplModal;
+$('tplModal').addEventListener('click', function(e){ if (e.target === this) closeTplModal(); });
+function tplObj(){ return TEMPLATES.find(function(t){ return t.id === tplSel; }) || TEMPLATES[0]; }
+$('tplAll').onclick = function(){
+  var t = tplObj(), n = doc.pages.length;
+  doc.pages = doc.pages.map(function(p, i){ return pageFromTemplate(t, roleFor(i, n), p); });
+  closeTplModal(); doc.tpl = t.id; selId = null; syncUI(); changed(); toast('모든 페이지를 "' + t.name + '"(으)로 바꿨어요');
+  if (tplMoves(t)) setTimeout(playPage, 300);
+};
+$('tplOne').onclick = function(){
+  var t = tplObj();
+  doc.pages[cur] = pageFromTemplate(t, roleFor(cur, doc.pages.length), curPage());
+  closeTplModal(); selId = null; syncUI(); changed(); toast((cur + 1) + '번째 장만 바꿨어요');
+  if (tplMoves(t)) setTimeout(playPage, 300);
+};
+$('tplNew').onclick = function(){
+  if (!confirm('지금 만든 카드를 지우고 새 세트로 시작할까요? (되돌리기 ↶ 가능)')) return;
+  var t = tplObj();
+  doc.pages = [pageFromTemplate(t,'cover'), pageFromTemplate(t,'body'), pageFromTemplate(t,'body'), pageFromTemplate(t,'end')];
+  closeTplModal(); doc.tpl = t.id; cur = 0; selId = null; syncUI(); changed();
+};
+$('multiPhoto').onclick = function(){ $('multiFile').click(); };
+$('multiFile').onchange = function(){
+  var files = Array.prototype.slice.call(this.files || []); this.value = '';
+  if (!files.length) return;
+  toast('사진 ' + files.length + '장을 넣는 중…');
+  Promise.all(files.map(loadFileAsImage)).then(function(ids){
+    var t = TEMPLATES.find(function(x){ return x.id === doc.tpl; }) || tplObj();
+    var at = cur + 1;
+    ids.forEach(function(id, i){
+      var p = pageFromTemplate(t, 'body');
+      p.bg = BG({ type:'image', img:id, dim: isLight(p.texts[0] && p.texts[0].color) ? .3 : .15, fade:true });
+      p.texts.forEach(function(x){ if (!isLight(x.color)){ x.color = '#ffffff'; x.shadow = true; } x.box = x.box && x.boxA < 1 ? false : x.box; });
+      doc.pages.splice(at + i, 0, p);
+    });
+    cur = at; selId = null; syncUI(); changed(); toast('사진 ' + ids.length + '장으로 페이지를 만들었어요');
+  }).catch(function(err){ toast(err.message); });
+};
+
+/* ---------- 글자 탭 ---------- */
+function buildFonts(){
+  var box = $('fonts'); box.innerHTML = '';
+  FONT_GROUPS.forEach(function(g){
+    var h = document.createElement('div'); h.className = 'fgrp'; h.textContent = g[1]; box.appendChild(h);
+    FONTS.filter(function(f){ return f[2] === g[0]; }).forEach(function(f){
+      var b = document.createElement('button'); b.textContent = f[1]; b.style.fontFamily = '"' + f[0] + '"'; b.dataset.v = f[0];
+      var big = { 'Dongle':1.55, 'Cute Font':1.45, 'Nanum Pen Script':1.4, 'Gaegu':1.15, 'Nanum Brush Script':1.45, 'Dokdo':1.25, 'Hi Melody':1.25, 'East Sea Dokdo':1.35, 'Gamja Flower':1.1 }[f[0]];
+      if (big) b.style.fontSize = Math.round(17 * big) + 'px';
+      b.onclick = function(){ var t = selText(); if (!t) return; t.font = f[0]; refreshFonts(); ensureFont(t); changed(); };
+      box.appendChild(b);
+    });
+  });
+}
+function refreshFonts(){ var t = selText(); Array.prototype.forEach.call($('fonts').querySelectorAll('button'), function(b){ b.classList.toggle('on', !!t && b.dataset.v === t.font); }); }
+function ensureFont(t){ if (document.fonts && document.fonts.load){ document.fonts.load(fontStr(t, 40), t.text || '가') .then(function(){ scheduleRender(true); }).catch(function(){}); } }
+
+function setT(key){ return function(v){ var t = selText(); if (!t) return; t[key] = v; changed(); }; }
+function getT(key, d){ return function(){ var t = selText(); return t ? t[key] : d; }; }
+
+$('tText').addEventListener('input', function(){ var t = selText(); if (!t) return; t.text = this.value; ensureFont(t); renderBoxes(); changed(); });
+$('tEm').onclick = function(){
+  var ta = $('tText'), s = ta.selectionStart, e = ta.selectionEnd, t = selText();
+  if (!t) return;
+  if (s === e){ toast('강조할 글자를 먼저 드래그해서 골라요'); return; }
+  ta.value = ta.value.slice(0, s) + '**' + ta.value.slice(s, e) + '**' + ta.value.slice(e);
+  t.text = ta.value; ta.focus(); ta.setSelectionRange(s, e + 4); changed();
+};
+var syncSize = range('tSize', getT('size', 60), setT('size'), function(v){ return v; });
+var syncW = range('tW', function(){ var t = selText(); return t ? Math.round(t.w * 100) : 80; }, function(v){ setT('w')(v / 100); }, function(v){ return v + '%'; });
+var syncLh = range('tLh', function(){ var t = selText(); return t ? Math.round(t.lh * 100) : 135; }, function(v){ setT('lh')(v / 100); }, function(v){ return (v / 100).toFixed(2); });
+var syncOutline = range('tOutline', getT('outline', 0), setT('outline'), function(v){ return v ? v : '없음'; });
+var syncBoxA = range('tBoxA', function(){ var t = selText(); return t ? Math.round(t.boxA * 100) : 85; }, function(v){ setT('boxA')(v / 100); }, function(v){ return v + '%'; });
+chips($('tAlign'), getT('align'), setT('align'));
+chips($('tEmStyle'), getT('emStyle'), setT('emStyle'));
+chips($('tBoxShape'), function(){ var t = selText(); return t ? (t.boxShape || 'round') : 'round'; }, setT('boxShape'));
+$('tBold').onclick = function(){ var t = selText(); if (!t) return; t.bold = !t.bold; this.classList.toggle('on', t.bold); changed(); };
+$('tVert').onclick = function(){ var t = selText(); if (!t) return; t.vert = !t.vert; this.classList.toggle('on', t.vert); changed(); };
+swatches($('tColor'), COLORS, getT('color'), setT('color'));
+swatches($('tEmColor'), EM_COLORS, getT('em'), setT('em'));
+swatches($('tOutColor'), ['#000000','#ffffff','#ff5c8a','#2fb3ff','#6a4cff'], getT('outlineColor'), function(v){ var t = selText(); if (!t) return; t.outlineColor = v; if (!t.outline){ t.outline = 6; syncOutline(); } changed(); });
+swatches($('tBoxColor'), ['#ffffff','#111111','#ff5c8a','#ffe14d','#2fb3ff','#3ddc97','#6a4cff','#f7f1e3'], getT('boxColor'), setT('boxColor'));
+$('tShadow').onchange = function(){ setT('shadow')(this.checked); };
+$('tBox').onchange = function(){ setT('box')(this.checked); $('tBoxOpts').classList.toggle('hide', !this.checked); };
+
+$('tAdd').onclick = function(){
+  var p = curPage(), texts = p.texts.filter(function(x){ return !x.kind; }), base = (selText() && !selText().kind) ? selText() : texts[texts.length - 1];
+  var t = base ? clone(base) : T(); t.id = uid(); t.text = '새 글'; t.cy = Math.min(.85, (base ? base.cy : .4) + .12); t.vert = false;
+  if (!base && bgIsDark(p.bg)) t.color = '#ffffff';
+  p.texts.push(t); selId = t.id; syncText(); changed();
+  setTimeout(function(){ var ta = $('tText'); ta.focus(); ta.select(); }, 30);
+};
+$('tDup').onclick = function(){ var t = selText(); if (!t) return; var c = clone(t); c.id = uid(); c.cy = Math.min(.95, c.cy + .06); curPage().texts.push(c); selId = c.id; syncText(); changed(); };
+$('tDel').onclick = function(){ var p = curPage(); p.texts = p.texts.filter(function(t){ return t.id !== selId; }); selId = null; syncText(); changed(); };
+$('tUp').onclick = function(){ var p = curPage(), i = p.texts.findIndex(function(t){ return t.id === selId; }); if (i < 0 || i === p.texts.length - 1) return; p.texts.push(p.texts.splice(i, 1)[0]); renderBoxes(); changed(); toast('맨 앞으로 올렸어요'); };
+
+function renderBoxes(){
+  var box = $('boxes'); box.innerHTML = '';
+  curPage().texts.forEach(function(t, i){
+    var b = document.createElement('button'); b.className = 'chip' + (t.id === selId ? ' on' : '');
+    var label = t.kind === 'photo' ? '🖼️ 사진' : (t.text || '(빈 글)').replace(/\*\*/g, '').replace(/\n/g, ' ');
+    b.textContent = (i + 1) + '. ' + (label.length > 10 ? label.slice(0, 10) + '…' : label);
+    b.onclick = function(){ selId = t.id; syncText(); scheduleRender(); };
+    box.appendChild(b);
+  });
+}
+
+function syncText(){
+  renderBoxes();
+  var t = selText(), has = !!t, p = curPage();
+  if (!t && p.texts.length && document.activeElement !== $('tText')){ /* 아무것도 안 골랐을 땐 안내만 */ }
+  var isPhoto = has && t.kind === 'photo';
+  $('txtEdit').classList.toggle('hide', !has || isPhoto);
+  $('photoEdit').classList.toggle('hide', !isPhoto);
+  $('motionEdit').classList.toggle('hide', !has);
+  if (has){ refreshChips($('tMotion'), t.motion || 'none'); syncPos(); }
+  if (isPhoto){ syncPW(); syncPBorder(); syncPRot(); refreshChips($('pShape'), t.shape); refreshSw($('pBorderColor'), t.borderColor); $('pShadow').checked = !!t.shadow; return; }
+  $('txtEmpty').classList.toggle('hide', has);
+  $('txtEmpty').textContent = p.texts.length ? '위에서 글 상자를 고르거나, 카드에서 글자를 눌러요.' : '글 상자가 없어요. ＋ 글 상자를 눌러요.';
+  ['tDup','tUp','tDel'].forEach(function(id){ $(id).disabled = !has; });
+  if (!has) return;
+  if (document.activeElement !== $('tText')) $('tText').value = t.text;
+  syncSize(); syncW(); syncLh(); syncOutline(); syncBoxA(); refreshFonts();
+  refreshChips($('tAlign'), t.align); refreshChips($('tEmStyle'), t.emStyle);
+  $('tBold').classList.toggle('on', !!t.bold); $('tVert').classList.toggle('on', !!t.vert);
+  refreshSw($('tColor'), t.color); refreshSw($('tEmColor'), t.em); refreshSw($('tOutColor'), t.outlineColor); refreshSw($('tBoxColor'), t.boxColor);
+  $('tShadow').checked = !!t.shadow; $('tBox').checked = !!t.box; $('tBoxOpts').classList.toggle('hide', !t.box);
+  refreshChips($('tBoxShape'), t.boxShape || 'round');
+}
+
+/* ---------- 배경 탭 ---------- */
+function setB(key){ return function(v){ curPage().bg[key] = v; changed(); }; }
+function getB(key){ return function(){ return curPage().bg[key]; }; }
+chips($('bgType'), getB('type'), function(v){
+  var bg = curPage().bg;
+  if (v === 'image' && !bg.img){ $('bgFile').click(); return; }
+  bg.type = v; syncBg(); changed();
+});
+swatches($('bgColor'), BG_COLORS, getB('color'), setB('color'));
+swatches($('bgColor2'), BG_COLORS.concat(['#a8edea','#fed6e3','#c9b8a8']), getB('color2'), setB('color2'));
+chips($('bgAngle'), function(){ return String(curPage().bg.angle); }, function(v){ setB('angle')(+v); });
+chips($('bgPattern'), getB('pattern'), setB('pattern'));
+chips($('bgMove'), function(){ return curPage().bg.move || 'none'; }, function(v){ setB('move')(v); if (v !== 'none') playPage(); });
+chips($('bgFx'), function(){ return curPage().bg.fx || 'none'; }, function(v){ setB('fx')(v); if (v !== 'none') playPage(); });
+$('bgPick').onclick = function(){ $('bgFile').click(); };
+$('bgFile').onchange = function(){
+  var f = this.files && this.files[0]; this.value = ''; if (!f) return;
+  loadFileAsImage(f).then(function(id){
+    var bg = curPage().bg; bg.type = 'image'; bg.img = id; bg.zoom = 1; bg.ox = 0; bg.oy = 0; delete bg.tone;
+    if (!bg.dim) bg.dim = .2;
+    syncBg(); changed(); toast('빈 곳을 끌면 사진 위치를 옮길 수 있어요');
+  }).catch(function(err){ toast(err.message); });
+};
+$('bgReset').onclick = function(){ var bg = curPage().bg; bg.zoom = 1; bg.ox = 0; bg.oy = 0; syncBg(); changed(); };
+var syncZoom = range('bgZoom', function(){ return Math.round(curPage().bg.zoom * 100); }, function(v){ setB('zoom')(v / 100); }, function(v){ return v + '%'; });
+var syncDim = range('bgDim', function(){ return Math.round(curPage().bg.dim * 100); }, function(v){ setB('dim')(v / 100); }, function(v){ return v + '%'; });
+$('bgFade').onchange = function(){ setB('fade')(this.checked); };
+$('bgGray').onchange = function(){ setB('gray')(this.checked); };
+$('bgAll').onclick = function(){ var b = curPage().bg; doc.pages.forEach(function(p){ p.bg = clone(b); }); changed(); toast('모든 페이지 배경을 똑같이 했어요'); };
+
+function syncBg(){
+  var bg = curPage().bg;
+  refreshChips($('bgType'), bg.type); refreshChips($('bgAngle'), String(bg.angle)); refreshChips($('bgPattern'), bg.pattern);
+  refreshChips($('bgMove'), bg.move || 'none'); refreshChips($('bgFx'), bg.fx || 'none');
+  $('bgColorBox').classList.toggle('hide', bg.type === 'image');
+  $('bgGradBox').classList.toggle('hide', bg.type !== 'gradient');
+  $('bgImgBox').classList.toggle('hide', bg.type !== 'image');
+  refreshSw($('bgColor'), bg.color); refreshSw($('bgColor2'), bg.color2);
+  syncZoom(); syncDim(); $('bgFade').checked = !!bg.fade; $('bgGray').checked = !!bg.gray;
+}
+
+/* ---------- 설정 탭 ---------- */
+chips($('ratio'), function(){ return doc.ratio; }, function(v){ doc.ratio = v; changed(); });
+chips($('chrome'), function(){ return doc.chrome; }, function(v){ doc.chrome = v; changed(); });
+$('acc').addEventListener('input', function(){ doc.acc = this.value; changed(); });
+[['showAcc','showAcc'],['showNum','showNum'],['showNext','showNext']].forEach(function(p){ $(p[0]).onchange = function(){ doc[p[1]] = this.checked; changed(); }; });
+$('safe').onchange = function(){ doc.safe = this.checked; changed(false); };
+$('resetAll').onclick = function(){ if (!confirm('모든 페이지를 지우고 처음부터 시작할까요? (되돌리기 ↶ 가능)')) return; doc = newDoc(); cur = 0; selId = null; syncUI(); changed(); };
+function syncSet(){
+  refreshChips($('ratio'), doc.ratio); refreshChips($('chrome'), doc.chrome);
+  if (document.activeElement !== $('acc')) $('acc').value = doc.acc;
+  $('showAcc').checked = doc.showAcc; $('showNum').checked = doc.showNum; $('showNext').checked = doc.showNext; $('safe').checked = !!doc.safe;
+}
+
+/* ---------- 페이지 버튼 ---------- */
+$('pPrev').onclick = function(){ if (cur === 0) return; var a = doc.pages; a.splice(cur - 1, 0, a.splice(cur, 1)[0]); cur--; changed(); };
+$('pNext').onclick = function(){ var a = doc.pages; if (cur >= a.length - 1) return; a.splice(cur + 1, 0, a.splice(cur, 1)[0]); cur++; changed(); };
+$('pDup').onclick = function(){ var c = clone(curPage()); c.id = uid(); c.texts.forEach(function(t){ t.id = uid(); }); doc.pages.splice(cur + 1, 0, c); cur++; selId = null; syncUI(); changed(); };
+$('pBlank').onclick = addPage;
+$('pDel').onclick = function(){ if (doc.pages.length <= 1){ toast('마지막 한 장은 지울 수 없어요'); return; } doc.pages.splice(cur, 1); cur = Math.max(0, cur - 1); selId = null; syncUI(); changed(); };
+$('undoBtn').onclick = undo; $('redoBtn').onclick = redo;
+document.addEventListener('keydown', function(e){
+  var tag = (e.target.tagName || '').toLowerCase(); if (tag === 'textarea' || tag === 'input') return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); e.shiftKey ? redo() : undo(); }
+  else if (e.key === 'ArrowRight'){ if (cur < doc.pages.length - 1){ cur++; selId = null; syncUI(); scheduleRender(true); } }
+  else if (e.key === 'ArrowLeft'){ if (cur > 0){ cur--; selId = null; syncUI(); scheduleRender(true); } }
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && selId){ $('tDel').click(); }
+});
+
+function syncUI(){ syncText(); syncBg(); syncSet(); }
+
+/* ---------- 저장 ---------- */
+function stamp(){ var d = new Date(); function z(n){ return (n < 10 ? '0' : '') + n; } return d.getFullYear() + z(d.getMonth()+1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()); }
+function loadAllFonts(){
+  if (!document.fonts || !document.fonts.load) return Promise.resolve();
+  var list = [];
+  doc.pages.forEach(function(p){ p.texts.forEach(function(t){ list.push(document.fonts.load(fontStr(t, 40), t.text || '가').catch(function(){})); }); });
+  list.push(document.fonts.load('500 30px "Noto Sans KR"').catch(function(){}));
+  return Promise.all(list);
+}
+function exportBlobs(only){
+  return loadAllFonts().then(function(){
+    var sz = SIZES[doc.ratio], out = [];
+    var idxs = only == null ? doc.pages.map(function(_, i){ return i; }) : [only];
+    return idxs.reduce(function(pr, i){
+      return pr.then(function(){
+        return new Promise(function(res){
+          var c = document.createElement('canvas'); c.width = sz[0]; c.height = sz[1];
+          renderPage(c.getContext('2d'), i, sz[0], sz[1]);
+          c.toBlob(function(b){ out.push(new File([b], 'cardnews-' + stamp() + '-' + String(i + 1).padStart(2, '0') + '.png', { type:'image/png' })); res(); }, 'image/png');
+        });
+      });
+    }, Promise.resolve()).then(function(){ return out; });
+  });
+}
+function download(file){ var a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000); }
+
+$('saveBtn').onclick = function(){
+  selId = null; syncText(); scheduleRender();
+  $('saveNote').textContent = '모두 ' + doc.pages.length + '장 · ' + SIZES[doc.ratio].join('×') + ' PNG';
+  var prev = $('savePrev'); prev.innerHTML = '';
+  exportBlobs().then(function(files){
+    var urls = files.map(function(f){ return URL.createObjectURL(f); });
+    urls.forEach(function(u){ var im = document.createElement('img'); im.src = u; prev.appendChild(im); });
+    buildFeed(urls);
+  });
+  if (!doc.caption) $('caption').value = autoCaption(); else $('caption').value = doc.caption;
+  $('tags').value = doc.tags || '';
+  var mime = videoMime();
+  $('vidOne').disabled = $('vidAll').disabled = !mime;
+  $('vidNote').textContent = mime ? (mime.indexOf('mp4') >= 0 ? 'MP4' : 'WebM') + ' · 움직임은 글자 탭에서' : '이 브라우저는 영상 저장이 안 돼요';
+  $('vidMsg').textContent = '';
+  var canShare = !!(navigator.canShare && navigator.share) && !isPC();
+  $('shareAll').classList.toggle('hide', !canShare);
+  $('dlAll').classList.toggle('main', !canShare);
+  $('dlZip').classList.toggle('hide', !isPC());
+  $('dlMsg').textContent = '';
+  $('saveModal').classList.add('on');
+};
+/* ---------- 인스타 미리보기 · 캡션 ---------- */
+function buildFeed(urls){
+  var n = urls.length, acc = (doc.acc || '@my_account').replace(/^@/, '');
+  var ig = $('igPrev'); ig.innerHTML = '';
+  var hd = document.createElement('div'); hd.className = 'hd'; hd.innerHTML = '<div class="av"><i></i></div><span></span>'; hd.querySelector('span').textContent = acc; ig.appendChild(hd);
+  var sc = document.createElement('div'); sc.className = 'sc';
+  urls.forEach(function(u){ var im = document.createElement('img'); im.src = u; sc.appendChild(im); });
+  ig.appendChild(sc);
+  var ft = document.createElement('div'); ft.className = 'ft';
+  var dots = document.createElement('div'); dots.className = 'dots';
+  var cap = document.createElement('div'); cap.className = 'cap';
+  function upd(){ var i = Math.round(sc.scrollLeft / (sc.clientWidth || 1)); dots.innerHTML = n > 1 ? urls.map(function(_, j){ return j === i ? '<b>●</b>' : '●'; }).join('') : ''; }
+  sc.addEventListener('scroll', upd); upd();
+  function updCap(){ cap.textContent = ''; var b = document.createElement('b'); b.textContent = acc + ' '; cap.appendChild(b); cap.appendChild(document.createTextNode(($('caption').value || '') + ($('tags').value ? '\n' + $('tags').value : ''))); }
+  updCap(); buildFeed.updCap = updCap;
+  ft.innerHTML = '<div style="font-size:20px">♡ 💬 ➤ <span style="float:right">🔖</span></div>';
+  ft.insertBefore(dots, ft.firstChild); ft.appendChild(cap); ig.appendChild(ft);
+  var g = $('igGrid'); g.innerHTML = '';
+  for (var i = 0; i < 6; i++){ var d = document.createElement('div'); if (i === 0 && urls[0]) d.style.backgroundImage = 'url(' + urls[0] + ')'; g.appendChild(d); }
+}
+function autoCaption(){
+  var lines = [];
+  doc.pages.forEach(function(p, i){
+    if (i === doc.pages.length - 1 && i > 0) return;
+    p.texts.filter(function(t){ return !t.kind && t.text; }).sort(function(a, b){ return a.cy - b.cy; }).forEach(function(t){
+      var s = t.text.replace(/\*\*/g, '').replace(/\n+/g, ' ').trim();
+      if (s && !DEFAULT_TEXTS[t.text] && lines.indexOf(s) < 0 && !/^\d+$|^POINT/.test(s)) lines.push(s);
+    });
+  });
+  if (!lines.length) return '';
+  return lines[0] + '\n\n' + lines.slice(1).map(function(s){ return '· ' + s; }).join('\n');
+}
+$('caption').addEventListener('input', function(){ doc.caption = this.value; commit(); buildFeed.updCap && buildFeed.updCap(); });
+$('tags').addEventListener('input', function(){ doc.tags = this.value; commit(); buildFeed.updCap && buildFeed.updCap(); });
+$('capCopy').onclick = function(){
+  var txt = $('caption').value + ($('tags').value ? '\n\n' + $('tags').value : '');
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function(){ toast('캡션을 복사했어요'); }, function(){ $('caption').select(); document.execCommand('copy'); toast('캡션을 복사했어요'); });
+};
+
+/* ---------- 영상 저장 ---------- */
+function videoMime(){
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return null;
+  var list = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+  for (var i = 0; i < list.length; i++){ try { if (MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch(e){} }
+  return null;
+}
+function recordPage(i, mime){
+  return new Promise(function(res, rej){
+    var sz = SIZES[doc.ratio], W = sz[0], H = sz[1], page = doc.pages[i], dur = pageDuration(page);
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    c.style.cssText = 'position:fixed;left:-9999px;top:0;width:10px;height:10px;opacity:0;pointer-events:none';
+    document.body.appendChild(c);
+    var cc = c.getContext('2d'); renderPage(cc, i, W, H, { time:0 });
+    var stream = c.captureStream(30), chunks = [], rec;
+    try { rec = new MediaRecorder(stream, { mimeType:mime, videoBitsPerSecond:8000000 }); } catch(e){ c.remove(); return rej(e); }
+    rec.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = function(){
+      c.remove(); stream.getTracks().forEach(function(t){ t.stop(); });
+      var ext = mime.indexOf('mp4') >= 0 ? '.mp4' : '.webm', type = mime.split(';')[0];
+      res(new File([new Blob(chunks, { type:type })], 'cardnews-' + stamp() + '-' + String(i + 1).padStart(2, '0') + ext, { type:type }));
+    };
+    rec.start(200);
+    var t0 = performance.now();
+    (function tick(){
+      var t = (performance.now() - t0) / 1000;
+      renderPage(cc, i, W, H, { time:t });
+      if (t < dur) requestAnimationFrame(tick); else setTimeout(function(){ rec.stop(); }, 120);
+    })();
+  });
+}
+function saveVideos(idxs){
+  var mime = videoMime(); if (!mime) return;
+  var msg = $('vidMsg'), out = [];
+  $('vidOne').disabled = $('vidAll').disabled = true;
+  return loadAllFonts().then(function(){
+    return idxs.reduce(function(pr, i, k){
+      return pr.then(function(){ msg.textContent = '🎬 영상 만드는 중… ' + (k + 1) + ' / ' + idxs.length + ' (이 화면을 켜 두세요)'; return recordPage(i, mime).then(function(f){ out.push(f); }); });
+    }, Promise.resolve());
+  }).then(function(){
+    msg.textContent = '✅ 영상 ' + out.length + '개 완성';
+    if (!isPC() && navigator.canShare && navigator.canShare({ files:out })){
+      var b = document.createElement('button'); b.className = 'btn main full'; b.textContent = '📤 영상 공유하기 (사진 앱·인스타로)';
+      b.onclick = function(){ navigator.share({ files:out, title:'카드뉴스 영상' }).catch(function(e){ if (e && e.name !== 'AbortError') out.forEach(download); }); };
+      msg.appendChild(document.createElement('br')); msg.appendChild(b);
+    } else { out.forEach(function(f, j){ setTimeout(function(){ download(f); }, j * 400); }); savedMsg(out.map(function(f){ return f.name; })); }
+  }).catch(function(err){ msg.textContent = '영상을 만들지 못했어요: ' + (err && err.message || err); })
+    .then(function(){ $('vidOne').disabled = $('vidAll').disabled = false; });
+}
+$('vidOne').onclick = function(){ saveVideos([cur]); };
+$('vidAll').onclick = function(){ saveVideos(doc.pages.map(function(_, i){ return i; })); };
+
+$('helpBtn').onclick = function(){ $('helpModal').classList.add('on'); };
+$('helpClose').onclick = function(){ $('helpModal').classList.remove('on'); };
+$('helpModal').addEventListener('click', function(e){ if (e.target === this) this.classList.remove('on'); });
+try { if (!localStorage.getItem('cardnews-help-seen')){ localStorage.setItem('cardnews-help-seen', '1'); setTimeout(function(){ $('helpModal').classList.add('on'); }, 600); } } catch(e){}
+
+$('saveClose').onclick = function(){ $('saveModal').classList.remove('on'); };
+$('saveModal').addEventListener('click', function(e){ if (e.target === this) this.classList.remove('on'); });
+$('shareAll').onclick = function(){
+  exportBlobs().then(function(files){
+    if (!navigator.canShare({ files:files })){ toast('이 기기는 여러 장 공유가 안 돼요. 내려받기를 써 주세요'); return; }
+    return navigator.share({ files:files, title:'카드뉴스' });
+  }).catch(function(err){ if (err && err.name !== 'AbortError') toast('공유하지 못했어요'); });
+};
+function isPC(){ return document.body.classList.contains('m-pc') || !(window.matchMedia && matchMedia('(pointer: coarse)').matches); }
+function savedMsg(names){
+  var where = isPC() ? '컴퓨터의 <b>다운로드</b> 폴더에 저장했어요. 크롬·엣지에서는 <b>Ctrl+J</b>(맥은 ⌘+⇧+J)를 누르면 바로 보여요.' : '다운로드 폴더(아이폰은 파일 앱 → 다운로드)에 저장했어요.';
+  $('dlMsg').innerHTML = '✅ ' + where + '<br>' + names.map(function(n){ return '· ' + n; }).join('<br>') +
+    (names.length > 1 && isPC() ? '<br>크롬이 위쪽에 <b>"여러 파일 다운로드"</b>를 물으면 <b>허용</b>을 눌러 주세요. 한 장만 받아졌다면 ZIP 버튼을 써요.' : '');
+}
+$('dlAll').onclick = function(){
+  exportBlobs().then(function(files){
+    files.forEach(function(f, i){ setTimeout(function(){ download(f); }, i * 400); });
+    savedMsg(files.map(function(f){ return f.name; }));
+  });
+};
+$('dlOne').onclick = function(){ exportBlobs(cur).then(function(files){ download(files[0]); savedMsg([files[0].name]); }); };
+
+/* ZIP 한 파일로 (압축 없이 묶기만 — PNG는 이미 압축돼 있어서 충분) */
+var CRC_T = (function(){ var t = []; for (var n = 0; n < 256; n++){ var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8){ var c = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function makeZip(entries){
+  var enc = new TextEncoder(), parts = [], central = [], offset = 0;
+  function le(n, bytes){ var a = []; for (var i = 0; i < bytes; i++) a.push((n >>> (8 * i)) & 255); return a; }
+  entries.forEach(function(e){
+    var name = enc.encode(e.name), data = e.data, crc = crc32(data);
+    var head = [].concat(le(0x04034b50,4), le(20,2), le(0x0800,2), le(0,2), le(0,2), le(0x21,2), le(crc,4), le(data.length,4), le(data.length,4), le(name.length,2), le(0,2));
+    parts.push(new Uint8Array(head), name, data);
+    central.push(new Uint8Array([].concat(le(0x02014b50,4), le(20,2), le(20,2), le(0x0800,2), le(0,2), le(0,2), le(0x21,2), le(crc,4), le(data.length,4), le(data.length,4), le(name.length,2), le(0,2), le(0,2), le(0,2), le(0,2), le(0,4), le(offset,4))), name);
+    offset += head.length + name.length + data.length;
+  });
+  var csize = central.reduce(function(s, a){ return s + a.length; }, 0);
+  var end = new Uint8Array([].concat(le(0x06054b50,4), le(0,2), le(0,2), le(entries.length,2), le(entries.length,2), le(csize,4), le(offset,4), le(0,2)));
+  return new Blob(parts.concat(central, [end]), { type:'application/zip' });
+}
+$('dlZip').onclick = function(){
+  exportBlobs().then(function(files){
+    return Promise.all(files.map(function(f){ return f.arrayBuffer().then(function(b){ return { name:f.name, data:new Uint8Array(b) }; }); }));
+  }).then(function(entries){
+    var z = new File([makeZip(entries)], 'cardnews-' + stamp() + '.zip', { type:'application/zip' });
+    download(z); savedMsg([z.name + ' (그림 ' + entries.length + '장, 두 번 누르면 열려요)']);
+  });
+};
+
+/* ---------- 시작 ---------- */
+buildFonts();
+applyMode();
+if (document.fonts){
+  document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', function(){ scheduleRender(true); buildTemplates(); });
+  if (document.fonts.ready) document.fonts.ready.then(function(){ scheduleRender(true); buildTemplates(); });
+}
+openDB().then(function(){ return Promise.all([idbGet('doc'), idbGet('imgs')]); }).then(function(r){
+  if (r[0]){ try { var d = JSON.parse(r[0]); if (d && d.pages && d.pages.length){ doc = d; imgs = r[1] || {}; } } catch(e){} }
+  lastSnap = JSON.stringify(doc); tplSel = doc.tpl || 'mono';
+  buildTemplates(); syncUI(); updateUndo(); scheduleRender(true);
+  doc.pages.forEach(function(p){ p.texts.forEach(ensureFont); });
+});
+})();
+</script>
+</body>
+</html>
