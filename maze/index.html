@@ -13,18 +13,17 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="install.js" defer></script>
-<meta name="theme-color" content="#e3f5e1">
+<meta name="theme-color" content="#fff0f6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
   :root {
-    --pink: #e8698f;
-    --ink: #4a3f55;
+    --pink: #ff6f9f; --dark: #e0527f; --shadow: #f7b6cd; --card: #ffffff; --chipon: #fff;
+    --ink: #5a4660;
     --sub: #8a7f95;
-    --edge: #ffe1ec;
-    --green: #4caf7d;
-    --bg1: #f0fbef; --bg2: #fff6e8;
+    --edge: #ffd3e3;
+    --bg1: #fff0f6; --bg2: #fff7ec;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { background: var(--bg1); }
@@ -42,27 +41,32 @@
   .home { text-decoration: none; font-size: 26px; }
   .apptitle { font-size: 22px; color: var(--pink); }
   .grow { flex: 1; }
-  .stars { font-size: 18px; background: #fff; border: 2px solid var(--edge); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
-  .iconbtn { width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--edge); background: #fff; font-size: 20px; flex: none; }
+  .stars { font-size: 18px; background: var(--card); border: 2px solid var(--edge); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+  .iconbtn { width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--edge); background: var(--card); font-size: 20px; flex: none; }
   #hs-slot { flex: none; }
 
   .app { max-width: 620px; margin: 0 auto; padding: 10px 14px 24px; }
   .row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 8px; }
   .chip {
-    border: 2px solid var(--edge); background: #fff; border-radius: 999px;
+    border: 2px solid var(--edge); background: var(--card); border-radius: 999px;
     padding: 6px 12px; font-size: 16px;
   }
-  .chip.on { background: var(--pink); border-color: var(--pink); color: #fff; }
+  .chip.on { background: var(--pink); border-color: var(--pink); color: var(--chipon); }
   .pal { font-size: 24px; padding: 3px 8px; line-height: 1.2; }
-  .pal.on { background: #fff3c4; border-color: #f2c94c; color: inherit; }
+  .pal.on { background: var(--edge); border-color: var(--pink); color: inherit; }
 
   .mission { text-align: center; font-size: 18px; color: var(--sub); margin: 4px 0 8px; }
   .mission b { color: var(--ink); }
+  .themes { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .themes[hidden] { display: none; }
+  .sw { border: 3px solid var(--edge); border-radius: 999px; padding: 5px 12px 5px 6px; font-size: 16px; background: var(--card); display: flex; align-items: center; gap: 6px; }
+  .sw.on { border-color: var(--pink); }
+  .sw i { width: 22px; height: 22px; border-radius: 50%; display: inline-block; }
   .board-wrap { display: flex; justify-content: center; }
   #board {
     display: block; touch-action: none; border-radius: 18px;
-    box-shadow: 0 8px 22px rgba(76,175,125,0.18);
-    background: #fff;
+    box-shadow: 0 8px 22px var(--shadow);
+    background: var(--card);
   }
   .info { display: flex; justify-content: center; gap: 16px; font-size: 16px; color: var(--sub); margin: 8px 0 4px; }
 
@@ -70,12 +74,12 @@
   .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 420px; }
   .acts .main { grid-column: 1 / -1; }
   .act {
-    border: 2px solid var(--edge); background: #fff; border-radius: 14px;
+    border: 2px solid var(--edge); background: var(--card); border-radius: 14px;
     padding: 9px 16px; font-size: 17px; min-width: 132px;
-    box-shadow: 0 3px 0 #f3c6d6;
+    box-shadow: 0 3px 0 var(--shadow);
   }
-  .act:active { transform: translateY(2px); box-shadow: 0 1px 0 #f3c6d6; }
-  .act.main { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 3px 0 #2f8a5c; }
+  .act:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--shadow); }
+  .act.main { background: var(--pink); border-color: var(--pink); color: var(--chipon); box-shadow: 0 3px 0 var(--dark); }
   /* 가로로 넓은 화면(태블릿 가로): 단추를 미로 옆에 */
   @media (min-width: 760px) and (min-aspect-ratio: 1/1) {
     .app, .app-top { max-width: 1000px; }
@@ -89,7 +93,7 @@
   .overlay { position: fixed; inset: 0; background: rgba(60,40,70,0.35); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
   .overlay[hidden] { display: none; }
   .win {
-    background: #fff; border-radius: 26px; padding: 24px 22px 20px; text-align: center;
+    background: var(--card); border-radius: 26px; padding: 24px 22px 20px; text-align: center;
     width: 100%; max-width: 340px; border: 3px solid var(--edge);
     animation: pop .35s cubic-bezier(.2,1.6,.4,1);
   }
@@ -129,11 +133,13 @@
   <div class="apptitle">미로 찾기</div>
   <div class="grow"></div>
   <div class="stars" title="모은 별">⭐ <span id="starCount">0</span></div>
+  <button type="button" class="iconbtn" id="themeBtn" title="색 바꾸기">🎨</button>
   <button type="button" class="iconbtn" id="soundBtn" title="소리 켜기/끄기">🔊</button>
   <div id="hs-slot"></div>
 </div></div>
 
 <div class="app">
+  <div class="themes" id="themes" hidden></div>
   <div class="row" id="levels"></div>
   <div class="row" id="pals"></div>
   <div class="mission" id="mission"></div>
@@ -189,7 +195,20 @@
     { me: '👧', goal: '🏫', who: '친구', ga: '가', what: '학교', josa: '를', color: '#81c784' }
   ];
   var DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], BIT = [1, 2, 4, 8], OPP = [2, 3, 0, 1];
-  var WALL = '#7b5ea7', FLOOR = '#ffffff', GRID_BG = '#fbf8ff';
+  // 색 묶음: 바탕·단추·벽·그리는 선 색을 한꺼번에
+  var THEMES = [
+    { name: '딸기우유', css: { pink: '#ff6f9f', dark: '#e0527f', shadow: '#f7c0d4', edge: '#ffd3e3', bg1: '#fff0f6', bg2: '#fff7ec', ink: '#5a4660', sub: '#9a8396', card: '#ffffff', chipon: '#ffffff' },
+      wall: '#ff8db4', floor: '#ffffff', boardBg: '#ffe6f0', pen: '#7cc8f5', meta: '#fff0f6' },
+    { name: '바다', css: { pink: '#3d9df2', dark: '#2a7fcc', shadow: '#bcdcf7', edge: '#cfe6fb', bg1: '#e9f6ff', bg2: '#effff9', ink: '#34506b', sub: '#7b93a8', card: '#ffffff', chipon: '#ffffff' },
+      wall: '#5cb3ee', floor: '#ffffff', boardBg: '#dcefff', pen: '#ffa94d', meta: '#e9f6ff' },
+    { name: '레몬', css: { pink: '#f5b400', dark: '#d19800', shadow: '#f3dc8f', edge: '#ffe9a6', bg1: '#fffbe3', bg2: '#f1fde6', ink: '#5b5232', sub: '#998f6c', card: '#ffffff', chipon: '#ffffff' },
+      wall: '#8fcf63', floor: '#ffffff', boardBg: '#fff2bf', pen: '#ff7fa8', meta: '#fffbe3' },
+    { name: '포도', css: { pink: '#9b72ec', dark: '#7d55d1', shadow: '#d8c8fa', edge: '#e4d8ff', bg1: '#f4eeff', bg2: '#fff0f8', ink: '#4f4266', sub: '#8f84a6', card: '#ffffff', chipon: '#ffffff' },
+      wall: '#b293f4', floor: '#ffffff', boardBg: '#ebe2ff', pen: '#ffc94a', meta: '#f4eeff' },
+    { name: '밤하늘', css: { pink: '#ffd166', dark: '#d9a93a', shadow: '#1c1b38', edge: '#4c4884', bg1: '#2a2950', bg2: '#3b3165', ink: '#f6f1ff', sub: '#b9b2d8', card: '#38366a', chipon: '#2a2950' },
+      wall: '#ffd166', floor: '#24234a', boardBg: '#1c1b3a', pen: '#7ee0c3', meta: '#2a2950' }
+  ];
+  var theme;
 
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem('maze:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -198,6 +217,7 @@
 
   var level = Math.min(store.get('level', 1), LEVELS.length - 1);
   var palIdx = Math.min(store.get('pal', 0), PALS.length - 1);
+  var themeIdx = Math.min(store.get('theme', 0), THEMES.length - 1);
   var stars = store.get('stars', 0);
   var soundOn = store.get('sound', true);
 
@@ -254,8 +274,8 @@
 
   // ---------- 그리기 ----------
   function drawMaze(g, size, cell, p, opt) {
-    g.fillStyle = opt.print ? '#fff' : GRID_BG; g.fillRect(0, 0, size, size);
-    g.fillStyle = FLOOR; g.fillRect(p, p, cell * N, cell * N);
+    g.fillStyle = opt.print ? '#fff' : theme.boardBg; g.fillRect(0, 0, size, size);
+    g.fillStyle = opt.print ? '#fff' : theme.floor; g.fillRect(p, p, cell * N, cell * N);
     var pal = PALS[palIdx];
     // 지나온 길
     if (opt.trail && opt.trail.length > 1) {
@@ -279,7 +299,7 @@
       });
     }
     // 벽
-    g.strokeStyle = opt.print ? '#000' : WALL;
+    g.strokeStyle = opt.print ? '#000' : theme.wall;
     g.lineWidth = Math.max(2, cell * (opt.print ? 0.12 : 0.16)); g.lineCap = 'round';
     g.beginPath();
     for (var i = 0; i < N * N; i++) {
@@ -306,7 +326,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var showHint = Date.now() < hintUntil;
     drawMaze(ctx, size, cs, pad, {
-      strokes: strokes, trailColor: PALS[palIdx].color, at: tip
+      strokes: strokes, trailColor: theme.pen, at: tip
     });
     if (Date.now() < pulseUntil) {
       ctx.save(); ctx.strokeStyle = '#ff8a3d'; ctx.lineWidth = 4; ctx.setLineDash([6, 5]);
@@ -565,9 +585,26 @@
   };
 
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 120); });
+  function setTheme(i) {
+    themeIdx = i; theme = THEMES[i]; store.set('theme', i);
+    var root = document.documentElement.style;
+    Object.keys(theme.css).forEach(function (k) { root.setProperty('--' + k, theme.css[k]); });
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', theme.meta);
+    var box = document.getElementById('themes'); box.innerHTML = '';
+    THEMES.forEach(function (T, j) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'sw' + (j === i ? ' on' : '');
+      b.innerHTML = '<i style="background:linear-gradient(135deg,' + T.css.pink + ' 50%,' + T.wall + ' 50%)"></i>' + T.name;
+      b.onclick = function () { setTheme(j); };
+      box.appendChild(b);
+    });
+    draw();
+  }
+  document.getElementById('themeBtn').onclick = function () { var t = document.getElementById('themes'); t.hidden = !t.hidden; };
+  theme = THEMES[themeIdx];
   document.getElementById('starCount').textContent = stars;
   showSound();
   newGame();
+  setTheme(themeIdx);
 })();
 </script>
 </body>
