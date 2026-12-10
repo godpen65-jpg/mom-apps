@@ -42,6 +42,9 @@
   table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; font-size: 14px; margin-top: 8px; }
   th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   th { background: var(--soft); font-weight: 700; }
+  table.grid { font-size: 12px; table-layout: fixed; }
+  table.grid th, table.grid td { padding: 6px 3px; text-align: center; word-break: keep-all; }
+  table.grid th:first-child, table.grid td:first-child { width: 44px; }
   td.num { text-align: right; white-space: nowrap; }
 
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 8px; font-size: 15px; }
@@ -70,6 +73,9 @@
     <a href="#timeline">입학까지 할 일</a>
     <a href="#money">드는 돈</a>
     <a href="#march">3월 첫 달</a>
+    <a href="#week">하루·한 주 시간표</a>
+    <a href="#after">방과후</a>
+    <a href="#vacation">방학</a>
     <a href="#year">1학년 1년</a>
     <a href="#kid">아이와 해 둘 것</a>
   </nav>
@@ -107,8 +113,8 @@
     <ul class="dot">
       <li>교복·체육복 (동복은 입학 전, 하복은 3월 중순, 구스패딩은 여름에 사전 신청)</li>
       <li>영어 교육비·교재비, 창의교육비, 1인1악기(Musica) 교육비</li>
-      <li>방과후학교A·B 수강료와 간식비 (분기마다)</li>
-      <li>빙상학습(작년 1학년 64,000원), 현장체험학습, 방학 프로그램(썸머·윈터스쿨)</li>
+      <li>방과후학교A(학기마다)·B(기수마다) 수강료와 간식비 — 아래 '방과후 과목' 참고</li>
+      <li>빙상학습(작년 1학년 64,000원), 현장체험학습, 방학 프로그램 — 아래 '방학' 참고</li>
     </ul>
     <div class="tip" style="margin-top:6px">자동이체나 카드 납부를 신청해 두면 편해요. 3월 말에 카드 신청 안내가 와요. 잔액이 1원이라도 모자라면 출금이 안 되니 출금일 전에 확인하세요.</div>
   </div>
@@ -126,6 +132,136 @@
       <li><b>3/25~3/27</b> 1학기 통학버스비 출금.</li>
     </ul>
   </div>
+
+  <h2 id="week">⏰ 하루 시간표와 한 주 모습</h2>
+  <p>하교 시간은 요일과 방과후 신청에 따라 달라져요. 아래는 한 반의 실제 12월 시간표예요. 반마다 요일 배치는 조금씩 달라요.</p>
+  <table>
+    <tr><th>교시</th><th>시간</th></tr>
+    <tr><td>등교·아침독서</td><td>8:40까지 입실</td></tr>
+    <tr><td>1교시</td><td>9:00 ~ 9:40</td></tr>
+    <tr><td>2교시</td><td>9:50 ~ 10:30</td></tr>
+    <tr><td>3교시</td><td>10:40 ~ 11:20</td></tr>
+    <tr><td>점심</td><td>11:20 ~ 12:00</td></tr>
+    <tr><td>4교시</td><td>12:10 ~ 12:50</td></tr>
+    <tr><td>5교시</td><td>13:00 ~ 13:40</td></tr>
+    <tr><td>6교시</td><td>13:50 ~ 14:30 → <b>1차 하교</b> (버스 14:40)</td></tr>
+    <tr><td>간식</td><td>14:30 ~ 14:40</td></tr>
+    <tr><td>7~8교시</td><td>14:40 ~ 16:10 → <b>2차 하교</b> (버스 16:20)</td></tr>
+  </table>
+  <div style="margin-top:10px">
+  <table class="grid">
+    <tr><th>교시</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th></tr>
+    <tr><td>1</td><td>수학</td><td>골프</td><td>수학</td><td>수학</td><td>컴퓨터(코딩)</td></tr>
+    <tr><td>2</td><td>국어(도서관)</td><td>국어</td><td>미술</td><td>체육</td><td>국어</td></tr>
+    <tr><td>3</td><td>국어</td><td>음악</td><td>미술</td><td>국어</td><td>체육</td></tr>
+    <tr><td>4</td><td>통합</td><td>국어</td><td>국어</td><td>통합</td><td>통합</td></tr>
+    <tr><td>5</td><td>영어</td><td>통합(놀이)</td><td>영어</td><td>1인1악기</td><td>중국어</td></tr>
+    <tr><td>6</td><td>영어</td><td>통합</td><td>영어</td><td>영어</td><td>1인1악기</td></tr>
+    <tr><td>7</td><td rowspan="2" style="background:#fff7e6">방과후B<br>(희망자)</td><td>창의챌린지</td><td rowspan="2" style="background:#fff7e6">방과후B<br>(희망자)</td><td>중국어</td><td rowspan="2" style="background:#fff7e6">방과후B<br>(희망자)</td></tr>
+    <tr><td>8</td><td>창의챌린지</td><td>PBL(영어놀이)</td></tr>
+    <tr><th>하교</th><th>14:30<br>/ B는 16:10</th><th>16:10</th><th>14:30<br>/ B는 16:10</th><th>16:10</th><th>14:30<br>/ B는 16:10</th></tr>
+  </table>
+  </div>
+  <div class="card">
+    <ul class="dot">
+      <li>이 반은 <b>화·목</b>에 방과후A(창의챌린지, 중국어, PBL)가 7~8교시까지 있어서 모두 16:10에 하교해요.</li>
+      <li><b>월·수·금</b>은 6교시 끝나고 14:30에 하교해요. 방과후B를 신청하면 16:10에 하교해요.</li>
+      <li>방과후A 요일은 반마다 달라요. 그래서 방과후B는 우리 반에 A가 없는 요일에서 골라요.</li>
+      <li>영어는 주 5시간(Star Club 3, Reading Club 1, Listening Pop 1)이고 레벨별로 반을 나눠서 해요.</li>
+      <li>골프, 체육, 방과후 체육이 있는 날은 체육복을 입고 등교해요.</li>
+    </ul>
+  </div>
+
+  <h2 id="after">🎻 방과후 과목</h2>
+  <p>방과후는 두 가지예요. <b>방과후A</b>는 학교 특색 수업이라 사실상 정규 수업처럼 다 같이 듣고, <b>방과후B</b>는 듣고 싶은 강좌를 골라 듣는 수업이에요.</p>
+  <h3>방과후A · 학교 특색 (1~2학년 기준)</h3>
+  <table>
+    <tr><th>과목</th><th>1주 시간</th><th>내용</th></tr>
+    <tr><td>영어</td><td>5시간</td><td>Star Club 3, Reading Club 1, Listening Pop 1 (영어 교과 시간 포함)</td></tr>
+    <tr><td>PBL</td><td>1시간</td><td>영어로 하는 놀이 중심 수업 (1~2학년만)</td></tr>
+    <tr><td>중국어</td><td>2시간</td><td>회화와 문화 체험, 학기말 인증제</td></tr>
+    <tr><td>창의챌린지</td><td>2시간 연속</td><td>실험 중심 과학</td></tr>
+    <tr><td>1인1악기</td><td>2시간</td><td>바이올린·첼로·플루트·클라리넷 중 하나 <b>필수</b> (첼로는 대여 가능)</td></tr>
+  </table>
+  <div class="card">
+    <ul class="dot">
+      <li>신청: 입학 전 1월 셋째 주(작년 1/19~1/23), 학기마다 한 번. 신청하면 방과후A 간식도 함께 신청돼요.</li>
+      <li>학기당 금액(재작년 1학기 안내 기준, 대략): 중국어 약 18만 원 + 교재 6만 원, 창의챌린지 약 10만 원 + 교구 16만 원, 1인1악기 약 22만 원 + 악기 따로, PBL 약 30만 원 + 교재 6만 원, 간식 약 8만 원(1회 2,000원). 영어는 따로 안내돼요.</li>
+      <li>1학기는 3/9 ~ 7/15, 2학기는 8/19 ~ 1/29에 운영해요.</li>
+    </ul>
+  </div>
+  <h3>방과후B · 골라 듣는 수업 (14:40 ~ 16:10)</h3>
+  <p class="tip">1년에 4번(기수) 새로 신청해요. 모두 <b>선착순</b>이라 신청 시간에 맞춰 들어가야 해요. 아래는 작년 4기에 1학년이 고를 수 있었던 강좌예요.</p>
+  <table>
+    <tr><th style="width:44px">요일</th><th>1학년이 들을 수 있는 강좌</th></tr>
+    <tr><td>월</td><td>🏃 음악줄넘기, 티볼(야구 입문)<br>🎨 로봇과학, 쿠키&클레이, 종합미술, 바이올린</td></tr>
+    <tr><td>화</td><td>게임으로 배우는 파닉스 (1학년)</td></tr>
+    <tr><td>수</td><td>🏃 축구, 골프, 뉴스포츠(VR 기기 활용·피구), K-POP댄스<br>🎨 마술, 종합미술, 바이올린</td></tr>
+    <tr><td>목</td><td>1학년 강좌 없음 (2~4학년용)</td></tr>
+    <tr><td>금</td><td>🏃 뉴스포츠<br>🎨 체스, 보컬트레이닝, 키즈요리, 프라모델, 3D펜, 토탈공예, 큐브, 생명과학, 이야기 역사</td></tr>
+  </table>
+  <div class="card">
+    <ul class="dot">
+      <li>기수: 1기 3/9 ~ 5/15, 2기 5/18 ~ 7/15, 3기 8/19 ~ 11/6, 4기 11/9 ~ 1/29. 방학 중 썸머스쿨에도 따로 열려요.</li>
+      <li>신청: 기수 시작 2~3주 전 저녁 8시에 선착순으로 열려요(1기는 작년 2/24 20:00). 정정 기간에 빈자리만 추가로 받아요.</li>
+      <li>수강료: 1기수에 약 6만 ~ 10만 원(수업 횟수에 따라 다름), 악기 개인 수업은 더 비싸요. 재료비와 간식비(1회 약 2,000원)는 따로 내요.</li>
+      <li>정원: 보통 한 반 15명이에요(골프·음악줄넘기 14명, 축구·티볼 20명, 악기 7명). 7명이 안 되면 폐강될 수 있어요.</li>
+      <li>기수마다 강좌가 조금씩 바뀌어요. 1기엔 멘사보드게임, 드론항공, 컴퓨터 기초, 독서미술 등도 있었어요.</li>
+    </ul>
+  </div>
+
+  <h2 id="vacation">☀️❄️ 방학 일정과 방학 프로그램</h2>
+  <p>방학에도 학교에서 Pre스쿨(예체능)과 썸머·윈터스쿨(영어 집중)을 열어요. 둘 다 신청자만 가고, 선착순이에요.</p>
+  <table>
+    <tr><th>시기</th><th>여름 (작년)</th><th>겨울 (작년)</th></tr>
+    <tr><td>방학식</td><td>7/16 (11:20 하교)</td><td>12/28 (11:20 하교)</td></tr>
+    <tr><td>방학</td><td>7/17 ~ 8/17</td><td>12/29 ~ 1/24</td></tr>
+    <tr><td>1주차</td><td>쉼</td><td>쉼 (12/29 ~ 1/2)</td></tr>
+    <tr><td>Pre스쿨 (4일)</td><td>7/21 ~ 7/24</td><td>1/5 ~ 1/8</td></tr>
+    <tr><td>썸머·윈터스쿨 (2주)</td><td>7/27 ~ 8/7</td><td>1/11 ~ 1/22</td></tr>
+    <tr><td>마지막 주</td><td>쉼 (8/10 ~ 8/17)</td><td>1/25 개학</td></tr>
+    <tr><td>신청</td><td>5월 말 수요조사 → 6/12 ~ 6/14 신청</td><td>10월 초 수요조사 → 이후 신청</td></tr>
+  </table>
+  <div class="card">
+    <ul class="dot">
+      <li>겨울방학은 1/25에 개학해서 2/1 ~ 2/3은 14:30 하교, <b>2/4에 종업식</b>을 하고 봄방학이에요.</li>
+      <li>방학 프로그램에는 무상급식이 없어서 급식비(1식 7,500원)를 내요. 통학버스도 하루 5,000원이에요.</li>
+      <li>급식·버스·간식비는 정해진 날짜까지 취소해야만 환불돼요(작년 여름 7/10, 겨울 12/11).</li>
+    </ul>
+  </div>
+
+  <h3>Pre스쿨 · 4일 (작년 여름 시간표 예시)</h3>
+  <p class="tip">학년별로 이름순으로 반을 나눠요(한 반 15명 정도). 1~6교시는 예체능 체험이고, 7~8교시는 1인1악기를 신청자만 해요. 비용은 수강료 약 5.6만 원, 급식 3만 원, 버스 2만 원 정도였어요.</p>
+  <div>
+  <table class="grid">
+    <tr><th>교시</th><th>화</th><th>수</th><th>목</th><th>금</th></tr>
+    <tr><td>1 (9:00)</td><td>감성 미술</td><td>감성 음악</td><td>감성 미술</td><td>생명 과학</td></tr>
+    <tr><td>2</td><td>감성 미술</td><td>감성 음악</td><td>감성 미술</td><td>생명 과학</td></tr>
+    <tr><td>3</td><td>키즈 요리</td><td>이야기 한국사</td><td>감성 음악</td><td>이야기 한국사</td></tr>
+    <tr><td>4</td><td>키즈 요리</td><td>생활 체육</td><td>감성 음악</td><td>생활 체육</td></tr>
+    <tr><td>점심</td><td colspan="4">12:10 ~ 13:00</td></tr>
+    <tr><td>5</td><td>이야기 한국사</td><td>멘사 보드</td><td>이야기 한국사</td><td>키즈 플라워</td></tr>
+    <tr><td>6</td><td>생활 체육</td><td>멘사 보드</td><td>생활 체육</td><td>키즈 플라워</td></tr>
+    <tr><td>하교</td><td colspan="4">14:40 1차 하교 / 7~8교시 1인1악기 신청자는 16:10 (버스 16:20)</td></tr>
+  </table>
+  </div>
+
+  <h3>썸머·윈터스쿨 · 2주 영어 집중 (작년 여름 1~2학년 시간표 예시)</h3>
+  <p class="tip">1학기 Star Club 성적순으로 반을 나눠요. 1~6교시는 영어가 주 18시간(1~2학년은 PBL 포함)이고, 창의수학 4시간, 생활체육 4시간, 실험과학 2시간, 코딩 2시간이에요. 7~8교시 방과후B는 따로 신청해요. 비용은 수강료 약 17만 원, 급식 7.5만 원, 버스 5만 원 정도였어요. K = 한국인 선생님, N = 원어민 선생님.</p>
+  <div>
+  <table class="grid">
+    <tr><th>교시</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th></tr>
+    <tr><td>1 (9:00)</td><td>영어(K)</td><td>영어(N)</td><td>영어(N)</td><td>영어(K)</td><td>창의수학</td></tr>
+    <tr><td>2</td><td>영어(K)</td><td>창의수학</td><td>창의수학</td><td>창의수학</td><td>PBL</td></tr>
+    <tr><td>3</td><td>실험과학</td><td>코딩</td><td>생활체육</td><td>생활체육</td><td>영어(K)</td></tr>
+    <tr><td>4</td><td>실험과학</td><td>코딩</td><td>영어(N)</td><td>영어(N)</td><td>생활체육</td></tr>
+    <tr><td>점심</td><td colspan="5">12:10 ~ 13:00</td></tr>
+    <tr><td>5</td><td>영어(K)</td><td>영어(K)</td><td>영어(N)</td><td>영어(K)</td><td>영어(N)</td></tr>
+    <tr><td>6</td><td>영어(K)</td><td>영어(N)</td><td>영어(K)</td><td>영어(N)</td><td>영어(N)</td></tr>
+    <tr><td>하교</td><td colspan="5">14:40 1차 하교 / 방과후B 신청자는 16:10 (버스 16:20)</td></tr>
+  </table>
+  </div>
+  <p class="tip" style="margin-top:6px">썸머스쿨 방과후B에는 1~6학년이 같이 듣는 강좌가 열려요. 작년엔 골프, 음악줄넘기, 뉴스포츠, 배드민턴, 마술, 키즈요리, 체스, 바이올린 등이 있었고, 2주에 약 2만 원이었어요. 윈터스쿨도 같은 구조로 운영돼요.</p>
 
   <h2 id="year">📚 1학년 1년 흐름</h2>
   <p>하루는 유치원보다 훨씬 길어요. 8:40까지 들어가 9시에 1교시를 시작하고, 둘째 주부터 7~8교시(오후 4:10)까지 수업해요. 2학기에는 시험과 인증이 몰려 있어요.</p>
