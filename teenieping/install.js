@@ -100,10 +100,7 @@
       if (!saved) {
         if (isIOS) guide('① 화면 아래(또는 주소창 옆) <b>공유 버튼 □↑</b>을 누르고<br>② <b>홈 화면에 추가</b>를 누르세요<br>' +
           '<span style="font-size:14px;color:#9a92a8">크롬이면 주소창 오른쪽 공유 버튼이에요</span>');
-        else guide('<b>크롬 화면이면</b><br>오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> (또는 <b>앱 설치</b>)<br><br>' +
-          '<b>위에 ✕ 있는 작은 창이면</b> (다른 앱 안에서 열린 것)<br>⋮ → <b>Chrome에서 열기</b> 하고 위처럼 한 번 더<br>' +
-          '<a href="' + chromeIntent() + '" style="display:inline-block;margin-top:12px;background:#7a63b0;color:#fff;' +
-          'border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:bold">🌐 크롬에서 열기</a>');
+        else androidGuide();
         return;
       }
       saved.prompt();
@@ -233,6 +230,23 @@
     }
     // 안드로이드: 크롬으로 열기 (크롬이 없으면 그냥 주소 열기)
     location.href = chromeIntent();
+  }
+  // 안드로이드 설치 안내: 어느 브라우저(앱) 안에서 열었는지에 맞춰서
+  function androidGuide() {
+    var ua = navigator.userAgent, h;
+    var inApp = /KAKAOTALK/i.test(ua) ? '카카오톡' : /NAVER\(inapp/i.test(ua) ? '네이버' :
+      /Instagram/i.test(ua) ? '인스타그램' : /Barcelona/i.test(ua) ? '스레드' :
+      /FBAN|FBAV|FB_IAB/i.test(ua) ? '페이스북' : /Line\//i.test(ua) ? '라인' : '';
+    var btn = '<a href="' + chromeIntent() + '" style="display:inline-block;margin-top:12px;background:#7a63b0;color:#fff;' +
+      'border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:bold">🌐 크롬에서 열기</a>';
+    if (inApp) h = '지금은 <b>' + inApp + '</b> 안에서 열려 있어요.<br>아래 단추로 크롬에서 연 뒤<br>' +
+      '화면 구석의 같은 아이콘을 한 번 더 누르세요<br>' + btn +
+      '<div style="font-size:14px;color:#9a92a8;margin-top:8px">안 되면 ⋮ (또는 공유) → <b>다른 브라우저로 열기</b></div>';
+    else if (/SamsungBrowser/i.test(ua)) h = '삼성 인터넷이면<br>아래 <b>≡ 메뉴</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b>을 누르세요<br>' +
+      '<div style="font-size:14px;color:#9a92a8;margin-top:8px">크롬으로 설치하고 싶으면</div>' + btn;
+    else h = '<b>크롬 화면이면</b><br>오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> (또는 <b>앱 설치</b>)<br><br>' +
+      '<b>위에 ✕ 있는 작은 창이면</b> (다른 앱 안에서 열린 것)<br>⋮ → <b>Chrome에서 열기</b> 하고 위처럼 한 번 더<br>' + btn;
+    guide(h);
   }
   function chromeIntent() {
     var url = location.origin + location.pathname + '?hs-install=1';
