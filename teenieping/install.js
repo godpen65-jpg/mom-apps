@@ -1,4 +1,4 @@
-/* 홈 화면 추가 버튼 (2026-10-13, 2026-10-26 고침)
+/* 홈 화면 추가 버튼 (2026-10-13, 2026-10-26 고침, 2026-12-16 안드로이드 신호 없을 때도 버튼)
    - 크롬이 자동으로 띄우는 설치 팝업(아래쪽 배너)은 막는다
    - 대신 화면 구석에 이 앱 아이콘 + 작은 설명을 보여준다
      (페이지에 #hs-slot 자리가 있으면 거기에 붙는다. 예: 그리스신화 = 오른쪽 위)
@@ -100,7 +100,10 @@
       if (!saved) {
         if (isIOS) guide('① 화면 아래(또는 주소창 옆) <b>공유 버튼 □↑</b>을 누르고<br>② <b>홈 화면에 추가</b>를 누르세요<br>' +
           '<span style="font-size:14px;color:#9a92a8">크롬이면 주소창 오른쪽 공유 버튼이에요</span>');
-        else guide('크롬 오른쪽 위 <b>⋮</b> 를 누르고<br><b>홈 화면에 추가</b> (또는 <b>앱 설치</b>)를 누르세요');
+        else guide('<b>크롬 화면이면</b><br>오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> (또는 <b>앱 설치</b>)<br><br>' +
+          '<b>위에 ✕ 있는 작은 창이면</b> (다른 앱 안에서 열린 것)<br>⋮ → <b>Chrome에서 열기</b> 하고 위처럼 한 번 더<br>' +
+          '<a href="' + chromeIntent() + '" style="display:inline-block;margin-top:12px;background:#7a63b0;color:#fff;' +
+          'border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:bold">🌐 크롬에서 열기</a>');
         return;
       }
       saved.prompt();
@@ -229,7 +232,11 @@
       return;
     }
     // 안드로이드: 크롬으로 열기 (크롬이 없으면 그냥 주소 열기)
-    location.href = 'intent://' + location.host + location.pathname + '?hs-install=1#Intent;scheme=https;' +
+    location.href = chromeIntent();
+  }
+  function chromeIntent() {
+    var url = location.origin + location.pathname + '?hs-install=1';
+    return 'intent://' + location.host + location.pathname + '?hs-install=1#Intent;scheme=https;' +
       'package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
   }
   function guide(html) {
@@ -247,4 +254,14 @@
   }
 
   if (isIOS || inOtherApp || fromApp) show();   // 위의 값들(SPOTS 등)이 다 준비된 뒤에 부르기
+  // (2026-12-16) 안드로이드에서 크롬 설치 신호가 안 오는 경우가 있음:
+  //  - 설치한 초딩엄마 놀이터 앱 안에서 다른 앱을 누르면 위에 ✕ 있는 작은 창으로 열리는데, 거기선 신호가 안 옴
+  //  - 처음 들어온 페이지는 크롬이 한동안 신호를 안 보내기도 함
+  // → 2.5초 기다려도 신호가 없으면 버튼을 그냥 보여 주고, 누르면 설치하는 법 안내 (이미 설치했으면 안 보임)
+  else if (/Android/i.test(navigator.userAgent)) setTimeout(function () {
+    if (box || saved) return;
+    var go = function () { if (!box) show(); };
+    if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function (l) { if (!l || !l.length) go(); }, go);
+    else go();
+  }, 2500);
 })();

@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#e3f5e1",
-  "theme_color": "#e3f5e1",
+  "background_color": "#fff5f9",
+  "theme_color": "#fff5f9",
   "icons": [
     {
       "src": "icon-192.png",
@@ -32,6 +32,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://godpen65-jpg.github.io/mom-apps/maze/manifest.json"
     }
   ]
 }
