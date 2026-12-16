@@ -253,7 +253,7 @@
     <div class="pane on" id="pane-tpl">
       <div class="lbl">스타일 고르기 <small>표지 · 본문 · 마무리가 한 세트</small></div>
       <div class="row" id="tplFilter" style="margin-bottom:10px">
-        <button class="chip" data-v="all">전체</button><button class="chip" data-v="xmas">🎄 크리스마스</button><button class="chip" data-v="motion">🎬 움직이는</button><button class="chip" data-v="photo">📷 사진 배경</button><button class="chip" data-v="mono">⚫ 모노</button><button class="chip" data-v="color">🎨 컬러</button>
+        <button class="chip" data-v="all">전체</button><button class="chip" data-v="new">🆕 새로 나온</button><button class="chip" data-v="xmas">🎄 크리스마스</button><button class="chip" data-v="motion">🎬 움직이는</button><button class="chip" data-v="photo">📷 사진 배경</button><button class="chip" data-v="mono">⚫ 모노</button><button class="chip" data-v="color">🎨 컬러</button>
       </div>
       <div class="tpls" id="tpls"></div>
       <div class="note">카드를 누르면 전체에 적용할지, 이 페이지만 바꿀지 골라요.</div>
@@ -628,6 +628,18 @@ var TEMPLATES = [
             T({text:'여기에 설명을 적어요.\n짧게 두세 줄이면 읽기 좋아요.', cy:.57, size:40, bold:false, color:'#48484a', lh:1.65, w:.8}) ],
     end:  [ T({text:'도움이 됐다면\n**저장**하고 다시 보기', cy:.43, size:76, color:'#1c1c1e', em:'#d1d1d6', emStyle:'highlight', lh:1.35}),
             T({text:'팔로우하면 매주 새 소식을 받아요', cy:.62, size:36, bold:false, color:'#8e8e93'}) ] },
+
+  /* ---- 🆕 매일 새 템플릿 (여기 맨 위에 하나씩 더함, added 필수) ---- */
+  { id:'d20261211', name:'겨울방학 계획표', cat:'color', added:'2026-12-11',
+    bg:{type:'image', img:'a:tpl/d-20261211.jpg', tone:'light', fx:'snow'},
+    cover:[ T({text:'WINTER BREAK', cy:.2, size:40, font:'Jua', bold:false, color:'#5b7bb0', motion:'fade'}),
+            T({text:'초1 겨울방학\n**하루 계획표**', cy:.33, size:100, font:'Jua', bold:false, color:'#1f3a5f', em:'#ffffff', emStyle:'highlight', lh:1.2, motion:'bounce'}),
+            T({text:'방학에도 리듬은 지켜요 ⛄', cy:.5, size:46, font:'Gowun Dodum', bold:true, color:'#2f4f7a', motion:'fade'}) ],
+    body: [ T({text:'오전', cy:.17, size:56, font:'Jua', bold:false, color:'#ffffff', box:true, boxShape:'pill', boxColor:'#1f3a5f', boxA:1, w:.3, motion:'pop'}),
+            T({text:'9:00  일어나서 아침\n10:00  공부 30분\n11:00  책 읽기\n12:00  점심', cy:.38, size:50, font:'Gowun Dodum', bold:true, color:'#1f3a5f', align:'left', lh:1.75, box:true, boxShape:'round', boxColor:'#ffffff', boxA:.85, w:.7, motion:'word'}) ],
+    end:  [ T({text:'신나는 겨울방학\n보내자! ☃️', cy:.33, size:96, font:'Jua', bold:false, color:'#1f3a5f', lh:1.25, motion:'bounce'}),
+            T({text:'저장해 두고 우리 집 버전으로 고쳐 쓰세요', cy:.5, size:38, font:'Gowun Dodum', bold:true, color:'#2f4f7a', motion:'fade'}) ] },
+
 
   /* ---- 🎄 크리스마스 모음 ---- */
   { id:'xGift', name:'선물 추천', cat:'color', season:'xmas',
@@ -2019,11 +2031,16 @@ function range(id, get, set, fmt){
 /* ---------- 템플릿 탭 ---------- */
 var tplFilter = 'all';
 function tplMoves(t){ return !!(t.bg.fx && t.bg.fx !== 'none') || !!(t.bg.move && t.bg.move !== 'none') || ['cover','body','end'].some(function(r){ return t[r].some(function(x){ return x.motion && x.motion !== 'none'; }); }); }
-function tplMatch(t){ return tplFilter === 'all' || (tplFilter === 'xmas' && t.season === 'xmas') || (tplFilter === 'motion' && tplMoves(t)) || (tplFilter === 'photo' && t.bg.type === 'image') || (tplFilter === (t.cat || 'color') && (tplFilter === 'mono' || tplFilter === 'color')); }
+// 매일 하나씩 더하는 템플릿은 added:'YYYY-MM-DD' 를 단다 → 14일 동안 NEW
+function tplIsNew(t){ if (!t.added) return false; var d = (Date.now() - new Date(t.added + 'T00:00:00+09:00').getTime()) / 864e5; return d >= -1 && d < 14; }
+function tplMatch(t){ if (tplFilter === 'new') return !!t.added; return tplFilter === 'all' || (tplFilter === 'xmas' && t.season === 'xmas') || (tplFilter === 'motion' && tplMoves(t)) || (tplFilter === 'photo' && t.bg.type === 'image') || (tplFilter === (t.cat || 'color') && (tplFilter === 'mono' || tplFilter === 'color')); }
 function buildTemplates(){
   var box = $('tpls'); box.innerHTML = '';
   refreshChips($('tplFilter'), tplFilter);
-  TEMPLATES.filter(tplMatch).forEach(function(t){
+  var list = TEMPLATES.filter(tplMatch);
+  if (tplFilter === 'new') list.sort(function(a, b){ return a.added < b.added ? 1 : -1; });
+  if (!list.length){ var em = document.createElement('div'); em.className = 'note'; em.style.gridColumn = '1/-1'; em.textContent = '매일 새 템플릿이 하나씩 여기에 생겨요.'; box.appendChild(em); }
+  list.forEach(function(t){
     var b = document.createElement('button'); b.className = 'tpl' + (t.id === tplSel ? ' on' : ''); b.dataset.id = t.id;
     var c = document.createElement('canvas'); c.width = 216; c.height = 270;
     var cc = c.getContext('2d'); cc.scale(.2, .2);
@@ -2031,7 +2048,7 @@ function buildTemplates(){
     doc = Object.assign({}, saved, { pages:[pageFromTemplate(t, 'cover')], showAcc:false, showNum:false, showNext:false });
     renderPage(cc, 0, 1080, 1350);
     doc = saved;
-    var d = document.createElement('div'); d.textContent = (tplMoves(t) ? '🎬 ' : '') + t.name;
+    var d = document.createElement('div'); d.textContent = (tplIsNew(t) ? '🆕 ' : '') + (tplMoves(t) ? '🎬 ' : '') + t.name;
     b.appendChild(c); b.appendChild(d);
     b.onclick = function(){ tplSel = t.id; Array.prototype.forEach.call(box.children, function(x){ x.classList.toggle('on', x.dataset.id === t.id); }); openTplModal(t); };
     box.appendChild(b);
